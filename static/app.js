@@ -39,36 +39,42 @@ const LEVEL_LABELS = {
 const CATEGORIES = [
   {
     id: 'dsa', title: 'Data Structures', emoji: '📦',
+    icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
     desc: 'Arrays, Linked Lists, Stacks, Trees, Graphs and more — the building blocks of every program.',
-    color: 'linear-gradient(135deg,#6c63ff,#8b5cf6)',
+    color: 'linear-gradient(135deg,#1fb6e0,#3a7dff)',
     tags: ['Arrays', 'Trees', 'Graphs', 'Hashing'],
   },
   {
     id: 'algorithms', title: 'Algorithms', emoji: '🔍',
+    icon: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 12H11l5.5-6M11 12l5.5 6"/>',
     desc: 'Searching, sorting, and problem-solving techniques that power modern software.',
     color: 'linear-gradient(135deg,#43e97b,#38f9d7)',
     tags: ['Binary Search', 'Bubble Sort', 'Merge Sort'],
   },
   {
     id: 'python', title: 'Python', emoji: '🐍',
+    icon: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
     desc: 'Learn Python from scratch — variables, functions, loops, OOP and more.',
     color: 'linear-gradient(135deg,#f9ca24,#f0932b)',
     tags: ['Variables', 'Functions', 'Lists', 'OOP'],
   },
   {
     id: 'java', title: 'Java', emoji: '☕',
+    icon: '<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1a3 3 0 0 1 0 6h-2M8 3v3M12 3v3"/>',
     desc: 'Core Java concepts — classes, inheritance, exception handling and collections.',
-    color: 'linear-gradient(135deg,#f093fb,#f5576c)',
+    color: 'linear-gradient(135deg,#5ee7ff,#f5576c)',
     tags: ['Classes', 'Inheritance', 'Collections'],
   },
   {
     id: 'oop', title: 'OOP Concepts', emoji: '🧩',
+    icon: '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
     desc: 'Master Object-Oriented Programming — the design principles behind every modern language.',
     color: 'linear-gradient(135deg,#4facfe,#00f2fe)',
     tags: ['Classes', 'Inheritance', 'Polymorphism'],
   },
   {
     id: 'dsa_problems', title: 'DSA Problems', emoji: '🧠',
+    icon: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/>',
     desc: 'Practice coding problems in Python or Java. Submit your solution and get AI-rated feedback.',
     color: 'linear-gradient(135deg,#fa709a,#fee140)',
     tags: ['Easy', 'Medium', 'Hard', 'AI-Graded'],
@@ -81,11 +87,11 @@ const ALL_MODULES = {
     { id: 'arrays',     title: 'Arrays',         emoji: '📦', category: 'dsa',
       desc: 'The building block of every data structure. Learn how elements are stored and accessed.',
       tags: ['O(1) access', 'Indexing', 'Iteration'],
-      color: 'linear-gradient(135deg,#6c63ff,#8b5cf6)' },
+      color: 'linear-gradient(135deg,#1fb6e0,#3a7dff)' },
     { id: 'linkedlist', title: 'Linked Lists',    emoji: '🔗', category: 'dsa',
       desc: 'Nodes chained by pointers. Great for dynamic insertion and deletion.',
       tags: ['Pointers', 'O(n) search', 'Dynamic'],
-      color: 'linear-gradient(135deg,#f093fb,#f5576c)' },
+      color: 'linear-gradient(135deg,#5ee7ff,#f5576c)' },
     { id: 'stacks',     title: 'Stacks & Queues', emoji: '📚', category: 'dsa',
       desc: 'LIFO and FIFO structures that power undo systems, browser history, and schedulers.',
       tags: ['LIFO', 'FIFO', 'O(1) ops'],
@@ -133,7 +139,7 @@ const ALL_MODULES = {
     { id: 'py_functions', title: 'Functions',              emoji: '⚙️', category: 'python',
       desc: 'Write reusable blocks of code with parameters, return values, and scope.',
       tags: ['def', 'return', 'scope', 'lambda'],
-      color: 'linear-gradient(135deg,#6c63ff,#8b5cf6)' },
+      color: 'linear-gradient(135deg,#1fb6e0,#3a7dff)' },
     { id: 'py_lists',     title: 'Lists & Tuples',         emoji: '📋', category: 'python',
       desc: "Python's most versatile data structures for storing ordered collections.",
       tags: ['append', 'slice', 'tuple', 'comprehension'],
@@ -145,7 +151,7 @@ const ALL_MODULES = {
     { id: 'py_oop',       title: 'OOP in Python',          emoji: '🏗️', category: 'python',
       desc: 'Classes, objects, inheritance and encapsulation in Python.',
       tags: ['class', '__init__', 'self', 'inherit'],
-      color: 'linear-gradient(135deg,#f093fb,#f5576c)' },
+      color: 'linear-gradient(135deg,#5ee7ff,#f5576c)' },
     { id: 'py_fileio',    title: 'File Handling',          emoji: '📂', category: 'python',
       desc: "Read, write and manage files using Python's built-in file I/O.",
       tags: ['open()', 'read()', 'write()', 'with'],
@@ -163,11 +169,11 @@ const ALL_MODULES = {
     { id: 'java_basics',  title: 'Java Basics',        emoji: '☕', category: 'java',
       desc: 'Variables, data types, operators and your first Java program.',
       tags: ['main()', 'System.out', 'types'],
-      color: 'linear-gradient(135deg,#f093fb,#f5576c)' },
+      color: 'linear-gradient(135deg,#5ee7ff,#f5576c)' },
     { id: 'java_oop',     title: 'Classes & Objects',  emoji: '🏛️', category: 'java',
       desc: 'Create classes, instantiate objects and use constructors in Java.',
       tags: ['class', 'new', 'constructor', 'this'],
-      color: 'linear-gradient(135deg,#6c63ff,#8b5cf6)' },
+      color: 'linear-gradient(135deg,#1fb6e0,#3a7dff)' },
     { id: 'java_inherit', title: 'Inheritance',        emoji: '🧬', category: 'java',
       desc: 'Extend classes, override methods and use super in Java.',
       tags: ['extends', 'super', 'override'],
@@ -187,7 +193,7 @@ const ALL_MODULES = {
     { id: 'java_methods',  title: 'Methods',             emoji: '⚙️', category: 'java',
       desc: 'Declaring methods, parameters, return types, overloading, and static methods.',
       tags: ['Parameters', 'Return Types', 'Overloading'],
-      color: 'linear-gradient(135deg,#6c63ff,#8b5cf6)' },
+      color: 'linear-gradient(135deg,#1fb6e0,#3a7dff)' },
     { id: 'java_arrays',   title: 'Arrays',              emoji: '📦', category: 'java',
       desc: '1D and 2D arrays, traversal, searching, and basic array operations in Java.',
       tags: ['1D Arrays', '2D Arrays', 'Traversal'],
@@ -209,11 +215,11 @@ const ALL_MODULES = {
     { id: 'oop_poly',     title: 'Polymorphism',      emoji: '🎭', category: 'oop',
       desc: 'One interface, many implementations. Overloading vs overriding.',
       tags: ['Overload', 'Override', 'Interface'],
-      color: 'linear-gradient(135deg,#f093fb,#f5576c)' },
+      color: 'linear-gradient(135deg,#5ee7ff,#f5576c)' },
     { id: 'oop_encap',    title: 'Encapsulation',     emoji: '🔒', category: 'oop',
       desc: 'Hide internal details using access modifiers and getters/setters.',
       tags: ['private', 'public', 'getter', 'setter'],
-      color: 'linear-gradient(135deg,#6c63ff,#8b5cf6)' },
+      color: 'linear-gradient(135deg,#1fb6e0,#3a7dff)' },
     { id: 'oop_abstract', title: 'Abstraction',       emoji: '🌫️', category: 'oop',
       desc: 'Show only what matters. Abstract classes and interfaces explained.',
       tags: ['abstract', 'interface', 'implements'],
@@ -589,7 +595,7 @@ function renderCategoryCards() {
   if (!grid) return;
   grid.innerHTML = CATEGORIES.map(cat => `
     <div class="category-card" style="--cat-color:${cat.color}" onclick="selectCategory('${cat.id}')">
-      <div class="cat-emoji">${cat.emoji}</div>
+            <div class="cat-icon"><svg viewBox="0 0 24 24">${cat.icon}</svg></div>
       <div class="cat-title">${cat.title}</div>
       <div class="cat-desc">${cat.desc}</div>
       <div class="cat-tags">${cat.tags.map(t => `<span class="cat-tag">${t}</span>`).join('')}</div>
@@ -607,7 +613,7 @@ function selectCategory(catId) {
   }
   MODULES = ALL_MODULES[catId] || [];
   const cat = CATEGORIES.find(c => c.id === catId);
-  document.getElementById('homeTitle').textContent    = cat.emoji + ' ' + cat.title;
+  document.getElementById('homeTitle').textContent    = cat.title;
   document.getElementById('homeSubtitle').textContent = cat.desc;
   showPage('homePage');
   renderModuleCards();
@@ -743,8 +749,8 @@ function updateProgress() {
   document.getElementById('sidebarPct').textContent   = pct + '%';
   document.getElementById('sidebarFill').style.width  = pct + '%';
   setTimeout(() => {
-    drawPieChartFixed('progressPie', completedModules.size, total,                    '#6c63ff', '#8b5cf6', 50);
-    drawPieChartFixed('xpPie',       Math.min(xp, 200),    200,                      '#f093fb', '#f5576c', 50);
+    drawPieChartFixed('progressPie', completedModules.size, total,                    '#1fb6e0', '#3a7dff', 50);
+    drawPieChartFixed('xpPie',       Math.min(xp, 200),    200,                      '#5ee7ff', '#f5576c', 50);
     drawPieChartFixed('quizPie',     quizScore, Math.max(quizQuestions.length, 1),   '#43e97b', '#38f9d7', 50);
   }, 200);
 }
@@ -769,7 +775,7 @@ function formatBotReply(text, withFollowup) {
     const id = 'followup_' + Date.now();
     html += `
       <div class="followup-box" id="${id}">
-        <p style="font-size:12px;color:#a5b4fc;margin-bottom:6px;">✏️ Your answer:</p>
+        <p style="font-size:12px;color:#8fe6ff;margin-bottom:6px;">✏️ Your answer:</p>
         <textarea class="followup-input" placeholder="Type your answer here…" rows="3"></textarea>
         <button class="btn-primary followup-btn" onclick="submitExplainFollowup('${id}')">Submit Answer ↑</button>
       </div>`;
@@ -1041,7 +1047,7 @@ function drawConceptPlaceholder() {
   canvas.height = 230 * (window.devicePixelRatio || 1);
   ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
   ctx.clearRect(0, 0, w, 230);
-  ctx.fillStyle   = 'rgba(108,99,255,0.15)';
+  ctx.fillStyle   = 'rgba(31,182,224,0.15)';
   ctx.font        = '16px Inter';
   ctx.textAlign   = 'center';
   ctx.fillText('Click "Explain This" to learn about this topic 🚀', w / 2, 115);
@@ -1114,11 +1120,11 @@ function drawArrayBoxes(ctx, w, n, startX, bw, gap, hlIndex, labelTop) {
   ctx.fillText(labelTop, startX, 20);
   for (let i = 0; i < n; i++) {
     const x = startX + i * (bw + gap), hl = i === hlIndex;
-    ctx.fillStyle   = hl ? 'rgba(108,99,255,0.5)' : 'rgba(108,99,255,0.15)';
-    ctx.strokeStyle = hl ? '#6c63ff' : 'rgba(108,99,255,0.3)';
+    ctx.fillStyle   = hl ? 'rgba(31,182,224,0.5)' : 'rgba(31,182,224,0.15)';
+    ctx.strokeStyle = hl ? '#1fb6e0' : 'rgba(31,182,224,0.3)';
     ctx.lineWidth   = hl ? 2 : 1;
     roundRect(ctx, x, 35, bw, 60, 6);
-    ctx.fillStyle = hl ? '#fff' : '#a5b4fc';
+    ctx.fillStyle = hl ? '#fff' : '#8fe6ff';
     ctx.font      = `${hl ? 700 : 600} 16px Inter`;
     ctx.textAlign = 'center';
     ctx.fillText(vizData[i], x + bw / 2, 72);
@@ -1176,7 +1182,7 @@ function vizArraysIndexing(animate) {
     ctx.fillStyle = '#94a3b8'; ctx.font = '11px "Courier New"'; ctx.textAlign = 'center';
     for (let i = 0; i <= Math.min(step, n - 1); i++) {
       const x = startX + i * (bw + gap);
-      ctx.fillStyle = i === step ? '#a5b4fc' : '#475569';
+      ctx.fillStyle = i === step ? '#8fe6ff' : '#475569';
       ctx.fillText(`arr[${i}]=${vizData[i]}`, x + bw / 2, 200);
     }
     ctx.textAlign = 'left';
@@ -1234,16 +1240,16 @@ function drawLLNodes(ctx, values, sx, y, bw, bh, gap, activeIdx, highlightColor,
   ctx.fillText(label, sx - 4, y - 14);
   for (let i = 0; i < values.length; i++) {
     const x = sx + i * (bw + gap), hl = i === activeIdx;
-    const hc = highlightColor || '#ff6584';
-    ctx.fillStyle   = hl ? hc + '4D' : 'rgba(108,99,255,0.12)';
-    ctx.strokeStyle = hl ? hc : 'rgba(108,99,255,0.4)';
+    const hc = highlightColor || '#3a7dff';
+    ctx.fillStyle   = hl ? hc + '4D' : 'rgba(31,182,224,0.12)';
+    ctx.strokeStyle = hl ? hc : 'rgba(31,182,224,0.4)';
     ctx.lineWidth   = hl ? 2 : 1;
     roundRect(ctx, x, y, bw * 0.6, bh, 6);
     ctx.fillStyle   = 'rgba(255,255,255,0.04)';
     ctx.strokeStyle = 'rgba(255,255,255,0.1)';
     ctx.lineWidth   = 1;
     roundRect(ctx, x + bw * 0.6, y, bw * 0.4, bh, 6);
-    ctx.fillStyle = hl ? '#fff' : '#a5b4fc';
+    ctx.fillStyle = hl ? '#fff' : '#8fe6ff';
     ctx.font      = `${hl ? 700 : 600} 15px Inter`;
     ctx.textAlign = 'center';
     ctx.fillText(values[i], x + bw * 0.3, y + 27);
@@ -1251,10 +1257,10 @@ function drawLLNodes(ctx, values, sx, y, bw, bh, gap, activeIdx, highlightColor,
     ctx.fillText(i < values.length - 1 ? '→' : '∅', x + bw * 0.8, y + 27);
     if (i < values.length - 1) {
       const ax = x + bw, ay = y + bh / 2;
-      ctx.strokeStyle = hl ? hc : 'rgba(108,99,255,0.3)';
+      ctx.strokeStyle = hl ? hc : 'rgba(31,182,224,0.3)';
       ctx.lineWidth   = 1.5;
       ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + gap - 4, ay); ctx.stroke();
-      arrowHead(ctx, ax + gap - 4, ay, hl ? hc : 'rgba(108,99,255,0.3)');
+      arrowHead(ctx, ax + gap - 4, ay, hl ? hc : 'rgba(31,182,224,0.3)');
     }
   }
   ctx.textAlign = 'left';
@@ -1273,7 +1279,7 @@ function vizLinkedListTraverse(animate) {
   let active = -1, step = 0;
   function draw(isFinal) {
     ctx.clearRect(0, 0, w, 230);
-    drawLLNodes(ctx, values, sx, y, bw, bh, gap, active, '#ff6584', 'HEAD');
+    drawLLNodes(ctx, values, sx, y, bw, bh, gap, active, '#3a7dff', 'HEAD');
     if (!animate || isFinal) return;
     if (step < values.length) {
       active = step;
@@ -1405,7 +1411,7 @@ function vizStackLIFO(animate) {
       ctx.strokeStyle = hl ? '#4fc3f7' : 'rgba(79,195,247,0.3)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, cx - 58, sy, 116, bh - 2, 5);
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc';
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff';
       ctx.font      = `${hl ? 700 : 500} 13px Inter`;
       ctx.fillText(val, cx, sy + 22);
     });
@@ -1460,7 +1466,7 @@ function vizQueue(animate) {
       ctx.strokeStyle = hl ? '#43e97b' : 'rgba(79,195,247,0.4)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, x, 90, bw, bh, 6);
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc';
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff';
       ctx.font      = `${hl ? 700 : 500} 13px Inter`;
       ctx.fillText(val, x + bw / 2, 90 + bh / 2 + 5);
     });
@@ -1513,9 +1519,9 @@ function drawBinarySearchFrame(ctx, w, arr, n, sx, bw, gap, lo, hi, mid, target,
   ctx.fillText(`Target: ${target}`, sx, 18);
   for (let i = 0; i < n; i++) {
     const x = sx + i * (bw + gap);
-    let bg = 'rgba(108,99,255,0.1)', border = 'rgba(108,99,255,0.25)', txtCol = '#a5b4fc';
+    let bg = 'rgba(31,182,224,0.1)', border = 'rgba(31,182,224,0.25)', txtCol = '#8fe6ff';
     if (phase === 'found' && i === mid)      { bg = 'rgba(67,233,123,0.3)';  border = '#43e97b'; txtCol = '#fff'; }
-    else if (i === mid && phase !== 'found') { bg = 'rgba(255,101,132,0.3)'; border = '#ff6584'; txtCol = '#fff'; }
+    else if (i === mid && phase !== 'found') { bg = 'rgba(255,101,132,0.3)'; border = '#3a7dff'; txtCol = '#fff'; }
     else if (i < lo || i > hi)               { bg = 'rgba(255,255,255,0.02)'; border = 'rgba(255,255,255,0.06)'; txtCol = '#334155'; }
     ctx.fillStyle = bg; ctx.strokeStyle = border; ctx.lineWidth = 2;
     roundRect(ctx, x, 30, bw, 50, 6);
@@ -1525,10 +1531,10 @@ function drawBinarySearchFrame(ctx, w, arr, n, sx, bw, gap, lo, hi, mid, target,
     ctx.fillText(i, x + bw / 2, 96);
   }
   if (lo <= hi) {
-    ctx.fillStyle = '#6c63ff'; ctx.font = '700 10px Inter';
+    ctx.fillStyle = '#1fb6e0'; ctx.font = '700 10px Inter';
     if (lo >= 0)  ctx.fillText('lo',  sx + lo  * (bw + gap) + bw / 2 - 6, 112);
     if (hi < n)   ctx.fillText('hi',  sx + hi  * (bw + gap) + bw / 2 - 6, 122);
-    if (mid >= 0) { ctx.fillStyle = '#ff6584'; ctx.fillText('mid', sx + mid * (bw + gap) + bw / 2 - 9, 132); }
+    if (mid >= 0) { ctx.fillStyle = '#3a7dff'; ctx.fillText('mid', sx + mid * (bw + gap) + bw / 2 - 9, 132); }
   }
   if (phase === 'notfound') {
     ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
@@ -1633,8 +1639,8 @@ function vizSortingBubble(animate) {
     for (let k = 0; k < n; k++) {
       const x = sx + k * (bw + gap), h = barH(arr[k]);
       const hl = k === ci || k === cj, done = i >= n - 1;
-      ctx.fillStyle   = done ? 'rgba(34,197,94,0.5)' : (hl ? '#ff6584' : 'rgba(108,99,255,0.5)');
-      ctx.strokeStyle = hl ? '#ff6584' : 'rgba(108,99,255,0.2)';
+      ctx.fillStyle   = done ? 'rgba(34,197,94,0.5)' : (hl ? '#3a7dff' : 'rgba(31,182,224,0.5)');
+      ctx.strokeStyle = hl ? '#3a7dff' : 'rgba(31,182,224,0.2)';
       ctx.lineWidth   = 1;
       roundRect(ctx, x, 210 - h, bw, h, 4);
       ctx.fillStyle = '#475569'; ctx.font = '10px Inter'; ctx.textAlign = 'center';
@@ -1707,10 +1713,10 @@ function vizSortingMerge(animate) {
     for (let k = 0; k < n; k++) {
       const x = sx + k * (bw + gap), h = barH(data[k]);
       let inRange = frame && k >= frame.lo && k < frame.hi;
-      let color = 'rgba(108,99,255,0.45)';
+      let color = 'rgba(31,182,224,0.45)';
       if (inRange) color = frame.type === 'merge' ? 'rgba(67,233,123,0.55)' : 'rgba(255,101,132,0.5)';
       ctx.fillStyle   = color;
-      ctx.strokeStyle = inRange ? (frame.type === 'merge' ? '#43e97b' : '#ff6584') : 'rgba(108,99,255,0.2)';
+      ctx.strokeStyle = inRange ? (frame.type === 'merge' ? '#43e97b' : '#3a7dff') : 'rgba(31,182,224,0.2)';
       ctx.lineWidth   = inRange ? 2 : 1;
       roundRect(ctx, x, 130 - h, bw, h, 4);
       ctx.fillStyle = '#475569'; ctx.font = '10px Inter'; ctx.textAlign = 'center';
@@ -1720,7 +1726,7 @@ function vizSortingMerge(animate) {
     // Divider line for split ranges
     if (frame && frame.type === 'split') {
       const midX = sx + frame.mid * (bw + gap) - gap / 2;
-      ctx.strokeStyle = '#ff6584'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = '#3a7dff'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
       ctx.beginPath(); ctx.moveTo(midX, 10); ctx.lineTo(midX, 150); ctx.stroke();
       ctx.setLineDash([]);
     }
@@ -1778,17 +1784,17 @@ function drawTreeNodes(ctx, w, nodes, activeSet, extraNode) {
   nodes.forEach((n, i) => {
     if (n.parent === null) return;
     const p = nodes[n.parent];
-    ctx.strokeStyle = activeSet.has(i) ? 'rgba(108,99,255,0.7)' : 'rgba(255,255,255,0.08)';
+    ctx.strokeStyle = activeSet.has(i) ? 'rgba(31,182,224,0.7)' : 'rgba(255,255,255,0.08)';
     ctx.lineWidth   = 1.5;
     ctx.beginPath(); ctx.moveTo(p.x * w, p.y + 14); ctx.lineTo(n.x * w, n.y + 14); ctx.stroke();
   });
   nodes.forEach((n, i) => {
     const hl = activeSet.has(i);
-    ctx.fillStyle   = hl ? '#6c63ff' : 'rgba(108,99,255,0.15)';
-    ctx.strokeStyle = hl ? '#a5b4fc' : 'rgba(108,99,255,0.3)';
+    ctx.fillStyle   = hl ? '#1fb6e0' : 'rgba(31,182,224,0.15)';
+    ctx.strokeStyle = hl ? '#8fe6ff' : 'rgba(31,182,224,0.3)';
     ctx.lineWidth   = hl ? 2 : 1;
     ctx.beginPath(); ctx.arc(n.x * w, n.y + 14, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = hl ? '#fff' : '#a5b4fc';
+    ctx.fillStyle = hl ? '#fff' : '#8fe6ff';
     ctx.font      = `${hl ? 700 : 500} 13px Inter`;
     ctx.textAlign = 'center';
     ctx.fillText(n.v, n.x * w, n.y + 19);
@@ -1927,15 +1933,15 @@ function drawGraphNodes(ctx, w, positions, visited, visitOrder) {
   ctx.clearRect(0, 0, w, 230);
   GRAPH_EDGES.forEach(([a, b]) => {
     const both = visited.has(a) && visited.has(b);
-    ctx.strokeStyle = both ? 'rgba(108,99,255,0.6)' : 'rgba(255,255,255,0.08)';
+    ctx.strokeStyle = both ? 'rgba(31,182,224,0.6)' : 'rgba(255,255,255,0.08)';
     ctx.lineWidth   = both ? 2 : 1;
     ctx.beginPath(); ctx.moveTo(positions[a].x, positions[a].y);
     ctx.lineTo(positions[b].x, positions[b].y); ctx.stroke();
   });
   positions.forEach((p, i) => {
     const hl = visited.has(i);
-    ctx.fillStyle   = hl ? '#6c63ff' : 'rgba(108,99,255,0.12)';
-    ctx.strokeStyle = hl ? '#a5b4fc' : 'rgba(108,99,255,0.3)';
+    ctx.fillStyle   = hl ? '#1fb6e0' : 'rgba(31,182,224,0.12)';
+    ctx.strokeStyle = hl ? '#8fe6ff' : 'rgba(31,182,224,0.3)';
     ctx.lineWidth   = hl ? 2 : 1;
     ctx.beginPath(); ctx.arc(p.x, p.y, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = hl ? '#fff' : '#94a3b8';
@@ -2048,12 +2054,12 @@ function drawHashBuckets(ctx, w, buckets, hlIdx, title) {
     const x = 20 + col * (bw + 10), y = 28 + row * (bh + 6 + (bucket && bucket.length > 1 ? (bucket.length - 1) * 22 : 0));
     const h = i === hlIdx;
     const filled = bucket && bucket.length > 0;
-    ctx.fillStyle   = h ? 'rgba(67,233,123,0.3)' : (filled ? 'rgba(108,99,255,0.2)' : 'rgba(255,255,255,0.03)');
-    ctx.strokeStyle = h ? '#43e97b' : (filled ? 'rgba(108,99,255,0.5)' : 'rgba(255,255,255,0.08)');
+    ctx.fillStyle   = h ? 'rgba(67,233,123,0.3)' : (filled ? 'rgba(31,182,224,0.2)' : 'rgba(255,255,255,0.03)');
+    ctx.strokeStyle = h ? '#43e97b' : (filled ? 'rgba(31,182,224,0.5)' : 'rgba(255,255,255,0.08)');
     ctx.lineWidth   = h ? 2 : 1;
     const boxH = filled ? bh + (bucket.length - 1) * 20 : bh;
     roundRect(ctx, x, y, bw, boxH, 5);
-    ctx.fillStyle = filled ? '#a5b4fc' : '#334155';
+    ctx.fillStyle = filled ? '#8fe6ff' : '#334155';
     ctx.font      = filled ? '700 10px Inter' : '10px Inter';
     ctx.textAlign = 'center';
     if (filled) {
@@ -2149,9 +2155,9 @@ function vizHashingCollision(animate) {
 function vizPyVariables(animate) {
   const { ctx, w } = setupCanvas();
   const vars = [
-    { name: 'age',    value: '25',      type: 'int',   color: '#6c63ff' },
+    { name: 'age',    value: '25',      type: 'int',   color: '#1fb6e0' },
     { name: 'price',  value: '9.99',    type: 'float', color: '#43e97b' },
-    { name: 'name',   value: '"Alice"', type: 'str',   color: '#f093fb' },
+    { name: 'name',   value: '"Alice"', type: 'str',   color: '#5ee7ff' },
     { name: 'active', value: 'True',    type: 'bool',  color: '#f9ca24' },
   ];
   const bw = Math.min(160, (w - 60) / vars.length - 12);
@@ -2178,7 +2184,7 @@ function vizPyVariables(animate) {
       ctx.fillStyle = v.color; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'center';
       ctx.fillText(v.type, x + bw / 2, 57);
       // Value
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc';
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff';
       ctx.font      = `bold ${hl ? 17 : 15}px Inter`;
       ctx.fillText(v.value, x + bw / 2, 105);
       // Variable name
@@ -2217,10 +2223,10 @@ function vizPyFunctions(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
   const steps = [
-    { label: 'def greet(name):', color: '#6c63ff', y: 30 },
-    { label: '  msg = "Hello, " + name', color: '#a5b4fc', y: 72 },
+    { label: 'def greet(name):', color: '#1fb6e0', y: 30 },
+    { label: '  msg = "Hello, " + name', color: '#8fe6ff', y: 72 },
     { label: '  return msg', color: '#43e97b', y: 114 },
-    { label: 'greet("Alice")', color: '#f093fb', y: 170, call: true },
+    { label: 'greet("Alice")', color: '#5ee7ff', y: 170, call: true },
   ];
   let active = -1, step = 0;
 
@@ -2236,7 +2242,7 @@ function vizPyFunctions(animate) {
       ctx.strokeStyle = hl ? s.color : 'rgba(255,255,255,0.1)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, bx, s.y, bw2, bh, 6);
-      ctx.fillStyle = hl ? '#fff' : (i === 3 ? '#f093fb' : '#a5b4fc');
+      ctx.fillStyle = hl ? '#fff' : (i === 3 ? '#5ee7ff' : '#8fe6ff');
       ctx.font      = `${hl ? 'bold' : '500'} 13px 'Courier New', monospace`;
       ctx.textAlign = 'center';
       ctx.fillText(s.label, cx, s.y + 21);
@@ -2288,18 +2294,18 @@ function vizPyListMutable(animate) {
     ctx.clearRect(0, 0, w, 230);
     ctx.fillStyle = '#475569'; ctx.font = '11px Inter'; ctx.textAlign = 'center';
     ctx.fillText('Python List — Mutable, Dynamic Array', w / 2, 16);
-    ctx.fillStyle = '#6c63ff'; ctx.font = 'bold 12px Inter';
+    ctx.fillStyle = '#1fb6e0'; ctx.font = 'bold 12px Inter';
     ctx.textAlign = 'left';
     ctx.fillText('my_list =', 20, 68);
 
     const startX = (w - list.length * (bw + gap) + gap) / 2;
     list.forEach((val, i) => {
       const x = startX + i * (bw + gap), isHl = i === hl;
-      ctx.fillStyle   = isHl ? 'rgba(108,99,255,0.5)' : 'rgba(108,99,255,0.15)';
-      ctx.strokeStyle = isHl ? '#6c63ff' : 'rgba(108,99,255,0.35)';
+      ctx.fillStyle   = isHl ? 'rgba(31,182,224,0.5)' : 'rgba(31,182,224,0.15)';
+      ctx.strokeStyle = isHl ? '#1fb6e0' : 'rgba(31,182,224,0.35)';
       ctx.lineWidth   = isHl ? 2 : 1;
       roundRect(ctx, x, 40, bw, 48, 8);
-      ctx.fillStyle = isHl ? '#fff' : '#a5b4fc';
+      ctx.fillStyle = isHl ? '#fff' : '#8fe6ff';
       ctx.font      = `bold ${isHl ? 16 : 14}px Inter`;
       ctx.textAlign = 'center';
       ctx.fillText(val, x + bw / 2, 70);
@@ -2308,7 +2314,7 @@ function vizPyListMutable(animate) {
     });
 
     if (step < ops.length) {
-      ctx.fillStyle = '#f093fb'; ctx.font = 'bold 13px Inter'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#5ee7ff'; ctx.font = 'bold 13px Inter'; ctx.textAlign = 'center';
       ctx.fillText('Next: my_list.' + ops[step], w / 2, 130);
     } else {
       ctx.fillStyle = '#43e97b'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
@@ -2348,7 +2354,7 @@ function vizPyTuple(animate) {
     ctx.clearRect(0, 0, w, 230);
     ctx.fillStyle = '#475569'; ctx.font = '11px Inter'; ctx.textAlign = 'center';
     ctx.fillText('Python Tuple — Immutable, Fixed Sequence', w / 2, 16);
-    ctx.fillStyle = '#f093fb'; ctx.font = 'bold 12px Inter';
+    ctx.fillStyle = '#5ee7ff'; ctx.font = 'bold 12px Inter';
     ctx.textAlign = 'left';
     ctx.fillText('my_tuple =', 20, 68);
 
@@ -2359,7 +2365,7 @@ function vizPyTuple(animate) {
       ctx.strokeStyle = locked ? '#ef4444' : 'rgba(240,147,251,0.4)';
       ctx.lineWidth   = locked ? 2 : 1;
       roundRect(ctx, x, 40, bw, 48, 8);
-      ctx.fillStyle = locked ? '#fca5a5' : '#f093fb';
+      ctx.fillStyle = locked ? '#fca5a5' : '#5ee7ff';
       ctx.font      = 'bold 14px Inter';
       ctx.textAlign = 'center';
       ctx.fillText(val, x + bw / 2, 70);
@@ -2423,17 +2429,17 @@ function vizPyLoopsFor(animate) {
     ctx.fillText('for i in range(6): — Loop Iteration', cx, 16);
 
     const bw2 = Math.min(360, w - 60), bx = cx - bw2 / 2;
-    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.strokeStyle = 'rgba(108,99,255,0.3)'; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.strokeStyle = 'rgba(31,182,224,0.3)'; ctx.lineWidth = 1;
     roundRect(ctx, bx, 26, bw2, 30, 6);
-    ctx.fillStyle = '#a5b4fc'; ctx.font = '13px "Courier New", monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#8fe6ff'; ctx.font = '13px "Courier New", monospace'; ctx.textAlign = 'center';
     ctx.fillText(`for i in range(${total}):  print(i)`, cx, 46);
 
     const r = 22, spacing = Math.min(50, (w - 80) / total);
     const startX2 = cx - (total * spacing) / 2 + spacing / 2;
     for (let i = 0; i < total; i++) {
       const x = startX2 + i * spacing, hl = i < current;
-      ctx.fillStyle   = hl ? '#6c63ff' : 'rgba(255,255,255,0.05)';
-      ctx.strokeStyle = hl ? '#a5b4fc' : 'rgba(255,255,255,0.1)';
+      ctx.fillStyle   = hl ? '#1fb6e0' : 'rgba(255,255,255,0.05)';
+      ctx.strokeStyle = hl ? '#8fe6ff' : 'rgba(255,255,255,0.1)';
       ctx.lineWidth   = hl ? 2 : 1;
       ctx.beginPath(); ctx.arc(x, 105, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = hl ? '#fff' : '#475569';
@@ -2446,7 +2452,7 @@ function vizPyLoopsFor(animate) {
     const pw = Math.min(360, w - 60), px = cx - pw / 2;
     ctx.fillStyle = 'rgba(255,255,255,0.07)';
     roundRect(ctx, px, 148, pw, 10, 5);
-    ctx.fillStyle = '#6c63ff';
+    ctx.fillStyle = '#1fb6e0';
     if (pct > 0) roundRect(ctx, px, 148, pw * pct, 10, 5);
 
     ctx.fillStyle = '#64748b'; ctx.font = '11px Inter'; ctx.textAlign = 'center';
@@ -2481,9 +2487,9 @@ function vizPyLoopsWhile(animate) {
     ctx.fillText('while count < 5: — Condition-Controlled Loop', cx, 16);
 
     const bw2 = Math.min(340, w - 60), bx = cx - bw2 / 2;
-    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.strokeStyle = 'rgba(108,99,255,0.3)'; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.strokeStyle = 'rgba(31,182,224,0.3)'; ctx.lineWidth = 1;
     roundRect(ctx, bx, 26, bw2, 60, 6);
-    ctx.fillStyle = '#a5b4fc'; ctx.font = '12px "Courier New", monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#8fe6ff'; ctx.font = '12px "Courier New", monospace'; ctx.textAlign = 'center';
     ctx.fillText('while count < 5:', cx, 46);
     ctx.fillText('  print(count); count += 1', cx, 64);
 
@@ -2545,17 +2551,17 @@ function vizPyLoopsIfElse(animate) {
     ctx.fillText('if-elif-else — Branching Logic', cx, 16);
 
     const bw2 = Math.min(320, w - 60), bx = cx - bw2 / 2;
-    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.strokeStyle = 'rgba(108,99,255,0.3)'; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.strokeStyle = 'rgba(31,182,224,0.3)'; ctx.lineWidth = 1;
     roundRect(ctx, bx, 26, bw2, 76, 6);
-    ctx.fillStyle = '#a5b4fc'; ctx.font = '11px "Courier New", monospace'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#8fe6ff'; ctx.font = '11px "Courier New", monospace'; ctx.textAlign = 'left';
     const lines2 = ['if n > 0:', '  print("positive")', 'elif n == 0:', '  print("zero")', 'else:', '  print("negative")'];
     lines2.forEach((l, i) => ctx.fillText(l, bx + 16, 42 + i * 12));
 
     // Current value box
     const vx = cx, vy = 130;
-    ctx.fillStyle = 'rgba(108,99,255,0.15)'; ctx.strokeStyle = '#6c63ff'; ctx.lineWidth = 1.5;
+    ctx.fillStyle = 'rgba(31,182,224,0.15)'; ctx.strokeStyle = '#1fb6e0'; ctx.lineWidth = 1.5;
     roundRect(ctx, vx - 50, vy - 18, 100, 36, 8);
-    ctx.fillStyle = '#a5b4fc'; ctx.font = 'bold 14px Inter'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#8fe6ff'; ctx.font = 'bold 14px Inter'; ctx.textAlign = 'center';
     ctx.fillText(idx >= 0 ? `n = ${tests[idx]}` : 'n = ?', vx, vy + 5);
 
     // Branch result
@@ -2599,9 +2605,9 @@ function vizPyLoopsBreak(animate) {
     ctx.fillText('break — Exit the loop early', cx, 16);
 
     const bw2 = Math.min(360, w - 60), bx = cx - bw2 / 2;
-    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.strokeStyle = 'rgba(108,99,255,0.3)'; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.strokeStyle = 'rgba(31,182,224,0.3)'; ctx.lineWidth = 1;
     roundRect(ctx, bx, 26, bw2, 46, 6);
-    ctx.fillStyle = '#a5b4fc'; ctx.font = '12px "Courier New", monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#8fe6ff'; ctx.font = '12px "Courier New", monospace'; ctx.textAlign = 'center';
     ctx.fillText('for i in range(8):', cx, 44);
     ctx.fillText(`  if i == ${breakAt}: break`, cx, 60);
 
@@ -2614,7 +2620,7 @@ function vizPyLoopsBreak(animate) {
       let fill = 'rgba(255,255,255,0.05)', stroke = 'rgba(255,255,255,0.1)', txt = '#475569';
       if (visited) {
         if (isBreakPoint && broke) { fill = 'rgba(239,68,68,0.4)'; stroke = '#ef4444'; txt = '#fff'; }
-        else { fill = 'rgba(108,99,255,0.5)'; stroke = '#a5b4fc'; txt = '#fff'; }
+        else { fill = 'rgba(31,182,224,0.5)'; stroke = '#8fe6ff'; txt = '#fff'; }
       }
       ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = visited ? 2 : 1;
       ctx.beginPath(); ctx.arc(x, 110, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -2668,11 +2674,11 @@ function vizPyOOP(animate) {
     ctx.clearRect(0, 0, w, 230);
     // Class box
     const clsHl = phase === 'class' || phase === 'both';
-    ctx.fillStyle   = clsHl ? 'rgba(108,99,255,0.25)' : 'rgba(108,99,255,0.08)';
-    ctx.strokeStyle = clsHl ? '#6c63ff' : 'rgba(108,99,255,0.3)';
+    ctx.fillStyle   = clsHl ? 'rgba(31,182,224,0.25)' : 'rgba(31,182,224,0.08)';
+    ctx.strokeStyle = clsHl ? '#1fb6e0' : 'rgba(31,182,224,0.3)';
     ctx.lineWidth   = clsHl ? 2 : 1;
     roundRect(ctx, classBox.x, classBox.y, classBox.w, classBox.h, 10);
-    ctx.fillStyle = clsHl ? '#a5b4fc' : '#475569';
+    ctx.fillStyle = clsHl ? '#8fe6ff' : '#475569';
     ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText('class Dog:', classBox.x + classBox.w / 2, classBox.y + 24);
     ctx.fillStyle = '#64748b'; ctx.font = '11px "Courier New"';
@@ -2691,7 +2697,7 @@ function vizPyOOP(animate) {
     ctx.fillText('my_dog = Dog("Rex")', objBox.x + objBox.w / 2, objBox.y + 24);
     ctx.fillStyle = '#64748b'; ctx.font = '11px Inter';
     ['Instance of Dog', 'name = "Rex"', '.bark() → "Woof!"'].forEach((line, i) => {
-      ctx.fillStyle = objHl ? '#a5b4fc' : '#475569';
+      ctx.fillStyle = objHl ? '#8fe6ff' : '#475569';
       ctx.fillText(line, objBox.x + objBox.w / 2, objBox.y + 50 + i * 22);
     });
 
@@ -2706,7 +2712,7 @@ function vizPyOOP(animate) {
     }
 
     // Labels
-    ctx.fillStyle = '#6c63ff'; ctx.font = 'bold 11px Inter';
+    ctx.fillStyle = '#1fb6e0'; ctx.font = 'bold 11px Inter';
     ctx.fillText('BLUEPRINT', classBox.x + classBox.w / 2, classBox.y + classBox.h + 16);
     ctx.fillStyle = '#43e97b';
     ctx.fillText('OBJECT (Instance)', objBox.x + objBox.w / 2, objBox.y + objBox.h + 16);
@@ -2788,8 +2794,8 @@ function vizPyFileWrite(animate) {
   const cx = w / 2;
   const ops2 = [
     { label: 'open("data.txt", "w")', color: '#f9ca24', icon: '📂', desc: 'Creates file (or wipes existing!)' },
-    { label: 'file.write("Hello!")',  color: '#6c63ff', icon: '✏️', desc: 'Writes data to the file' },
-    { label: 'file.close()',          color: '#f093fb', icon: '🔒', desc: 'Saves & closes the file' },
+    { label: 'file.write("Hello!")',  color: '#1fb6e0', icon: '✏️', desc: 'Writes data to the file' },
+    { label: 'file.close()',          color: '#5ee7ff', icon: '🔒', desc: 'Saves & closes the file' },
   ];
   let step = 0;
   const before = ['(file did not exist', ' or had old content)'];
@@ -2824,7 +2830,7 @@ function vizPyFileRead(animate) {
   const ops2 = [
     { label: 'open("data.txt", "r")', color: '#43e97b', icon: '👁️', desc: 'Opens file for reading only' },
     { label: 'file.read()',           color: '#4facfe', icon: '📖', desc: 'Reads entire file as a string' },
-    { label: 'file.close()',          color: '#f093fb', icon: '🔒', desc: 'Closes the file' },
+    { label: 'file.close()',          color: '#5ee7ff', icon: '🔒', desc: 'Closes the file' },
   ];
   let step = 0;
   const fileLines = ['Hello!', 'Welcome to Python.'];
@@ -2857,8 +2863,8 @@ function vizPyFileAppend(animate) {
   const cx = w / 2;
   const ops2 = [
     { label: 'open("data.txt", "a")',    color: '#f9ca24', icon: '📂', desc: 'Opens file, cursor at the end' },
-    { label: 'file.write("More text!")', color: '#6c63ff', icon: '✏️', desc: 'Adds new content at the end' },
-    { label: 'file.close()',             color: '#f093fb', icon: '🔒', desc: 'Saves & closes the file' },
+    { label: 'file.write("More text!")', color: '#1fb6e0', icon: '✏️', desc: 'Adds new content at the end' },
+    { label: 'file.close()',             color: '#5ee7ff', icon: '🔒', desc: 'Saves & closes the file' },
   ];
   let step = 0;
   const before = ['Hello!'];
@@ -2895,9 +2901,9 @@ function vizJavaBasics(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
   const vars = [
-    { type: 'int',     name: 'age',    value: '25',      color: '#6c63ff' },
+    { type: 'int',     name: 'age',    value: '25',      color: '#1fb6e0' },
     { type: 'double',  name: 'price',  value: '9.99',    color: '#43e97b' },
-    { type: 'String',  name: 'name',   value: '"Alice"', color: '#f093fb' },
+    { type: 'String',  name: 'name',   value: '"Alice"', color: '#5ee7ff' },
     { type: 'boolean', name: 'active', value: 'true',    color: '#f9ca24' },
   ];
   let step = 0, activeIdx = -1;
@@ -2919,7 +2925,7 @@ function vizJavaBasics(animate) {
       ctx.fillStyle = v.color; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
       ctx.fillText(v.type, x + bw2 / 2, 52);
       // Value
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc'; ctx.font = `bold 14px Inter`;
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff'; ctx.font = `bold 14px Inter`;
       ctx.fillText(v.value, x + bw2 / 2, 100);
       // Name
       ctx.fillStyle = '#64748b'; ctx.font = '11px "Courier New"';
@@ -2957,12 +2963,12 @@ function vizJavaDefineClass(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
   const lines = [
-    { text: 'class Car {',                  color: '#6c63ff', indent: 0 },
-    { text: '  String brand;',              color: '#a5b4fc', indent: 1 },
-    { text: '  Car(String b) {',            color: '#f093fb', indent: 1 },
-    { text: '    this.brand = b; }',        color: '#a5b4fc', indent: 2 },
+    { text: 'class Car {',                  color: '#1fb6e0', indent: 0 },
+    { text: '  String brand;',              color: '#8fe6ff', indent: 1 },
+    { text: '  Car(String b) {',            color: '#5ee7ff', indent: 1 },
+    { text: '    this.brand = b; }',        color: '#8fe6ff', indent: 2 },
     { text: '  void drive() {',             color: '#43e97b', indent: 1 },
-    { text: '    System.out.println(brand); } }', color: '#a5b4fc', indent: 2 },
+    { text: '    System.out.println(brand); } }', color: '#8fe6ff', indent: 2 },
     { text: 'Car c = new Car("Toyota");',   color: '#f9ca24', indent: 0 },
   ];
   let step = 0;
@@ -3008,7 +3014,7 @@ function vizJavaCreateObject(animate) {
   const classDef = { x: cx - 90, y: 16, w: 180, h: 64 };
   const objects = [
     { brand: 'Toyota', color: '#43e97b', x: cx - 220, y: 130 },
-    { brand: 'Honda',  color: '#f093fb', x: cx - 60,  y: 130 },
+    { brand: 'Honda',  color: '#5ee7ff', x: cx - 60,  y: 130 },
     { brand: 'Tesla',  color: '#4facfe', x: cx + 100, y: 130 },
   ];
   let step = 0;
@@ -3016,9 +3022,9 @@ function vizJavaCreateObject(animate) {
   function draw() {
     ctx.clearRect(0, 0, w, 230);
     // class box
-    ctx.fillStyle = 'rgba(108,99,255,0.15)'; ctx.strokeStyle = '#6c63ff'; ctx.lineWidth = 1.5;
+    ctx.fillStyle = 'rgba(31,182,224,0.15)'; ctx.strokeStyle = '#1fb6e0'; ctx.lineWidth = 1.5;
     roundRect(ctx, classDef.x, classDef.y, classDef.w, classDef.h, 8);
-    ctx.fillStyle = '#a5b4fc'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#8fe6ff'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText('class Car { String brand; }', cx, classDef.y + 26);
     ctx.fillStyle = '#475569'; ctx.font = '10px Inter';
     ctx.fillText('ONE blueprint', cx, classDef.y + 46);
@@ -3032,7 +3038,7 @@ function vizJavaCreateObject(animate) {
       roundRect(ctx, obj.x, obj.y, bw2, 60, 8);
       ctx.fillStyle = hl ? obj.color : '#475569'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
       ctx.fillText(`new Car("${obj.brand}")`, obj.x + bw2 / 2, obj.y + 22);
-      ctx.fillStyle = hl ? '#a5b4fc' : '#334155'; ctx.font = '10px Inter';
+      ctx.fillStyle = hl ? '#8fe6ff' : '#334155'; ctx.font = '10px Inter';
       ctx.fillText(`brand = "${obj.brand}"`, obj.x + bw2 / 2, obj.y + 42);
       if (hl) {
         ctx.strokeStyle = obj.color; ctx.lineWidth = 1.5;
@@ -3074,7 +3080,7 @@ function vizJavaInherit(animate) {
 function vizJavaInheritSingle(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
-  const parent = { x: cx - 110, y: 20,  w: 220, h: 70, label: 'class Animal',  sub: ['String name;', 'void eat() { ... }'], color: '#6c63ff' };
+  const parent = { x: cx - 110, y: 20,  w: 220, h: 70, label: 'class Animal',  sub: ['String name;', 'void eat() { ... }'], color: '#1fb6e0' };
   const child  = { x: cx - 95,  y: 140, w: 190, h: 60, label: 'class Dog extends Animal', sub: ['void bark() { ... }'],     color: '#43e97b' };
   let step = 0;
 
@@ -3086,7 +3092,7 @@ function vizJavaInheritSingle(animate) {
     ctx.fillStyle = hl ? box.color : '#475569'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText(box.label, box.x + box.w / 2, box.y + 20);
     box.sub.forEach((s, i) => {
-      ctx.fillStyle = hl ? '#a5b4fc' : '#334155'; ctx.font = '10px "Courier New"';
+      ctx.fillStyle = hl ? '#8fe6ff' : '#334155'; ctx.font = '10px "Courier New"';
       ctx.fillText(s, box.x + box.w / 2, box.y + 36 + i * 16);
     });
   }
@@ -3131,7 +3137,7 @@ function vizJavaInheritSingle(animate) {
 function vizJavaOverride(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
-  const parent = { x: cx - 110, y: 16, w: 220, h: 56, label: 'class Animal', sub: ['void makeSound() { print("...") }'], color: '#6c63ff' };
+  const parent = { x: cx - 110, y: 16, w: 220, h: 56, label: 'class Animal', sub: ['void makeSound() { print("...") }'], color: '#1fb6e0' };
   const child  = { x: cx - 110, y: 120, w: 220, h: 70, label: 'class Dog extends Animal', sub: ['@Override', 'void makeSound() { print("Woof!") }'], color: '#43e97b' };
   let phase = 0;
 
@@ -3143,14 +3149,14 @@ function vizJavaOverride(animate) {
     ctx.fillStyle = hl ? (accent || box.color) : '#475569'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText(box.label, box.x + box.w / 2, box.y + 20);
     box.sub.forEach((s, i) => {
-      ctx.fillStyle = hl ? '#a5b4fc' : '#334155'; ctx.font = '10px "Courier New"';
+      ctx.fillStyle = hl ? '#8fe6ff' : '#334155'; ctx.font = '10px "Courier New"';
       ctx.fillText(s, box.x + box.w / 2, box.y + 38 + i * 16);
     });
   }
 
   function draw() {
     ctx.clearRect(0, 0, w, 230);
-    drawBox(parent, phase >= 1, '#6c63ff');
+    drawBox(parent, phase >= 1, '#1fb6e0');
     drawBox(child, phase >= 2, '#43e97b');
     if (phase >= 3) {
       ctx.fillStyle = '#f9ca24'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
@@ -3186,7 +3192,7 @@ function vizJavaExcept(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
   const blocks = [
-    { label: 'try {',            sub: '  int x = 10 / 0;', color: '#6c63ff', y: 20  },
+    { label: 'try {',            sub: '  int x = 10 / 0;', color: '#1fb6e0', y: 20  },
     { label: '} catch (Exception e) {', sub: '  System.out.println(e);', color: '#ef4444', y: 90  },
     { label: '} finally {',      sub: '  System.out.println("done");', color: '#43e97b', y: 160 },
   ];
@@ -3205,7 +3211,7 @@ function vizJavaExcept(animate) {
       roundRect(ctx, bx, b.y, bw2, 60, 8);
       ctx.fillStyle = hl ? b.color : '#475569'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'left';
       ctx.fillText(b.label, bx + 14, b.y + 22);
-      ctx.fillStyle = hl ? '#a5b4fc' : '#334155'; ctx.font = '11px "Courier New"';
+      ctx.fillStyle = hl ? '#8fe6ff' : '#334155'; ctx.font = '11px "Courier New"';
       ctx.fillText(b.sub, bx + 14, b.y + 44);
     });
     ctx.textAlign = 'left';
@@ -3243,16 +3249,16 @@ function vizJavaCollect(animate) {
     ctx.fillText('Java Collections — ArrayList & HashMap', cx, 14);
 
     // ArrayList
-    ctx.fillStyle = '#6c63ff'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#1fb6e0'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'left';
     ctx.fillText('ArrayList<String>', 20, 35);
     items2.forEach((item, i) => {
       const hl = animate && i < step;
       const bw2 = 90, bx2 = 20 + i * 98;
-      ctx.fillStyle   = hl ? 'rgba(108,99,255,0.4)' : 'rgba(108,99,255,0.1)';
-      ctx.strokeStyle = hl ? '#6c63ff' : 'rgba(108,99,255,0.25)';
+      ctx.fillStyle   = hl ? 'rgba(31,182,224,0.4)' : 'rgba(31,182,224,0.1)';
+      ctx.strokeStyle = hl ? '#1fb6e0' : 'rgba(31,182,224,0.25)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, bx2, 44, bw2, 36, 6);
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc'; ctx.font = `${hl ? 'bold' : '500'} 11px Inter`; ctx.textAlign = 'center';
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff'; ctx.font = `${hl ? 'bold' : '500'} 11px Inter`; ctx.textAlign = 'center';
       ctx.fillText(item, bx2 + bw2 / 2, 66);
       ctx.fillStyle = '#475569'; ctx.font = '10px Inter';
       ctx.fillText(i, bx2 + bw2 / 2, 90);
@@ -3276,7 +3282,7 @@ function vizJavaCollect(animate) {
       ctx.fillStyle   = hl ? 'rgba(67,233,123,0.25)' : 'rgba(255,255,255,0.04)';
       ctx.strokeStyle = hl ? '#43e97b' : 'rgba(255,255,255,0.08)';
       roundRect(ctx, bx3 + kbw + gap2 + 14, by2, vbw, 24, 4);
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc'; ctx.font = '11px "Courier New"'; ctx.textAlign = 'center';
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff'; ctx.font = '11px "Courier New"'; ctx.textAlign = 'center';
       ctx.fillText(v, bx3 + kbw + gap2 + 14 + vbw / 2, by2 + 16);
     });
     ctx.textAlign = 'left';
@@ -3314,16 +3320,16 @@ function vizOopClasses(animate) {
     ctx.clearRect(0, 0, w, 230);
     // Class box
     const bw2 = Math.min(200, w / 2 - 30), bx1 = cx - bw2 - 20;
-    ctx.fillStyle   = step >= 1 ? 'rgba(108,99,255,0.2)' : 'rgba(255,255,255,0.04)';
-    ctx.strokeStyle = step >= 1 ? '#6c63ff' : 'rgba(255,255,255,0.1)';
+    ctx.fillStyle   = step >= 1 ? 'rgba(31,182,224,0.2)' : 'rgba(255,255,255,0.04)';
+    ctx.strokeStyle = step >= 1 ? '#1fb6e0' : 'rgba(255,255,255,0.1)';
     ctx.lineWidth   = step >= 1 ? 2 : 1;
     roundRect(ctx, bx1, 20, bw2, 150, 10);
-    ctx.fillStyle = '#6c63ff'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#1fb6e0'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
     ctx.fillText('CLASS (Blueprint)', bx1 + bw2 / 2, 42);
     ctx.fillStyle = '#475569'; ctx.font = '10px Inter';
     ctx.fillText('— — — — — — — —', bx1 + bw2 / 2, 58);
     classItems.forEach((item, i) => {
-      ctx.fillStyle = step >= 1 ? '#a5b4fc' : '#334155'; ctx.font = '11px Inter';
+      ctx.fillStyle = step >= 1 ? '#8fe6ff' : '#334155'; ctx.font = '11px Inter';
       ctx.fillText('• ' + item, bx1 + bw2 / 2, 78 + i * 22);
     });
 
@@ -3338,7 +3344,7 @@ function vizOopClasses(animate) {
     ctx.fillStyle = '#475569'; ctx.font = '10px Inter';
     ctx.fillText('— — — — — — — —', bx2 + bw2 / 2, 58);
     objectItems.forEach((item, i) => {
-      ctx.fillStyle = step >= 2 ? '#a5b4fc' : '#334155'; ctx.font = '11px Inter';
+      ctx.fillStyle = step >= 2 ? '#8fe6ff' : '#334155'; ctx.font = '11px Inter';
       ctx.fillText(item, bx2 + bw2 / 2, 78 + i * 22);
     });
 
@@ -3384,9 +3390,9 @@ function vizOopInherit(animate) {
 function vizOopInheritMultiple(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
-  const parent = { x: cx - 110, y: 16, w: 220, h: 64, label: 'class Animal', sub: ['String name;', 'void eat() { ... }'], color: '#6c63ff' };
+  const parent = { x: cx - 110, y: 16, w: 220, h: 64, label: 'class Animal', sub: ['String name;', 'void eat() { ... }'], color: '#1fb6e0' };
   const child1 = { x: cx - 235, y: 130, w: 175, h: 60, label: 'class Dog extends Animal', sub: ['void bark() { ... }'], color: '#43e97b' };
-  const child2 = { x: cx - 40,  y: 130, w: 175, h: 60, label: 'class Cat extends Animal', sub: ['void meow() { ... }'], color: '#f093fb' };
+  const child2 = { x: cx - 40,  y: 130, w: 175, h: 60, label: 'class Cat extends Animal', sub: ['void meow() { ... }'], color: '#5ee7ff' };
   const child3 = { x: cx + 155, y: 130, w: 175, h: 60, label: 'class Bird extends Animal', sub: ['void fly() { ... }'], color: '#f9ca24' };
   let step = 0;
 
@@ -3398,7 +3404,7 @@ function vizOopInheritMultiple(animate) {
     ctx.fillStyle = hl ? box.color : '#475569'; ctx.font = 'bold 10px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText(box.label, box.x + box.w / 2, box.y + 18);
     box.sub.forEach((s, i) => {
-      ctx.fillStyle = hl ? '#a5b4fc' : '#334155'; ctx.font = '9px "Courier New"';
+      ctx.fillStyle = hl ? '#8fe6ff' : '#334155'; ctx.font = '9px "Courier New"';
       ctx.fillText(s, box.x + box.w / 2, box.y + 34 + i * 14);
     });
   }
@@ -3452,9 +3458,9 @@ function vizOopOverloading(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
   const calls = [
-    { sig: 'add(int a, int b)',           call: 'add(2, 3)',      result: '5',   color: '#6c63ff' },
+    { sig: 'add(int a, int b)',           call: 'add(2, 3)',      result: '5',   color: '#1fb6e0' },
     { sig: 'add(int a, int b, int c)',    call: 'add(2, 3, 4)',   result: '9',   color: '#43e97b' },
-    { sig: 'add(double a, double b)',     call: 'add(2.5, 3.5)',  result: '6.0', color: '#f093fb' },
+    { sig: 'add(double a, double b)',     call: 'add(2.5, 3.5)',  result: '6.0', color: '#5ee7ff' },
   ];
   let step = 0;
 
@@ -3501,9 +3507,9 @@ function vizOopOverriding(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
   const shapes = [
-    { name: 'Circle',    method: 'area()',  result: 'π × r²',  color: '#6c63ff', x: cx - 250 },
+    { name: 'Circle',    method: 'area()',  result: 'π × r²',  color: '#1fb6e0', x: cx - 250 },
     { name: 'Rectangle', method: 'area()',  result: 'w × h',   color: '#43e97b', x: cx - 70  },
-    { name: 'Triangle',  method: 'area()',  result: '½ b × h', color: '#f093fb', x: cx + 110 },
+    { name: 'Triangle',  method: 'area()',  result: '½ b × h', color: '#5ee7ff', x: cx + 110 },
   ];
   let step = 0;
 
@@ -3526,7 +3532,7 @@ function vizOopOverriding(animate) {
       ctx.fillText(s.name, s.x + bw2 / 2, 70);
       ctx.fillStyle = '#475569'; ctx.font = '10px Inter';
       ctx.fillText('@Override', s.x + bw2 / 2, 88);
-      ctx.fillStyle = hl ? '#a5b4fc' : '#334155'; ctx.font = '11px "Courier New"';
+      ctx.fillStyle = hl ? '#8fe6ff' : '#334155'; ctx.font = '11px "Courier New"';
       ctx.fillText(s.method, s.x + bw2 / 2, 108);
       ctx.fillStyle = hl ? '#fff' : '#475569'; ctx.font = 'bold 13px Inter';
       ctx.fillText('→ ' + s.result, s.x + bw2 / 2, 135);
@@ -3697,7 +3703,7 @@ function vizOopAbstractClass(animate) {
   const cx = w / 2;
   const bw2 = Math.min(260, w - 60), bx = cx - bw2 / 2;
   const abstractBox = { y: 18,  label: 'abstract class Vehicle',  methods: ['abstract void start();', 'abstract void stop();', 'void refuel() { ... }'], color: '#f9ca24' };
-  const concBox1    = { x: cx - 220, y: 148, w: 170, label: 'class Car',  impl: ['start() { turn key }', 'stop() { brake }'],    color: '#6c63ff' };
+  const concBox1    = { x: cx - 220, y: 148, w: 170, label: 'class Car',  impl: ['start() { turn key }', 'stop() { brake }'],    color: '#1fb6e0' };
   const concBox2    = { x: cx + 50,  y: 148, w: 170, label: 'class Bike', impl: ['start() { kick }',     'stop() { brake }'],    color: '#43e97b' };
   let step = 0;
 
@@ -3710,7 +3716,7 @@ function vizOopAbstractClass(animate) {
     ctx.fillStyle = step >= 1 ? abstractBox.color : '#475569'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText('«abstract» ' + abstractBox.label, cx, abstractBox.y + 20);
     abstractBox.methods.forEach((m, i) => {
-      ctx.fillStyle = step >= 1 ? (m.startsWith('abstract') ? '#f093fb' : '#a5b4fc') : '#334155';
+      ctx.fillStyle = step >= 1 ? (m.startsWith('abstract') ? '#5ee7ff' : '#8fe6ff') : '#334155';
       ctx.font = '10px "Courier New"';
       ctx.fillText(m, cx, abstractBox.y + 38 + i * 20);
     });
@@ -3724,7 +3730,7 @@ function vizOopAbstractClass(animate) {
       ctx.fillStyle = hl ? box.color : '#475569'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
       ctx.fillText(box.label, box.x + box.w / 2, box.y + 18);
       box.impl.forEach((m, i) => {
-        ctx.fillStyle = hl ? '#a5b4fc' : '#334155'; ctx.font = '10px "Courier New"';
+        ctx.fillStyle = hl ? '#8fe6ff' : '#334155'; ctx.font = '10px "Courier New"';
         ctx.fillText(m, box.x + box.w / 2, box.y + 34 + i * 18);
       });
       if (hl) {
@@ -3773,7 +3779,7 @@ function vizOopInterface(animate) {
     roundRect(ctx, bx, iface.y, bw2, 64, 10);
     ctx.fillStyle = step >= 1 ? iface.color : '#475569'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText('«interface» ' + iface.label, cx, iface.y + 22);
-    ctx.fillStyle = step >= 1 ? '#f093fb' : '#334155'; ctx.font = '10px "Courier New"';
+    ctx.fillStyle = step >= 1 ? '#5ee7ff' : '#334155'; ctx.font = '10px "Courier New"';
     ctx.fillText(iface.methods[0] + '   (no body — just a contract)', cx, iface.y + 44);
 
     [impl1, impl2].forEach((box, bi) => {
@@ -3785,7 +3791,7 @@ function vizOopInterface(animate) {
       ctx.fillStyle = hl ? box.color : '#475569'; ctx.font = 'bold 10px "Courier New"'; ctx.textAlign = 'center';
       ctx.fillText(box.label, box.x + box.w / 2, box.y + 18);
       box.impl.forEach((m, i) => {
-        ctx.fillStyle = hl ? '#a5b4fc' : '#334155'; ctx.font = '10px "Courier New"';
+        ctx.fillStyle = hl ? '#8fe6ff' : '#334155'; ctx.font = '10px "Courier New"';
         ctx.fillText(m, box.x + box.w / 2, box.y + 36 + i * 18);
       });
       if (hl) {
@@ -3839,9 +3845,9 @@ function vizDsStringsOperations(animate) {
   const cx = w / 2;
   const str = 'HELLO';
   const ops4 = [
-    { label: 'length()',     result: '5',      color: '#6c63ff' },
+    { label: 'length()',     result: '5',      color: '#1fb6e0' },
     { label: 'charAt(1)',    result: "'E'",    color: '#43e97b' },
-    { label: 'indexOf("L")', result: '2',      color: '#f093fb' },
+    { label: 'indexOf("L")', result: '2',      color: '#5ee7ff' },
     { label: 'toLowerCase()', result: '"hello"', color: '#f9ca24' },
   ];
   let step = 0;
@@ -3855,11 +3861,11 @@ function vizDsStringsOperations(animate) {
     str.split('').forEach((ch, i) => {
       const x = sx + i * (bw + gap);
       const hl = step >= 1 && i === 1 && step === 2;
-      ctx.fillStyle   = hl ? 'rgba(67,233,123,0.4)' : 'rgba(108,99,255,0.15)';
-      ctx.strokeStyle = hl ? '#43e97b' : 'rgba(108,99,255,0.3)';
+      ctx.fillStyle   = hl ? 'rgba(67,233,123,0.4)' : 'rgba(31,182,224,0.15)';
+      ctx.strokeStyle = hl ? '#43e97b' : 'rgba(31,182,224,0.3)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, x, 32, bw, 44, 6);
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc'; ctx.font = 'bold 16px Inter'; ctx.textAlign = 'center';
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff'; ctx.font = 'bold 16px Inter'; ctx.textAlign = 'center';
       ctx.fillText(ch, x + bw / 2, 60);
       ctx.fillStyle = '#475569'; ctx.font = '9px Inter';
       ctx.fillText(i, x + bw / 2, 88);
@@ -3906,11 +3912,11 @@ function vizDsStringsCharArray(animate) {
     const bw = 56, gap = 10, sx = cx - (str.length * (bw + gap) - gap) / 2;
     str.split('').forEach((ch, i) => {
       const x = sx + i * (bw + gap), hl = i === step;
-      ctx.fillStyle   = hl ? 'rgba(108,99,255,0.5)' : 'rgba(108,99,255,0.15)';
-      ctx.strokeStyle = hl ? '#6c63ff' : 'rgba(108,99,255,0.3)';
+      ctx.fillStyle   = hl ? 'rgba(31,182,224,0.5)' : 'rgba(31,182,224,0.15)';
+      ctx.strokeStyle = hl ? '#1fb6e0' : 'rgba(31,182,224,0.3)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, x, 40, bw, 54, 8);
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc'; ctx.font = 'bold 18px Inter'; ctx.textAlign = 'center';
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff'; ctx.font = 'bold 18px Inter'; ctx.textAlign = 'center';
       ctx.fillText(ch, x + bw / 2, 73);
       ctx.fillStyle = '#475569'; ctx.font = '10px Inter';
       ctx.fillText(`arr[${i}]`, x + bw / 2, 110);
@@ -3946,13 +3952,13 @@ function vizDsStringsBuilder(animate) {
     ctx.fillStyle = '#475569'; ctx.font = '11px Inter'; ctx.textAlign = 'center';
     ctx.fillText('StringBuilder — mutable buffer, avoids creating new strings', cx, 16);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.strokeStyle = 'rgba(108,99,255,0.3)'; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.strokeStyle = 'rgba(31,182,224,0.3)'; ctx.lineWidth = 1;
     roundRect(ctx, cx - 180, 40, 360, 50, 8);
-    ctx.fillStyle = '#a5b4fc'; ctx.font = 'bold 16px "Courier New"'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#8fe6ff'; ctx.font = 'bold 16px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText(built ? `"${built}"` : '(empty buffer)', cx, 70);
 
     if (step < ops5.length) {
-      ctx.fillStyle = '#f093fb'; ctx.font = 'bold 12px Inter';
+      ctx.fillStyle = '#5ee7ff'; ctx.font = 'bold 12px Inter';
       ctx.fillText(`sb.${ops5[step]}`, cx, 120);
     }
 
@@ -4026,18 +4032,18 @@ function vizHeapVariant(animate, isMax) {
     // nodes
     heapArr.forEach((val, i) => {
       const hl = i === heapArr.length - 1;
-      const color = isMax ? '#ff6584' : '#43e97b';
-      ctx.fillStyle   = hl ? color : 'rgba(108,99,255,0.18)';
-      ctx.strokeStyle = hl ? color : 'rgba(108,99,255,0.35)';
+      const color = isMax ? '#3a7dff' : '#43e97b';
+      ctx.fillStyle   = hl ? color : 'rgba(31,182,224,0.18)';
+      ctx.strokeStyle = hl ? color : 'rgba(31,182,224,0.35)';
       ctx.lineWidth   = hl ? 2 : 1;
       ctx.beginPath(); ctx.arc(positions[i].x * w, positions[i].y + 36, 20, 0, Math.PI * 2);
       ctx.fill(); ctx.stroke();
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc'; ctx.font = 'bold 14px Inter'; ctx.textAlign = 'center';
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff'; ctx.font = 'bold 14px Inter'; ctx.textAlign = 'center';
       ctx.fillText(val, positions[i].x * w, positions[i].y + 41);
     });
 
     if (heapArr.length) {
-      ctx.fillStyle = isMax ? '#ff6584' : '#43e97b'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'center';
+      ctx.fillStyle = isMax ? '#3a7dff' : '#43e97b'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'center';
       ctx.fillText(`Root = ${heapArr[0]} (${isMax ? 'largest' : 'smallest'} value, always)`, cx, 190);
     }
     ctx.textAlign = 'left';
@@ -4088,11 +4094,11 @@ function vizRecursionBaseCase(animate) {
       const arg = n - i;
       const y = startY + i * (frameH + 4);
       const isBase = arg === 0 && phase !== 'calling';
-      ctx.fillStyle   = isBase ? 'rgba(67,233,123,0.3)' : 'rgba(108,99,255,0.18)';
-      ctx.strokeStyle = isBase ? '#43e97b' : 'rgba(108,99,255,0.4)';
+      ctx.fillStyle   = isBase ? 'rgba(67,233,123,0.3)' : 'rgba(31,182,224,0.18)';
+      ctx.strokeStyle = isBase ? '#43e97b' : 'rgba(31,182,224,0.4)';
       ctx.lineWidth   = 1.5;
       roundRect(ctx, cx - frameW / 2, y, frameW, frameH, 6);
-      ctx.fillStyle = isBase ? '#43e97b' : '#a5b4fc'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
+      ctx.fillStyle = isBase ? '#43e97b' : '#8fe6ff'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
       ctx.fillText(`factorial(${arg})` + (isBase ? '  ← base case!' : ''), cx, y + 20);
     }
     if (phase === 'returning') {
@@ -4158,11 +4164,11 @@ function vizRecursionTree(animate) {
     });
     nodes2.forEach((nd, i) => {
       const hl = active.has(i);
-      ctx.fillStyle   = hl ? 'rgba(108,99,255,0.5)' : 'rgba(108,99,255,0.12)';
-      ctx.strokeStyle = hl ? '#6c63ff' : 'rgba(108,99,255,0.3)';
+      ctx.fillStyle   = hl ? 'rgba(31,182,224,0.5)' : 'rgba(31,182,224,0.12)';
+      ctx.strokeStyle = hl ? '#1fb6e0' : 'rgba(31,182,224,0.3)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, nd.x * w - 28, nd.y + 16, 56, 26, 6);
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc'; ctx.font = `${hl ? 'bold' : '500'} 10px "Courier New"`;
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff'; ctx.font = `${hl ? 'bold' : '500'} 10px "Courier New"`;
       ctx.textAlign = 'center';
       ctx.fillText(nd.label, nd.x * w, nd.y + 33);
     });
@@ -4204,11 +4210,11 @@ function vizRecursionTail(animate) {
       const accVal = Array.from({length: i}, (_, k) => n - k).reduce((a, b) => a + b, 0);
       const y = startY + i * (frameH + 4);
       const isLast = i === depth;
-      ctx.fillStyle   = isLast ? 'rgba(67,233,123,0.25)' : 'rgba(108,99,255,0.12)';
-      ctx.strokeStyle = isLast ? '#43e97b' : 'rgba(108,99,255,0.3)';
+      ctx.fillStyle   = isLast ? 'rgba(67,233,123,0.25)' : 'rgba(31,182,224,0.12)';
+      ctx.strokeStyle = isLast ? '#43e97b' : 'rgba(31,182,224,0.3)';
       ctx.lineWidth   = isLast ? 2 : 1;
       roundRect(ctx, cx - frameW / 2, y, frameW, frameH, 6);
-      ctx.fillStyle = isLast ? '#43e97b' : '#a5b4fc'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
+      ctx.fillStyle = isLast ? '#43e97b' : '#8fe6ff'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
       ctx.fillText(`sumTail(${arg}, acc=${accVal})`, cx, y + 20);
     }
     ctx.fillStyle = '#f9ca24'; ctx.font = '10px Inter';
@@ -4256,8 +4262,8 @@ function vizPyDict(animate) {
       const hl = i < step;
       const y = 34 + i * 44;
       const kbw = 110, vbw = 130, gap = 10, bx = cx - (kbw + gap + vbw) / 2;
-      ctx.fillStyle   = hl ? 'rgba(108,99,255,0.3)' : 'rgba(255,255,255,0.04)';
-      ctx.strokeStyle = hl ? '#6c63ff' : 'rgba(255,255,255,0.1)';
+      ctx.fillStyle   = hl ? 'rgba(31,182,224,0.3)' : 'rgba(255,255,255,0.04)';
+      ctx.strokeStyle = hl ? '#1fb6e0' : 'rgba(255,255,255,0.1)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, bx, y, kbw, 32, 6);
       ctx.fillStyle = hl ? '#fff' : '#475569'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
@@ -4267,7 +4273,7 @@ function vizPyDict(animate) {
       ctx.fillStyle   = hl ? 'rgba(67,233,123,0.25)' : 'rgba(255,255,255,0.04)';
       ctx.strokeStyle = hl ? '#43e97b' : 'rgba(255,255,255,0.1)';
       roundRect(ctx, bx + kbw + gap, y, vbw, 32, 6);
-      ctx.fillStyle = hl ? '#a5b4fc' : '#475569'; ctx.font = '12px "Courier New"';
+      ctx.fillStyle = hl ? '#8fe6ff' : '#475569'; ctx.font = '12px "Courier New"';
       ctx.fillText(v, bx + kbw + gap + vbw / 2, y + 21);
     });
     ctx.textAlign = 'left';
@@ -4305,11 +4311,11 @@ function vizPySet(animate) {
     inputs.forEach((val, i) => {
       const x = sx + i * (bw + gap), hl = i === step - 1;
       const isDup = i < step && seen.filter(s => s === val).length > 1;
-      ctx.fillStyle   = hl ? 'rgba(108,99,255,0.5)' : (i < step ? 'rgba(108,99,255,0.15)' : 'rgba(255,255,255,0.03)');
-      ctx.strokeStyle = hl ? '#6c63ff' : 'rgba(108,99,255,0.25)';
+      ctx.fillStyle   = hl ? 'rgba(31,182,224,0.5)' : (i < step ? 'rgba(31,182,224,0.15)' : 'rgba(255,255,255,0.03)');
+      ctx.strokeStyle = hl ? '#1fb6e0' : 'rgba(31,182,224,0.25)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, x, 32, bw, 36, 6);
-      ctx.fillStyle = i < step ? '#a5b4fc' : '#334155'; ctx.font = 'bold 13px Inter'; ctx.textAlign = 'center';
+      ctx.fillStyle = i < step ? '#8fe6ff' : '#334155'; ctx.font = 'bold 13px Inter'; ctx.textAlign = 'center';
       ctx.fillText(val, x + bw / 2, 55);
     });
 
@@ -4362,9 +4368,9 @@ function vizPyStringMethods(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
   const ops6 = [
-    { call: 's.upper()',    result: '"HELLO WORLD"', color: '#6c63ff' },
+    { call: 's.upper()',    result: '"HELLO WORLD"', color: '#1fb6e0' },
     { call: 's.split(" ")', result: '["Hello","World"]', color: '#43e97b' },
-    { call: 's.replace("o","0")', result: '"Hell0 W0rld"', color: '#f093fb' },
+    { call: 's.replace("o","0")', result: '"Hell0 W0rld"', color: '#5ee7ff' },
     { call: 's.strip()',    result: '"Hello World"', color: '#f9ca24' },
   ];
   let step = 0;
@@ -4424,11 +4430,11 @@ function vizPyStringSlicing(animate) {
     str.split('').forEach((ch, i) => {
       const x = sx + i * (bw + gap);
       const inRange = cur && !cur.reversed && i >= cur.range[0] && i < cur.range[1];
-      ctx.fillStyle   = inRange ? 'rgba(67,233,123,0.4)' : 'rgba(108,99,255,0.12)';
-      ctx.strokeStyle = inRange ? '#43e97b' : 'rgba(108,99,255,0.3)';
+      ctx.fillStyle   = inRange ? 'rgba(67,233,123,0.4)' : 'rgba(31,182,224,0.12)';
+      ctx.strokeStyle = inRange ? '#43e97b' : 'rgba(31,182,224,0.3)';
       ctx.lineWidth   = inRange ? 2 : 1;
       roundRect(ctx, x, 34, bw, 44, 6);
-      ctx.fillStyle = inRange ? '#fff' : '#a5b4fc'; ctx.font = 'bold 16px Inter'; ctx.textAlign = 'center';
+      ctx.fillStyle = inRange ? '#fff' : '#8fe6ff'; ctx.font = 'bold 16px Inter'; ctx.textAlign = 'center';
       ctx.fillText(ch, x + bw / 2, 62);
       ctx.fillStyle = '#475569'; ctx.font = '9px Inter';
       ctx.fillText(i, x + bw / 2, 90);
@@ -4590,8 +4596,8 @@ function vizJavaLoops(animate) {
     const r = 20, spacing = 60, startX = cx - (loops[loopIdx].count * spacing) / 2 + spacing / 2;
     for (let i = 0; i < loops[loopIdx].count; i++) {
       const x = startX + i * spacing, hl = i < iter;
-      ctx.fillStyle   = hl ? '#6c63ff' : 'rgba(255,255,255,0.05)';
-      ctx.strokeStyle = hl ? '#a5b4fc' : 'rgba(255,255,255,0.1)';
+      ctx.fillStyle   = hl ? '#1fb6e0' : 'rgba(255,255,255,0.05)';
+      ctx.strokeStyle = hl ? '#8fe6ff' : 'rgba(255,255,255,0.1)';
       ctx.lineWidth   = hl ? 2 : 1;
       ctx.beginPath(); ctx.arc(x, 80, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = hl ? '#fff' : '#475569'; ctx.font = 'bold 13px Inter'; ctx.textAlign = 'center';
@@ -4636,7 +4642,7 @@ function vizJavaBreakContinue(animate) {
     for (let k = 0; k < total; k++) {
       const x = startX + k * spacing;
       let fill = 'rgba(255,255,255,0.05)', stroke = 'rgba(255,255,255,0.1)', txt = '#475569';
-      if (k < i) { fill = 'rgba(108,99,255,0.5)'; stroke = '#a5b4fc'; txt = '#fff'; }
+      if (k < i) { fill = 'rgba(31,182,224,0.5)'; stroke = '#8fe6ff'; txt = '#fff'; }
       if (k === skipAt && k <= i) { fill = 'rgba(250,204,21,0.3)'; stroke = '#facc15'; }
       if (k === breakAt && k <= i) { fill = 'rgba(239,68,68,0.3)'; stroke = '#ef4444'; }
       ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 2;
@@ -4685,9 +4691,9 @@ function vizJavaMethodDeclare(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
   const parts = [
-    { text: 'public', color: '#6c63ff', label: 'access modifier' },
+    { text: 'public', color: '#1fb6e0', label: 'access modifier' },
     { text: 'int',    color: '#43e97b', label: 'return type' },
-    { text: 'add',    color: '#f093fb', label: 'method name' },
+    { text: 'add',    color: '#5ee7ff', label: 'method name' },
     { text: '(int a, int b)', color: '#f9ca24', label: 'parameters' },
   ];
   let step = 0;
@@ -4749,11 +4755,11 @@ function vizJavaMethodOverload(animate) {
     ctx.fillText('Method Overloading — same name, different parameter lists', cx, 14);
     calls2.forEach((c, i) => {
       const hl = i < step, y = 32 + i * 50;
-      ctx.fillStyle   = hl ? 'rgba(108,99,255,0.22)' : 'rgba(255,255,255,0.03)';
-      ctx.strokeStyle = hl ? '#6c63ff' : 'rgba(255,255,255,0.08)';
+      ctx.fillStyle   = hl ? 'rgba(31,182,224,0.22)' : 'rgba(255,255,255,0.03)';
+      ctx.strokeStyle = hl ? '#1fb6e0' : 'rgba(255,255,255,0.08)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, cx - 190, y, 380, 40, 8);
-      ctx.fillStyle = hl ? '#6c63ff' : '#475569'; ctx.font = '11px "Courier New"'; ctx.textAlign = 'left';
+      ctx.fillStyle = hl ? '#1fb6e0' : '#475569'; ctx.font = '11px "Courier New"'; ctx.textAlign = 'left';
       ctx.fillText(c.sig, cx - 178, y + 24);
       ctx.fillStyle = hl ? '#fff' : '#334155'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'right';
       ctx.fillText(hl ? `${c.call} → ${c.result}` : '', cx + 178, y + 24);
@@ -4784,11 +4790,11 @@ function vizJavaStaticMethod(animate) {
     ctx.fillStyle = '#475569'; ctx.font = '11px Inter'; ctx.textAlign = 'center';
     ctx.fillText('static methods — belong to the CLASS, not an instance', cx, 14);
 
-    ctx.fillStyle   = phase >= 1 ? 'rgba(108,99,255,0.2)' : 'rgba(255,255,255,0.04)';
-    ctx.strokeStyle = phase >= 1 ? '#6c63ff' : 'rgba(255,255,255,0.1)';
+    ctx.fillStyle   = phase >= 1 ? 'rgba(31,182,224,0.2)' : 'rgba(255,255,255,0.04)';
+    ctx.strokeStyle = phase >= 1 ? '#1fb6e0' : 'rgba(255,255,255,0.1)';
     ctx.lineWidth   = phase >= 1 ? 2 : 1;
     roundRect(ctx, cx - 160, 30, 320, 56, 8);
-    ctx.fillStyle = phase >= 1 ? '#6c63ff' : '#475569'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
+    ctx.fillStyle = phase >= 1 ? '#1fb6e0' : '#475569'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText('static int square(int x) { return x*x; }', cx, 64);
 
     if (phase >= 2) {
@@ -4846,11 +4852,11 @@ function vizJavaArrays1D(animate) {
     const bw = 60, gap = 8, sx = cx - (arr.length * (bw + gap) - gap) / 2;
     arr.forEach((val, i) => {
       const x = sx + i * (bw + gap), hl = i === step;
-      ctx.fillStyle   = hl ? 'rgba(108,99,255,0.5)' : 'rgba(108,99,255,0.15)';
-      ctx.strokeStyle = hl ? '#6c63ff' : 'rgba(108,99,255,0.3)';
+      ctx.fillStyle   = hl ? 'rgba(31,182,224,0.5)' : 'rgba(31,182,224,0.15)';
+      ctx.strokeStyle = hl ? '#1fb6e0' : 'rgba(31,182,224,0.3)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, x, 36, bw, 50, 6);
-      ctx.fillStyle = hl ? '#fff' : '#a5b4fc'; ctx.font = 'bold 15px Inter'; ctx.textAlign = 'center';
+      ctx.fillStyle = hl ? '#fff' : '#8fe6ff'; ctx.font = 'bold 15px Inter'; ctx.textAlign = 'center';
       ctx.fillText(val, x + bw / 2, 67);
       ctx.fillStyle = '#475569'; ctx.font = '10px Inter';
       ctx.fillText(`arr[${i}]`, x + bw / 2, 100);
@@ -4889,11 +4895,11 @@ function vizJavaArrays2D(animate) {
       for (let j = 0; j < 3; j++) {
         const x = startX + j * cell, y = startY + i * cell;
         const hl = i === r && j === c;
-        ctx.fillStyle   = hl ? 'rgba(108,99,255,0.5)' : 'rgba(108,99,255,0.15)';
-        ctx.strokeStyle = hl ? '#6c63ff' : 'rgba(108,99,255,0.3)';
+        ctx.fillStyle   = hl ? 'rgba(31,182,224,0.5)' : 'rgba(31,182,224,0.15)';
+        ctx.strokeStyle = hl ? '#1fb6e0' : 'rgba(31,182,224,0.3)';
         ctx.lineWidth   = hl ? 2 : 1;
         roundRect(ctx, x, y, cell - 4, cell - 4, 4);
-        ctx.fillStyle = hl ? '#fff' : '#a5b4fc'; ctx.font = 'bold 14px Inter'; ctx.textAlign = 'center';
+        ctx.fillStyle = hl ? '#fff' : '#8fe6ff'; ctx.font = 'bold 14px Inter'; ctx.textAlign = 'center';
         ctx.fillText(grid[i][j], x + (cell-4)/2, y + (cell-4)/2 + 5);
       }
     }
@@ -4939,11 +4945,11 @@ function vizConstructorDefault(animate) {
     ctx.fillStyle = '#475569'; ctx.font = '11px Inter'; ctx.textAlign = 'center';
     ctx.fillText('Default Constructor — no parameters, sets default values', cx, 14);
 
-    ctx.fillStyle   = phase >= 1 ? 'rgba(108,99,255,0.2)' : 'rgba(255,255,255,0.04)';
-    ctx.strokeStyle = phase >= 1 ? '#6c63ff' : 'rgba(255,255,255,0.1)';
+    ctx.fillStyle   = phase >= 1 ? 'rgba(31,182,224,0.2)' : 'rgba(255,255,255,0.04)';
+    ctx.strokeStyle = phase >= 1 ? '#1fb6e0' : 'rgba(255,255,255,0.1)';
     ctx.lineWidth   = phase >= 1 ? 2 : 1;
     roundRect(ctx, cx - 150, 32, 300, 50, 8);
-    ctx.fillStyle = phase >= 1 ? '#6c63ff' : '#475569'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
+    ctx.fillStyle = phase >= 1 ? '#1fb6e0' : '#475569'; ctx.font = 'bold 12px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText('public Dog() { name = "Unnamed"; }', cx, 62);
 
     if (phase >= 2) {
@@ -4980,11 +4986,11 @@ function vizConstructorParam(animate) {
     ctx.fillStyle = '#475569'; ctx.font = '11px Inter'; ctx.textAlign = 'center';
     ctx.fillText('Parameterized Constructor — caller supplies initial values', cx, 14);
 
-    ctx.fillStyle   = phase >= 1 ? 'rgba(108,99,255,0.2)' : 'rgba(255,255,255,0.04)';
-    ctx.strokeStyle = phase >= 1 ? '#6c63ff' : 'rgba(255,255,255,0.1)';
+    ctx.fillStyle   = phase >= 1 ? 'rgba(31,182,224,0.2)' : 'rgba(255,255,255,0.04)';
+    ctx.strokeStyle = phase >= 1 ? '#1fb6e0' : 'rgba(255,255,255,0.1)';
     ctx.lineWidth   = phase >= 1 ? 2 : 1;
     roundRect(ctx, cx - 180, 32, 360, 50, 8);
-    ctx.fillStyle = phase >= 1 ? '#6c63ff' : '#475569'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
+    ctx.fillStyle = phase >= 1 ? '#1fb6e0' : '#475569'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'center';
     ctx.fillText('public Dog(String n) { name = n; }', cx, 62);
 
     if (phase >= 2) {
@@ -5027,13 +5033,13 @@ function vizConstructorOverload(animate) {
     ctx.fillText('Constructor Overloading — multiple ways to build an object', cx, 14);
     ctors.forEach((c, i) => {
       const hl = i < step, y = 32 + i * 52;
-      ctx.fillStyle   = hl ? 'rgba(108,99,255,0.2)' : 'rgba(255,255,255,0.03)';
-      ctx.strokeStyle = hl ? '#6c63ff' : 'rgba(255,255,255,0.08)';
+      ctx.fillStyle   = hl ? 'rgba(31,182,224,0.2)' : 'rgba(255,255,255,0.03)';
+      ctx.strokeStyle = hl ? '#1fb6e0' : 'rgba(255,255,255,0.08)';
       ctx.lineWidth   = hl ? 2 : 1;
       roundRect(ctx, cx - 200, y, 400, 42, 8);
-      ctx.fillStyle = hl ? '#6c63ff' : '#475569'; ctx.font = '11px "Courier New"'; ctx.textAlign = 'left';
+      ctx.fillStyle = hl ? '#1fb6e0' : '#475569'; ctx.font = '11px "Courier New"'; ctx.textAlign = 'left';
       ctx.fillText(c.sig, cx - 188, y + 18);
-      ctx.fillStyle = hl ? '#a5b4fc' : '#334155'; ctx.font = '10px "Courier New"';
+      ctx.fillStyle = hl ? '#8fe6ff' : '#334155'; ctx.font = '10px "Courier New"';
       ctx.fillText(hl ? `${c.call} → ${c.result}` : '', cx - 188, y + 34);
     });
     ctx.textAlign = 'left';
@@ -5056,7 +5062,7 @@ function vizConstructorChaining(animate) {
   const { ctx, w } = setupCanvas();
   const cx = w / 2;
   const steps3 = [
-    { label: 'Dog(String n)',          sub: '{ this(n, 0); }', color: '#6c63ff' },
+    { label: 'Dog(String n)',          sub: '{ this(n, 0); }', color: '#1fb6e0' },
     { label: 'this(n, 0)', sub: 'calls →', color: '#f9ca24' },
     { label: 'Dog(String n, int a)',   sub: '{ name=n; age=a; }', color: '#43e97b' },
   ];
@@ -5074,7 +5080,7 @@ function vizConstructorChaining(animate) {
       roundRect(ctx, cx - 190, y, 380, 42, 8);
       ctx.fillStyle = hl ? s.color : '#475569'; ctx.font = 'bold 11px "Courier New"'; ctx.textAlign = 'left';
       ctx.fillText(s.label, cx - 178, y + 18);
-      ctx.fillStyle = hl ? '#a5b4fc' : '#334155'; ctx.font = '10px "Courier New"';
+      ctx.fillStyle = hl ? '#8fe6ff' : '#334155'; ctx.font = '10px "Courier New"';
       ctx.fillText(s.sub, cx - 178, y + 34);
     });
     if (step >= steps3.length) {
@@ -5135,13 +5141,13 @@ function drawHeroCanvas() {
   let active = 0;
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(108,99,255,0.06)'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(31,182,224,0.06)'; ctx.fillRect(0, 0, W, H);
     const maxV = Math.max(...data);
     for (let i = 0; i < n; i++) {
       const x = sx + i * (bw + gap), h = (data[i] / maxV) * (H - 60), hl = i === active;
-      ctx.fillStyle = hl ? 'rgba(108,99,255,0.8)' : 'rgba(108,99,255,0.25)';
+      ctx.fillStyle = hl ? 'rgba(31,182,224,0.8)' : 'rgba(31,182,224,0.25)';
       roundRect(ctx, x, H - h - 30, bw, h, 5);
-      ctx.fillStyle = hl ? '#fff' : '#6c63ff';
+      ctx.fillStyle = hl ? '#fff' : '#1fb6e0';
       ctx.font      = hl ? '700 11px Inter' : '500 10px Inter';
       ctx.textAlign = 'center';
       ctx.fillText(data[i], x + bw / 2, H - h - 36);
@@ -5448,7 +5454,7 @@ function renderResult() {
     <div class="result-score">${quizScore} / ${total}</div>
     <div style="font-size:14px;color:#64748b;margin-bottom:8px;">${pct}% correct</div>
     <div class="result-msg">${msg}</div>
-    <div style="background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.25);border-radius:10px;padding:12px;margin:16px 0;font-size:14px;color:#a5b4fc;">
+    <div style="background:rgba(31,182,224,0.1);border:1px solid rgba(31,182,224,0.25);border-radius:10px;padding:12px;margin:16px 0;font-size:14px;color:#8fe6ff;">
       ⭐ Total XP: ${xp} &nbsp;|&nbsp; 🔥 Streak: ${streak}
     </div>
     <div style="display:flex;justify-content:center;margin:20px 0;gap:30px;">
@@ -5470,7 +5476,7 @@ function renderResult() {
   card.appendChild(screen);
   setTimeout(() => {
     drawPieChartFixed('resultPie',   quizScore,          total, '#43e97b', '#38f9d7', 70);
-    drawPieChartFixed('resultXpPie', Math.min(xp, 200),  200,  '#6c63ff', '#8b5cf6', 70);
+    drawPieChartFixed('resultXpPie', Math.min(xp, 200),  200,  '#1fb6e0', '#3a7dff', 70);
   }, 150);
   document.getElementById('quizProgressPct').textContent  = `${total}/${total}`;
   document.getElementById('quizProgressFill').style.width = '100%';
@@ -5499,7 +5505,7 @@ function drawPieChartFixed(canvasId, value, max, color1, color2, radius) {
   }
   // Inner hole (donut effect)
   ctx.beginPath(); ctx.arc(cx, cy, r * 0.58, 0, Math.PI * 2);
-  ctx.fillStyle = '#0a0e1a'; ctx.fill();
+  ctx.fillStyle = '#0a0c10'; ctx.fill();
   // Percentage text
   ctx.fillStyle    = '#ffffff';
   ctx.font         = `bold ${size > 130 ? 16 : 13}px Inter`;
