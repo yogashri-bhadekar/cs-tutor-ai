@@ -68,6 +68,7 @@ class ExplainRequest(BaseModel):
 class QuizRequest(BaseModel):
     topic: str = Field(max_length=100)
     level: str = Field("beginner", max_length=20)
+    previous: list[str] = Field(default=[], max_length=30)
 
 
 class ChatRequest(BaseModel):
@@ -99,7 +100,7 @@ Write a clear, well-structured explanation in this exact order:
 4. Notable detail — one genuinely useful or non-obvious fact (skip if nothing substantive applies)
 5. Real-world application — end with this, a concrete example of where this is actually used in practice
 
-Tone: professional and precise, like a textbook or a senior engineer mentoring a junior. Avoid exclamation marks, slang, and forced enthusiasm ("you got this!", "let's dive in!"). You may use a small number of emoji as section markers (e.g. one per heading) but never more than that, and never as decoration within sentences. The real-world application must come LAST, after the technical explanation."""
+Tone: professional and precise, like a textbook or a senior engineer mentoring a junior. Avoid exclamation marks, slang, and forced enthusiasm ("you got this!", "let's dive in!"). Do not use any emoji. The real-world application must come LAST, after the technical explanation."""
 
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
@@ -112,15 +113,14 @@ Tone: professional and precise, like a textbook or a senior engineer mentoring a
 
 @app.post("/quiz")
 async def quiz(req: QuizRequest):
-    import random
-    seed = random.randint(1000, 9999)
+    avoid = "\n".join(f"- {q[:200]}" for q in req.previous) or "None"
 
     prompt = f"""Create 5 UNIQUE and DIFFERENT MCQ questions about {req.topic} in Computer Science.
 Difficulty: {req.level}
 
 IMPORTANT:
-- Generate completely NEW questions every time (use seed:{seed} for variety)
-- Never repeat the same question
+- Do NOT repeat or reword any of these earlier questions:
+{avoid}
 - Cover different aspects of the topic
 - Make questions progressively harder
 
@@ -137,7 +137,7 @@ Return ONLY a valid JSON array, no extra text, no markdown fences:
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[{"role": "user", "content": prompt}],
-        max_tokens=1200,
+        max_tokens=2000,
         temperature=0.9,
     )
 
@@ -163,7 +163,7 @@ async def chat(req: ChatRequest):
                 f"You are a knowledgeable computer science tutor.\n"
                 f"Topic: {req.topic}\n"
                 "Explain concepts clearly and precisely, using concrete examples where helpful. "
-                "Keep a professional, measured tone — avoid exclamation marks, slang, and excessive emoji. "
+                "Keep a professional, measured tone — avoid exclamation marks, slang,and do not use any emoji. "
                 "If the conversation history shows you asked the student a question and they just answered it, "
                 "your reply MUST start by explicitly addressing their answer — state plainly whether it was "
                 "correct, partially correct, or incorrect, before adding any further explanation. "
