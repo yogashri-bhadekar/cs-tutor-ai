@@ -72,7 +72,7 @@ Write a clear, well-structured explanation in this exact order:
 Tone: professional and precise, like a textbook or a senior engineer mentoring a junior. Avoid exclamation marks, slang, and forced enthusiasm ("you got this!", "let's dive in!"). You may use a small number of emoji as section markers (e.g. one per heading) but never more than that, and never as decoration within sentences. The real-world application must come LAST, after the technical explanation."""
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[{"role": "user", "content": prompt}],
         max_tokens=600,
     )
@@ -105,7 +105,7 @@ Return ONLY a valid JSON array, no extra text, no markdown fences:
 ]"""
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[{"role": "user", "content": prompt}],
         max_tokens=1200,
         temperature=0.9,
@@ -153,7 +153,7 @@ async def chat(req: ChatRequest):
     messages.append({"role": "user", "content": req.message})
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=messages,
         max_tokens=300,
     )
@@ -192,7 +192,7 @@ Return ONLY valid JSON, no markdown fences, no extra text, in this exact shape:
 }}"""
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[{"role": "user", "content": prompt}],
         max_tokens=500,
         temperature=0.3,
