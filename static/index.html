@@ -27,7 +27,7 @@
 
   <header class="lp-hero">
     <div>
-      <span class="lp-badge">✦ Powered by AI</span>
+      <span class="lp-badge">Powered by AI</span>
       <h1 class="lp-title">Master CS,<br><em>one <b>topic</b> at <span class="lp-line">a time.</span></em></h1>
       <p class="lp-sub">Your personal AI tutor for Computer Science. Explore concepts, watch them move, and level up your skills.</p>
       <div class="lp-actions">
@@ -92,21 +92,56 @@
   </footer>
 </section>
 
+ <!-- ══════════════════ HOME PAGE (per category) ══════════════════ -->
+<section id="homePage" class="page">
+  <nav class="home-nav">
+    <div class="nav-logo">
+      <button class="back-to-landing" onclick="goToLanding()">← All Categories</button>
+    </div>
+    <div class="nav-links">
+      <span id="xpDisplay2" class="xp-pill">0 XP</span>
+      <button class="nav-cta" onclick="scrollToModules()">View Topics</button>
+    </div>
+  </nav>
+
+  <header class="home-hero">
+    <div class="home-hero-inner">
+      <h1 class="hero-title" id="homeTitle">Data Structures</h1>
+      <p class="hero-sub" id="homeSubtitle">Pick a topic to start learning</p>
+      <button class="btn-primary" onclick="scrollToModules()">Start Learning</button>
+    </div>
+    <div class="hero-visual">
+      <canvas id="heroCanvas" width="380" height="240"></canvas>
+    </div>
+  </header>
+
+  <section id="modulesSection" class="modules-section">
+    <div class="modules-header">
+      <h2 class="section-title">Topics</h2>
+    </div>
+    <div id="modulesGrid" class="modules-grid"></div>
+  </section>
+
+  <footer class="home-footer">
+    <p>Built with FastAPI + Groq AI · Developed by Yogashri Bhadekar</p>
+  </footer>
+</section>
+
 <!-- ══════════════════ APP PAGE ══════════════════ -->
 <section id="appPage" class="page">
 
   <nav class="topbar">
     <button class="back-btn" onclick="goHome()">← Topics</button>
     <div class="topbar-title">
-      <h2 id="appTitle">📦 Arrays</h2>
+      <h2 id="appTitle">Arrays</h2>
       <p id="appSubtitle" class="topbar-sub"></p>
     </div>
     <div style="font-size:11px;font-weight:700;background:linear-gradient(135deg,#1fb6e0,#3a7dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;">
-      👩‍💻 Developed by Yogashri Bhadekar
+      Developed by Yogashri Bhadekar
     </div>
     <div class="topbar-right">
-      <span id="xpBadge" class="xp-pill">⭐ 0 XP</span>
-      <button id="levelBadge" class="level-btn" onclick="cycleLevel()">🟢 Beginner</button>
+      <span id="xpBadge" class="xp-pill">0 XP</span>
+      <button id="levelBadge" class="level-btn" onclick="cycleLevel()">Beginner</button>
     </div>
   </nav>
 
@@ -126,7 +161,7 @@
       </div>
 
       <div class="sidebar-streak">
-        🔥 Streak: <span id="streakCount">0</span>
+        Streak: <span id="streakCount">0</span>
       </div>
     </aside>
 
@@ -135,7 +170,7 @@
 
       <!-- TIP BANNER -->
       <div class="tip-banner" id="tipBanner">
-        <span class="tip-icon">💡</span>
+        <span class="tip-icon"></span>
         <span id="tipText"></span>
         <button onclick="nextTip()" class="tip-next">Next tip →</button>
       </div>
@@ -159,33 +194,33 @@
         <div class="controls">
           <button class="btn-primary" onclick="runVisualization()">▶ Visualize</button>
           <button class="btn-secondary" onclick="resetVisualization()">↺ Reset</button>
-          <button class="btn-secondary" onclick="randomizeData()">🎲 Randomize</button>
+          <button class="btn-secondary" onclick="randomizeData()">Randomize</button>
         </div>
       </div>
 
       <!-- AI EXPLANATION -->
       <div class="card" id="explainCard">
         <div class="card-header">
-          <h2>🧠 AI Explanation</h2>
+          <h2>AI Explanation</h2>
           <span class="card-badge" id="levelIndicator">Beginner</span>
         </div>
         <div id="explainContent" class="explain-content">
-          Click <strong>Explain This</strong> to get an AI-powered explanation at your level ✨
+          Click <strong>Explain This</strong> to get an AI-powered explanation at your level 
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
-          <button class="btn-primary" onclick="fetchExplanation()">Explain This 🤖</button>
-          <button class="btn-secondary" onclick="downloadPDF()">📄 Download PDF</button>
+          <button class="btn-primary" onclick="fetchExplanation()">Explain This </button>
+          <button class="btn-secondary" onclick="downloadPDF()">Download PDF</button>
         </div>
       </div>
 
       <!-- CHAT -->
       <div class="card" id="chatCard">
         <div class="card-header">
-          <h2>💬 AI Tutor Chat</h2>
+          <h2>AI Tutor Chat</h2>
           <button class="clear-chat-btn" onclick="resetChatGreeting()">Clear</button>
         </div>
         <div id="chatMessages">
-          <div class="chat-msg bot">👋 Hi! I'm your CS Buddy. Ask me anything about this topic!</div>
+          <div class="chat-msg bot">Hi! I'm your CS Buddy. Ask me anything about this topic!</div>
         </div>
         <div class="chat-box">
           <!-- FIX: added id="chatInput" and keyboard shortcut via onkeydown -->
@@ -197,7 +232,7 @@
 
       <!-- QUIZ & PROGRESS -->
       <div class="bottom-row">
-        <button class="quiz-start" onclick="openQuiz()">🧩 Take the Quiz</button>
+        <button class="quiz-start" onclick="openQuiz()">Take the Quiz</button>
         <div class="progress-card">
           <div class="progress-card-header">
             <h3>Your Progress</h3>
@@ -251,13 +286,13 @@
       <button class="back-to-landing" onclick="goToLanding()">← All Categories</button>
     </div>
     <div class="nav-links">
-      <span id="xpDisplay3" class="xp-pill">⭐ 0 XP</span>
+      <span id="xpDisplay3" class="xp-pill">0 XP</span>
     </div>
   </nav>
 
   <header class="home-hero">
     <div class="home-hero-inner">
-      <h1 class="hero-title">🧠 DSA Problems</h1>
+      <h1 class="hero-title">DSA Problems</h1>
       <p class="hero-sub">Practice in Python or Java. Submit your own solution and get instant AI-graded feedback.</p>
       <div class="dsa-progress-summary">
         <div class="progress-bar"><div id="dsaOverallFill" class="progress-fill"></div></div>
@@ -280,9 +315,9 @@
   </section>
 
   <footer class="home-footer">
-    <p>Built with FastAPI + Groq AI · Made for CS learners 🎓</p>
+    <p>Built with FastAPI + Groq AI · Made for CS learners </p>
     <p style="margin-top:8px;font-size:15px;font-weight:700;background:linear-gradient(135deg,#1fb6e0,#3a7dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
-      👩‍💻 Developed by Yogashri Bhadekar
+      Developed by Yogashri Bhadekar
     </p>
   </footer>
 </section>
@@ -297,7 +332,7 @@
       <p id="dsaProblemTags" class="topbar-sub"></p>
     </div>
     <div class="topbar-right">
-      <span id="dsaXpBadge" class="xp-pill">⭐ 0 XP</span>
+      <span id="dsaXpBadge" class="xp-pill">0 XP</span>
       <span id="dsaDifficultyBadge" class="level-btn">Easy</span>
     </div>
   </nav>
@@ -322,7 +357,7 @@
       <div class="controls">
         <button class="btn-primary" onclick="submitDsaSolution()" id="dsaSubmitBtn">▶ Submit & Rate</button>
         <button class="btn-secondary" onclick="resetDsaCode()">↺ Reset Code</button>
-        <button class="btn-secondary" onclick="toggleDsaSolution()" id="dsaShowSolutionBtn">👁 Show Solution</button>
+        <button class="btn-secondary" onclick="toggleDsaSolution()" id="dsaShowSolutionBtn">Show Solution</button>
       </div>
       <div id="dsaRatingResult" class="dsa-rating-result" style="display:none;"></div>
       <div id="dsaSolutionReveal" class="dsa-solution-reveal" style="display:none;"></div>
