@@ -19,9 +19,10 @@
       <span class="logo-text">CS Tutor AI</span>
     </div>
     <div class="lp-links">
-      <a href="#learn">Learn</a><a href="#features">Features</a>
+      <a href="#" onclick="openExplore(); return false;">Learn</a>
+      <a href="#" onclick="openExplore('features'); return false;">Features</a>
     </div>
-    <a class="lp-btn" href="#learn">Get Started →</a>
+    <a class="lp-btn" href="#" onclick="openExplore(); return false;">Get Started →</a>
   </nav>
 
   <header class="lp-hero">
@@ -30,7 +31,7 @@
       <h1 class="lp-title">Master CS,<br><em>one <b>topic</b> at <span class="lp-line">a time.</span></em></h1>
       <p class="lp-sub">Your personal AI tutor for Computer Science. Explore concepts, watch them move, and level up your skills.</p>
       <div class="lp-actions">
-        <a class="lp-btn" href="#learn">Start Learning →</a>
+        <a class="lp-btn" href="#" onclick="openExplore(); return false;">Start Learning →</a>
       </div>
     </div>
     <div class="lp-stage" id="lpStage">
@@ -55,6 +56,22 @@
     </div>
   </header>
 
+  <footer class="home-footer">
+    <p>Built with FastAPI + Groq AI · Developed by Yogashri Bhadekar</p>
+  </footer>
+</section>
+
+
+<!-- ══════════════════ EXPLORE PAGE ══════════════════ -->
+<section id="explorePage" class="page">
+  <nav class="lp-nav">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg>
+      <span class="logo-text">CS Tutor AI</span>
+    </div>
+    <button class="back-to-landing" onclick="showPage('landingPage')">← Home</button>
+  </nav>
+
   <section class="category-section lp-block reveal" id="learn">
     <h2 class="section-title">Choose Your Learning Path</h2>
     <p class="section-sub">Pick a category to explore topics, animations, and AI-powered quizzes</p>
@@ -74,48 +91,6 @@
     <p>Built with FastAPI + Groq AI · Developed by Yogashri Bhadekar</p>
   </footer>
 </section>
-
-
-<!-- ══════════════════ HOME PAGE (per category) ══════════════════ -->
-<section id="homePage" class="page">
-  <nav class="home-nav">
-    <div class="nav-logo">
-      <!-- FIX: was onclick="goToLanding()" — function name is consistent now -->
-      <button class="back-to-landing" onclick="goToLanding()">← All Categories</button>
-    </div>
-    <div class="nav-links">
-      <span id="xpDisplay2" class="xp-pill">⭐ 0 XP</span>
-      <button class="nav-cta" onclick="scrollToModules()">View Topics</button>
-    </div>
-  </nav>
-
-  <header class="home-hero">
-    <div class="home-hero-inner">
-      <h1 class="hero-title" id="homeTitle">Data Structures</h1>
-      <p class="hero-sub" id="homeSubtitle">Pick a topic to start learning</p>
-      <button class="btn-primary" onclick="scrollToModules()">Start Learning 🚀</button>
-    </div>
-    <!-- Hero canvas hidden on category home page; only used on landing -->
-    <div class="hero-visual">
-      <canvas id="heroCanvas" width="380" height="240"></canvas>
-    </div>
-  </header>
-
-  <section id="modulesSection" class="modules-section">
-    <div class="modules-header">
-      <h2 class="section-title">Topics</h2>
-    </div>
-    <div id="modulesGrid" class="modules-grid"></div>
-  </section>
-
-  <footer class="home-footer">
-    <p>Built with FastAPI + Groq AI · Made for CS learners 🎓</p>
-    <p style="margin-top:8px;font-size:15px;font-weight:700;background:linear-gradient(135deg,#1fb6e0,#3a7dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
-      👩‍💻 Developed by Yogashri Bhadekar
-    </p>
-  </footer>
-</section>
-
 
 <!-- ══════════════════ APP PAGE ══════════════════ -->
 <section id="appPage" class="page">

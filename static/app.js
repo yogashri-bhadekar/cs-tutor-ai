@@ -619,8 +619,13 @@ function selectCategory(catId) {
   renderModuleCards();
 }
 
+function openExplore(sectionId) {
+  showPage('explorePage');
+  if (sectionId) document.getElementById(sectionId).scrollIntoView();
+}
+
 function goToLanding() {
-  showPage('landingPage');
+  openExplore();   // "All Categories" now returns to the learning paths
 }
 
 // ─── Home Page ────────────────────────────────
@@ -5330,21 +5335,30 @@ function downloadPDF() {
 async function openQuiz() {
   const mod = MODULES.find(m => m.id === currentModule) ||
     Object.values(ALL_MODULES).flat().find(m => m.id === currentModule);
-  document.getElementById('quizPageTitle').textContent = '🧩 ' + (mod?.title || 'Quiz');
-  document.getElementById('liveScore').textContent     = '0';
+  document.getElementById('quizPageTitle').textContent = mod?.title || 'Quiz';
+  document.getElementById('liveScore').textContent = '0';
   quizQuestions = []; quizIndex = 0; quizScore = 0; quizAnswered = false;
   showPage('quizPage');
   renderQuizLoading();
+
+  const key = 'asked_' + currentModule;
+  let asked = [];
+  try { asked = JSON.parse(localStorage.getItem(key)) || []; } catch {}
+
   try {
-    const res  = await fetch('/quiz', {
+    const res = await fetch('/quiz', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ topic: mod?.title || currentModule }),
+      body: JSON.stringify({ topic: mod?.title || currentModule, level: currentLevel, previous: asked }),
     });
     const data = await res.json();
     quizQuestions = data.questions || [];
-    if (!quizQuestions.length) renderQuizError('No questions returned. Please try again.');
-    else renderQuestion();
+    if (!quizQuestions.length) { renderQuizError('No questions returned. Please try again.'); return; }
+    try {
+      const all = [...asked, ...quizQuestions.map(q => q.question)];
+      localStorage.setItem(key, JSON.stringify(all.slice(-30)));
+    } catch {}
+    renderQuestion();
   } catch {
     renderQuizError('Failed to load quiz. Is the server running?');
   }
