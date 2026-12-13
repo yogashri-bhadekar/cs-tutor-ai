@@ -751,7 +751,7 @@ function updateProgress() {
 
 // ─── Markdown Renderer ────────────────────────
 function formatBotReply(text, withFollowup) {
-  let html = text
+    let html = escHtml(text)
     .replace(/```(\w+)?\n?([\s\S]*?)```/g, '<pre class="code-block"><code>$2</code></pre>')
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/^### (.*?)$/gm, '<h4 class="reply-heading">$1</h4>')
