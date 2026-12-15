@@ -217,7 +217,10 @@
       <div class="card" id="chatCard">
         <div class="card-header">
           <h2>AI Tutor Chat</h2>
-          <button class="clear-chat-btn" onclick="resetChatGreeting()">Clear</button>
+          <div style="display:flex;gap:8px;">
+  <button class="clear-chat-btn" onclick="resetChatGreeting()">Clear</button>
+  <button class="clear-chat-btn" id="chatExpandBtn" onclick="toggleChatExpand()">Maximize</button>
+</div>
         </div>
         <div id="chatMessages">
           <div class="chat-msg bot">Hi! I'm your CS Buddy. Ask me anything about this topic!</div>

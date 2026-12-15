@@ -25,6 +25,7 @@ let completedModules = new Set();
 let xp               = 0;
 let streak           = 0;
 let chatHistory      = [];
+let explainHistory = [];
 let animSpeed        = 500;
 let tipIndex         = 0;
 
@@ -798,7 +799,7 @@ async function submitExplainFollowup(boxId) {
 
   const submitBtn = box.querySelector('.followup-btn');
   submitBtn.disabled = true;
-  submitBtn.textContent = 'Checking…';
+  submitBtn.textContent = 'Checking...';
 
   const mod = MODULES.find(m => m.id === currentModule) ||
     Object.values(ALL_MODULES).flat().find(m => m.id === currentModule);
@@ -810,23 +811,29 @@ async function submitExplainFollowup(boxId) {
       body: JSON.stringify({
         message: answer,
         topic: mod?.title || currentModule,
-        history: [],
+        level: currentLevel,
+        history: explainHistory,
       }),
     });
     const data = await res.json();
     const reply = data.response || 'Sorry, no feedback available.';
+
+    explainHistory.push({ role: 'user', content: answer });
+    explainHistory.push({ role: 'assistant', content: reply });
+    explainHistory = explainHistory.slice(-10);
+
     const feedbackDiv = document.createElement('div');
     feedbackDiv.className = 'followup-feedback';
-    feedbackDiv.innerHTML = `<p style="font-size:12px;color:#43e97b;margin-bottom:6px;">Feedback:</p>${formatBotReply(reply, false)}`;
+    // true = if the tutor asks another question, show a new answer box
+    feedbackDiv.innerHTML = `<p style="font-size:12px;color:#43e97b;margin-bottom:6px;">Feedback:</p>${formatBotReply(reply, true)}`;
     box.replaceWith(feedbackDiv);
     xp += 3; updateXPDisplay();
   } catch {
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Submit Answer ↑';
+    submitBtn.textContent = 'Submit Answer';
     showToast('Could not reach the tutor. Try again.');
   }
 }
-
 // ─── Canvas Visualization ─────────────────────
 const VIZ_FNS = {
   // DSA
@@ -5175,7 +5182,7 @@ function drawHeroCanvas() {
 // ─── AI Explain ───────────────────────────────
 async function fetchExplanation() {
   const el = document.getElementById('explainContent');
-  el.innerHTML = 'Generating explanation…';
+  el.innerHTML = 'Generating explanation...';
   el.classList.add('loading');
   const mod = MODULES.find(m => m.id === currentModule) ||
     Object.values(ALL_MODULES).flat().find(m => m.id === currentModule);
@@ -5186,9 +5193,10 @@ async function fetchExplanation() {
       body: JSON.stringify({ topic: mod?.title || currentModule, level: currentLevel }),
     });
     const data = await res.json();
+    explainHistory = [{ role: 'assistant', content: data.explanation || '' }];
     el.innerHTML = formatBotReply(data.explanation || 'No explanation returned.', true);
     xp += 5; updateXPDisplay();
-    showToast('+5 XP for reading the explanation ');
+    showToast('+5 XP for reading the explanation');
   } catch {
     el.innerHTML = 'Failed to fetch explanation. Is the server running?';
   }
@@ -5230,7 +5238,7 @@ async function sendChat() {
     const res  = await fetch('/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: msg, topic: mod?.title || currentModule, history: chatHistory }),
+            body: JSON.stringify({ message: msg, topic: mod?.title || currentModule, level: currentLevel, history: chatHistory }),
     });
     const data = await res.json();
     const reply = data.response || 'Sorry, no response.';
@@ -5751,4 +5759,19 @@ function escHtml(str) {
 // Resize handler — redraw viz when window size changes
 window.addEventListener('resize', () => {
   if (document.getElementById('appPage')?.classList.contains('active')) drawStaticViz();
+});
+// Maximize / minimize the AI tutor chat
+function toggleChatExpand() {
+  const card = document.getElementById('chatCard');
+  const on = card.classList.toggle('expanded');
+  document.body.style.overflow = on ? 'hidden' : '';
+  document.getElementById('chatExpandBtn').textContent = on ? 'Minimize' : 'Maximize';
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('chatCard')?.classList.contains('expanded')) {
+    toggleChatExpand();
+  }
 });
