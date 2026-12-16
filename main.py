@@ -70,10 +70,18 @@ class QuizRequest(BaseModel):
     level: str = Field("beginner", max_length=20)
     previous: list[str] = Field(default=[], max_length=30)
 
+class ExerciseRequest(BaseModel):
+    topic: str = Field(max_length=100)
+    kind: str = Field("practice", max_length=20)
+    language: str = Field("python", max_length=10)
+    level: str = Field("beginner", max_length=20)
+    previous: list[str] = Field(default=[], max_length=10)
+
 
 class ChatRequest(BaseModel):
     message: str = Field(max_length=2000)
     topic: str = Field(max_length=100)
+    level: str = Field("beginner", max_length=20)
     history: list = Field(default=[], max_length=10)
 
 
@@ -85,13 +93,18 @@ class DsaRateRequest(BaseModel):
     language: str = Field("python", max_length=10)  # "python" or "java"
 
 # ── Endpoints ───────────────────────────────────────────────────────────────
+LEVEL_GUIDE = {
+    "beginner": "Assume no prior knowledge. Use simple words, everyday analogies and short examples. Avoid jargon, or define it when you use it.",
+    "intermediate": "Assume the student knows the basics. Focus on how it works internally, common mistakes and trade-offs, with code examples.",
+    "advanced": "Assume a strong background. Cover internals, complexity analysis, edge cases and interview-style depth.",
+}
 
 @app.post("/explain")
 async def explain(req: ExplainRequest):
     prompt = f"""You are an experienced computer science instructor.
 
 Topic: {req.topic}
-Student level: {req.level}
+Student level: {req.level}. {LEVEL_GUIDE.get(req.level, "")}
 
 Write a clear, well-structured explanation in this exact order:
 1. Definition — a precise, concise definition
@@ -116,7 +129,7 @@ async def quiz(req: QuizRequest):
     avoid = "\n".join(f"- {q[:200]}" for q in req.previous) or "None"
 
     prompt = f"""Create 5 UNIQUE and DIFFERENT MCQ questions about {req.topic} in Computer Science.
-Difficulty: {req.level}
+Difficulty: {req.level}. {LEVEL_GUIDE.get(req.level, "")} Match the question difficulty to this level.
 
 IMPORTANT:
 - Do NOT repeat or reword any of these earlier questions:
@@ -153,7 +166,47 @@ Return ONLY a valid JSON array, no extra text, no markdown fences:
     except (json.JSONDecodeError, Exception):
         return {"questions": []}
 
+@app.post("/exercise")
+async def exercise(req: ExerciseRequest):
+    is_java = req.language.lower().startswith("j")
+    lang = "Java" if is_java else "Python"
+    avoid = "\n".join(f"- {q[:200]}" for q in req.previous) or "None"
+    size = "a short exercise (about 5 minutes)" if req.kind == "practice" else "a harder, application-based problem (about 15 minutes)"
+    java_note = " The solution must be a complete program: a class Main with a public static void main method." if is_java else ""
 
+    prompt = f"""Create one new {lang} coding exercise on the topic "{req.topic}".
+Student level: {req.level}. {LEVEL_GUIDE.get(req.level, "")}
+It should be {size}.{java_note}
+
+Rules:
+- Use only what this topic covers.
+- The program must print its result, and the task must state the exact expected output.
+- No user input, files or network.
+- Do NOT repeat or reword any of these earlier exercises:
+{avoid}
+
+Return ONLY valid JSON, no markdown fences, in this shape:
+{{"task": "the exercise text, including the expected output", "solution": "a complete correct solution"}}"""
+
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-120b",
+        messages=[{"role": "user", "content": prompt}],
+        max_tokens=2000,
+        temperature=0.9,
+    )
+
+    try:
+        text = response.choices[0].message.content
+        text = text.replace("```json", "").replace("```", "").strip()
+        data = json.loads(text)
+        task, solution = str(data.get("task", "")), str(data.get("solution", ""))
+        if not task or not solution:
+            return {}
+        return {"task": task, "solution": solution,
+                "starter": "// write your code here\n" if is_java else "# write your code here\n"}
+    except Exception:
+        return {}
+        
 @app.post("/chat")
 async def chat(req: ChatRequest):
     messages = [
@@ -161,7 +214,7 @@ async def chat(req: ChatRequest):
             "role": "system",
             "content": (
                 f"You are a knowledgeable computer science tutor.\n"
-                f"Topic: {req.topic}\n"
+                f"Student level: {req.level}. {LEVEL_GUIDE.get(req.level, '')}\n"
                 "Explain concepts clearly and precisely, using concrete examples where helpful. "
                 "Keep a professional, measured tone — avoid exclamation marks, slang,and do not use any emoji. "
                 "If the conversation history shows you asked the student a question and they just answered it, "
