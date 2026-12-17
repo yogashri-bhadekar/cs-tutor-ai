@@ -171,7 +171,8 @@ async def exercise(req: ExerciseRequest):
     is_java = req.language.lower().startswith("j")
     lang = "Java" if is_java else "Python"
     avoid = "\n".join(f"- {q[:200]}" for q in req.previous) or "None"
-    size = "a short exercise (about 5 minutes)" if req.kind == "practice" else "a harder, application-based problem (about 15 minutes)"
+    size = "a short exercise (about 5 minutes)" if req.kind == "practice" else "a slightly harder exercise (about 10 minutes)"
+    limit = "50" if req.kind == "practice" else "70"
     java_note = " The solution must be a complete program: a class Main with a public static void main method." if is_java else ""
 
     prompt = f"""Create one new {lang} coding exercise on the topic "{req.topic}".
@@ -179,14 +180,15 @@ Student level: {req.level}. {LEVEL_GUIDE.get(req.level, "")}
 It should be {size}.{java_note}
 
 Rules:
-- Use only what this topic covers.
-- The program must print its result, and the task must state the exact expected output.
-- No user input, files or network.
+- Write the task in plain text, at most 3 short sentences and under {limit} words.
+- No story or scenario, no numbered steps, no hints, no markdown or asterisks.
+- State the exact expected output in the task.
+- Use only what this topic covers. No user input, files or network.
 - Do NOT repeat or reword any of these earlier exercises:
 {avoid}
 
 Return ONLY valid JSON, no markdown fences, in this shape:
-{{"task": "the exercise text, including the expected output", "solution": "a complete correct solution"}}"""
+{{"task": "the exercise text", "solution": "a complete correct solution"}}"""
 
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
