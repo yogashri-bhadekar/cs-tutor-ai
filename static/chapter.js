@@ -1556,6 +1556,691 @@ public class Main {
 }`,
     },
   },
+    arrays: {
+    title: 'Arrays',
+    learn: [
+      ['What is an array?', 'An array stores items in consecutive memory slots, so any item can be reached directly by its index. Python lists work like dynamic arrays.'],
+      ['Common operations', 'Reading or changing an item by index is O(1). Searching for a value is O(n) because you may check every item. Inserting or deleting in the middle is O(n) because later items must shift.'],
+      ['Traversal and 2D arrays', 'Visit every item with a for loop, which takes O(n). A 2D array is a list of lists, accessed as grid[row][col], and needs a loop inside a loop.'],
+    ],
+    examples: [
+      ['Access and update', `nums = [10, 20, 30, 40]
+print(nums[2])      # 30, O(1)
+nums[1] = 25
+print(nums)         # [10, 25, 30, 40]`],
+      ['Linear search', `def linear_search(items, target):
+    for i, value in enumerate(items):
+        if value == target:
+            return i
+    return -1
+
+print(linear_search([4, 8, 15, 16], 15))   # 2`],
+      ['2D array', `grid = [[1, 2, 3], [4, 5, 6]]
+for row in grid:
+    for value in row:
+        print(value, end=" ")
+    print()`],
+    ],
+    practice: {
+      task: 'Given nums = [3, 7, 1, 9, 4], print the largest value and its index without using max(). Expected: 9 3',
+      starter: 'nums = [3, 7, 1, 9, 4]\n\n',
+      solution: `nums = [3, 7, 1, 9, 4]
+best = 0
+for i in range(1, len(nums)):
+    if nums[i] > nums[best]:
+        best = i
+print(nums[best], best)`,
+    },
+    challenge: {
+      task: 'Write a function second_largest(nums) that returns the second largest distinct value without sorting. Print second_largest([5, 1, 9, 7, 9]), which should give 7.',
+      starter: '# write your code here\n',
+      solution: `def second_largest(nums):
+    first = second = None
+    for n in nums:
+        if first is None or n > first:
+            second = first
+            first = n
+        elif n != first and (second is None or n > second):
+            second = n
+    return second
+
+print(second_largest([5, 1, 9, 7, 9]))`,
+    },
+  },
+
+  linkedlist: {
+    title: 'Linked Lists',
+    learn: [
+      ['Nodes and pointers', 'A linked list is a chain of nodes. Each node stores a value and a reference to the next node, and the last node points to None. Nodes are not stored side by side like an array.'],
+      ['Operations', 'Adding at the head is O(1). Reaching the nth item means walking from the head, which is O(n). Inserting or deleting after a known node only needs a pointer change, with no shifting.'],
+      ['Traversal', 'Start at the head and keep moving with node = node.next until you reach None. Never lose the head, or you lose the whole list.'],
+    ],
+    examples: [
+      ['Build and traverse', `class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+
+head = Node(1)
+head.next = Node(2)
+head.next.next = Node(3)
+
+node = head
+while node:
+    print(node.value)
+    node = node.next`],
+      ['Insert at the head', `class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+
+head = Node(2)
+new = Node(1)
+new.next = head     # point the new node at the old head
+head = new          # the new node is now the head
+
+node = head
+while node:
+    print(node.value)   # 1 then 2
+    node = node.next`],
+    ],
+    practice: {
+      task: 'Using a Node class with value and next, build the list 10 -> 20 -> 30 and print every value on its own line.',
+      starter: '# write your code here\n',
+      solution: `class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+
+head = Node(10)
+head.next = Node(20)
+head.next.next = Node(30)
+
+node = head
+while node:
+    print(node.value)
+    node = node.next`,
+    },
+    challenge: {
+      task: 'Write a function length(head) that returns the number of nodes. Build 5 -> 6 -> 7 -> 8 and print length(head), which should give 4.',
+      starter: 'class Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\n',
+      solution: `class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+
+def length(head):
+    count = 0
+    node = head
+    while node:
+        count += 1
+        node = node.next
+    return count
+
+head = Node(5)
+head.next = Node(6)
+head.next.next = Node(7)
+head.next.next.next = Node(8)
+print(length(head))`,
+    },
+  },
+
+  stacks: {
+    title: 'Stacks and Queues',
+    learn: [
+      ['Stack (LIFO)', 'A stack is Last In, First Out, like a pile of plates. push adds on top and pop removes the top. In Python a list works: append() to push and pop() to pop, both O(1).'],
+      ['Queue (FIFO)', 'A queue is First In, First Out, like a line at a counter. Items join at the back and leave from the front. Use collections.deque, because removing from the front of a list is O(n).'],
+      ['Where they are used', 'Stacks power undo, the browser back button and function calls. Queues power print jobs, task scheduling and breadth-first search.'],
+    ],
+    examples: [
+      ['Stack', `stack = []
+stack.append("A")
+stack.append("B")
+stack.append("C")
+print(stack.pop())   # C
+print(stack[-1])     # B (peek at the top)`],
+      ['Queue', `from collections import deque
+
+queue = deque()
+queue.append("A")
+queue.append("B")
+queue.append("C")
+print(queue.popleft())   # A
+print(queue[0])          # B (front)`],
+    ],
+    practice: {
+      task: 'Use a list as a stack: push 1, 2 and 3, then pop and print every item. Expected: 3, 2, 1 (one per line).',
+      starter: '# write your code here\n',
+      solution: `stack = []
+stack.append(1)
+stack.append(2)
+stack.append(3)
+while stack:
+    print(stack.pop())`,
+    },
+    challenge: {
+      task: 'Write a function is_balanced(text) that uses a stack to check that (), [] and {} are balanced. Print is_balanced("{[()]}") and is_balanced("{[(])}"): True then False.',
+      starter: '# write your code here\n',
+      solution: `def is_balanced(text):
+    pairs = {")": "(", "]": "[", "}": "{"}
+    stack = []
+    for ch in text:
+        if ch in "([{":
+            stack.append(ch)
+        elif ch in pairs:
+            if not stack or stack.pop() != pairs[ch]:
+                return False
+    return not stack
+
+print(is_balanced("{[()]}"))
+print(is_balanced("{[(])}"))`,
+    },
+  },
+
+  binarysearch: {
+    title: 'Binary Search',
+    learn: [
+      ['The idea', 'Binary search finds a value in a sorted list by checking the middle item and throwing away half the list each step. If the target is smaller, go left; if larger, go right.'],
+      ['Speed', 'Each step halves the search space, so it takes O(log n) steps. A sorted list of one million items needs at most about 20 checks, compared with up to one million for linear search.'],
+      ['Requirements', 'The list must be sorted first. Keep two pointers, low and high, and stop when low passes high, which means the value is not there.'],
+    ],
+    examples: [
+      ['Binary search', `def binary_search(nums, target):
+    low, high = 0, len(nums) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+print(binary_search([2, 5, 8, 12, 16, 23], 16))   # 4
+print(binary_search([2, 5, 8, 12, 16, 23], 7))    # -1`],
+      ['Counting the steps', `nums = [1, 3, 5, 7, 9, 11, 13]
+target = 11
+low, high, steps = 0, len(nums) - 1, 0
+while low <= high:
+    steps += 1
+    mid = (low + high) // 2
+    if nums[mid] == target:
+        break
+    elif nums[mid] < target:
+        low = mid + 1
+    else:
+        high = mid - 1
+print("Found in", steps, "steps")   # 2 steps, not 6`],
+    ],
+    practice: {
+      task: 'Write binary_search(nums, target) that returns the index or -1. Print binary_search([1, 4, 7, 9, 12], 9), which should give 3.',
+      starter: '# write your code here\n',
+      solution: `def binary_search(nums, target):
+    low, high = 0, len(nums) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+print(binary_search([1, 4, 7, 9, 12], 9))`,
+    },
+    challenge: {
+      task: 'Write insert_position(nums, target) for a sorted list: it returns the index of target, or the index where it would be inserted to keep the list sorted, using binary search. Print it for [1, 3, 5, 6] with targets 5, 2 and 7: 2, 1, 4 (one per line).',
+      starter: '# write your code here\n',
+      solution: `def insert_position(nums, target):
+    low, high = 0, len(nums) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return low
+
+for t in (5, 2, 7):
+    print(insert_position([1, 3, 5, 6], t))`,
+    },
+  },
+
+  sorting: {
+    title: 'Sorting Algorithms',
+    learn: [
+      ['Bubble sort', 'Compare neighbouring items and swap them if they are in the wrong order. Repeat until a full pass needs no swaps. It is simple but slow, O(n²).'],
+      ['Selection and insertion', 'Selection sort repeatedly picks the smallest remaining item and puts it in place. Insertion sort grows a sorted section by inserting each new item where it belongs. Both are O(n²) but fine for small lists.'],
+      ['Merge sort', 'Split the list in half, sort each half and merge the two sorted halves. It is O(n log n), much faster for large lists. Python sorted() uses an even better algorithm called Timsort.'],
+    ],
+    examples: [
+      ['Bubble sort', `def bubble_sort(nums):
+    n = len(nums)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if nums[j] > nums[j + 1]:
+                nums[j], nums[j + 1] = nums[j + 1], nums[j]
+    return nums
+
+print(bubble_sort([5, 2, 9, 1, 7]))   # [1, 2, 5, 7, 9]`],
+      ['Merge sort', `def merge_sort(nums):
+    if len(nums) <= 1:
+        return nums
+    mid = len(nums) // 2
+    left = merge_sort(nums[:mid])
+    right = merge_sort(nums[mid:])
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    return result + left[i:] + right[j:]
+
+print(merge_sort([5, 2, 9, 1, 7]))   # [1, 2, 5, 7, 9]`],
+    ],
+    practice: {
+      task: 'Write selection_sort(nums) that sorts a list by repeatedly moving the smallest remaining item forward. Print selection_sort([64, 25, 12, 22, 11]), which should give [11, 12, 22, 25, 64].',
+      starter: '# write your code here\n',
+      solution: `def selection_sort(nums):
+    for i in range(len(nums)):
+        smallest = i
+        for j in range(i + 1, len(nums)):
+            if nums[j] < nums[smallest]:
+                smallest = j
+        nums[i], nums[smallest] = nums[smallest], nums[i]
+    return nums
+
+print(selection_sort([64, 25, 12, 22, 11]))`,
+    },
+    challenge: {
+      task: 'Write insertion_sort(nums) that sorts a list by inserting each item into the sorted part on its left. Print insertion_sort([9, 5, 1, 4, 3]), which should give [1, 3, 4, 5, 9].',
+      starter: '# write your code here\n',
+      solution: `def insertion_sort(nums):
+    for i in range(1, len(nums)):
+        key = nums[i]
+        j = i - 1
+        while j >= 0 and nums[j] > key:
+            nums[j + 1] = nums[j]
+            j -= 1
+        nums[j + 1] = key
+    return nums
+
+print(insertion_sort([9, 5, 1, 4, 3]))`,
+    },
+  },
+
+  recursion: {
+    title: 'Recursion',
+    learn: [
+      ['What is recursion?', 'A recursive function calls itself on a smaller version of the problem. Every recursive function needs a base case that stops the calls, and a recursive case that moves toward it.'],
+      ['The call stack', 'Each call waits on the call stack until the call it made returns. Without a base case the stack keeps growing until Python raises a RecursionError.'],
+      ['Recursion or loops?', 'Anything recursive can be written with a loop. Recursion suits trees and divide-and-conquer, but repeated work can make it slow: naive Fibonacci takes O(2^n) time, which memoization fixes.'],
+    ],
+    examples: [
+      ['Factorial', `def factorial(n):
+    if n <= 1:          # base case
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))   # 120`],
+      ['Fibonacci with memoization', `def fib(n, memo={}):
+    if n <= 1:
+        return n
+    if n not in memo:       # memo remembers answers already computed
+        memo[n] = fib(n - 1) + fib(n - 2)
+    return memo[n]
+
+print(fib(30))   # 832040`],
+    ],
+    practice: {
+      task: 'Write a recursive function sum_to(n) that returns 1 + 2 + ... + n. Print sum_to(5), which should give 15.',
+      starter: '# write your code here\n',
+      solution: `def sum_to(n):
+    if n <= 0:
+        return 0
+    return n + sum_to(n - 1)
+
+print(sum_to(5))`,
+    },
+    challenge: {
+      task: 'Write a recursive function reverse_string(text) that returns the text reversed, without using [::-1] or loops. Print reverse_string("python"), which should give nohtyp.',
+      starter: '# write your code here\n',
+      solution: `def reverse_string(text):
+    if len(text) <= 1:
+        return text
+    return reverse_string(text[1:]) + text[0]
+
+print(reverse_string("python"))`,
+    },
+  },
+    trees: {
+    title: 'Binary Trees',
+    learn: [
+      ['Nodes and levels', 'A tree is a set of nodes joined by edges, starting from one root. In a binary tree every node has at most two children, called left and right. A node with no children is a leaf.'],
+      ['Binary search tree', 'A BST keeps smaller values in the left subtree and larger values in the right. Searching or inserting follows a single path down, so it takes O(log n) on a balanced tree but O(n) if the tree is lopsided.'],
+      ['Traversals', 'Inorder (left, node, right) visits a BST in sorted order. Preorder visits the node first and postorder visits it last. Level-order goes row by row using a queue.'],
+    ],
+    examples: [
+      ['Insert and inorder traversal', `class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+def insert(root, value):
+    if root is None:
+        return Node(value)
+    if value < root.value:
+        root.left = insert(root.left, value)
+    else:
+        root.right = insert(root.right, value)
+    return root
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.value, end=" ")
+        inorder(root.right)
+
+root = None
+for v in [50, 30, 70, 20, 40]:
+    root = insert(root, v)
+inorder(root)   # 20 30 40 50 70`],
+      ['Searching a BST', `class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+root = Node(50)
+root.left = Node(30)
+root.right = Node(70)
+
+def search(root, target):
+    while root:
+        if target == root.value:
+            return True
+        root = root.left if target < root.value else root.right
+    return False
+
+print(search(root, 70))   # True
+print(search(root, 40))   # False`],
+    ],
+    practice: {
+      task: 'Using the Node class, build a tree with root 1, left child 2 and right child 3. Write height(root) that returns the number of levels and print height(root): 2',
+      starter: 'class Node:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\n',
+      solution: `class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+def height(root):
+    if root is None:
+        return 0
+    return 1 + max(height(root.left), height(root.right))
+
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+print(height(root))`,
+    },
+    challenge: {
+      task: 'Write count_leaves(root) that returns the number of leaf nodes. Build the tree 4 (left 2 with children 1 and 3, right 6) and print count_leaves(root): 3',
+      starter: 'class Node:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\n',
+      solution: `class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+def count_leaves(root):
+    if root is None:
+        return 0
+    if root.left is None and root.right is None:
+        return 1
+    return count_leaves(root.left) + count_leaves(root.right)
+
+root = Node(4)
+root.left = Node(2)
+root.right = Node(6)
+root.left.left = Node(1)
+root.left.right = Node(3)
+print(count_leaves(root))`,
+    },
+  },
+
+  graphs: {
+    title: 'Graphs',
+    learn: [
+      ['Vertices and edges', 'A graph is a set of vertices (nodes) joined by edges. Edges can be directed or undirected, and can carry weights. Maps, social networks and the internet are all graphs.'],
+      ['Adjacency list', 'The usual way to store a graph is a dictionary that maps each vertex to the list of its neighbours. It uses space proportional to the number of edges.'],
+      ['BFS and DFS', 'Breadth-first search uses a queue and visits vertices level by level, so it finds the path with the fewest edges. Depth-first search uses recursion or a stack and goes as deep as possible before backtracking. Both take O(V + E).'],
+    ],
+    examples: [
+      ['Breadth-first search', `from collections import deque
+
+graph = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}
+
+def bfs(start):
+    seen = {start}
+    queue = deque([start])
+    while queue:
+        node = queue.popleft()
+        print(node, end=" ")
+        for nxt in graph[node]:
+            if nxt not in seen:
+                seen.add(nxt)
+                queue.append(nxt)
+
+bfs("A")   # A B C D`],
+      ['Depth-first search', `graph = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}
+
+def dfs(node, seen):
+    seen.add(node)
+    print(node, end=" ")
+    for nxt in graph[node]:
+        if nxt not in seen:
+            dfs(nxt, seen)
+
+dfs("A", set())   # A B D C`],
+    ],
+    practice: {
+      task: 'Given graph = {1: [2, 3], 2: [4], 3: [4], 4: []}, print the total number of edges: 4',
+      starter: 'graph = {1: [2, 3], 2: [4], 3: [4], 4: []}\n\n',
+      solution: `graph = {1: [2, 3], 2: [4], 3: [4], 4: []}
+print(sum(len(neighbours) for neighbours in graph.values()))`,
+    },
+    challenge: {
+      task: 'Write has_path(graph, start, end) that returns True if end can be reached from start. With graph = {"A": ["B"], "B": ["C"], "C": [], "D": ["A"]} print has_path(graph, "A", "C") and has_path(graph, "A", "D"): True then False',
+      starter: '# write your code here\n',
+      solution: `from collections import deque
+
+def has_path(graph, start, end):
+    seen = {start}
+    queue = deque([start])
+    while queue:
+        node = queue.popleft()
+        if node == end:
+            return True
+        for nxt in graph[node]:
+            if nxt not in seen:
+                seen.add(nxt)
+                queue.append(nxt)
+    return False
+
+graph = {"A": ["B"], "B": ["C"], "C": [], "D": ["A"]}
+print(has_path(graph, "A", "C"))
+print(has_path(graph, "A", "D"))`,
+    },
+  },
+
+  hashing: {
+    title: 'Hash Tables',
+    learn: [
+      ['Hash function', 'A hash function turns a key into a number that picks a slot (bucket) in an array. Looking up, adding or deleting a key then takes O(1) on average, with no searching.'],
+      ['Collisions', 'Two different keys can land in the same bucket. Chaining keeps a small list in each bucket, while open addressing looks for the next free slot. A good hash function keeps those lists short.'],
+      ['In Python', 'dict and set are hash tables. Keys must be hashable, which means immutable: strings, numbers and tuples work, lists do not. Use a dictionary for counting, grouping and fast lookups.'],
+    ],
+    examples: [
+      ['Two-sum with a dictionary', `def two_sum(nums, target):
+    seen = {}
+    for i, n in enumerate(nums):
+        if target - n in seen:
+            return [seen[target - n], i]
+        seen[n] = i
+    return []
+
+print(two_sum([2, 7, 11, 15], 9))   # [0, 1]`],
+      ['A tiny hash table with chaining', `size = 5
+buckets = [[] for _ in range(size)]
+
+def put(key, value):
+    buckets[hash(key) % size].append((key, value))
+
+def get(key):
+    for k, v in buckets[hash(key) % size]:
+        if k == key:
+            return v
+    return None
+
+put("a", 1)
+put("b", 2)
+print(get("b"))   # 2`],
+    ],
+    practice: {
+      task: 'Use a dictionary to count the letters in "banana" and print it: {\'b\': 1, \'a\': 3, \'n\': 2}',
+      starter: '# write your code here\n',
+      solution: `counts = {}
+for ch in "banana":
+    counts[ch] = counts.get(ch, 0) + 1
+print(counts)`,
+    },
+    challenge: {
+      task: 'Write first_duplicate(nums) that returns the first value seen twice, using a set, or -1 if there is none. Print first_duplicate([3, 1, 4, 1, 5, 3]) and first_duplicate([1, 2, 3]): 1 then -1',
+      starter: '# write your code here\n',
+      solution: `def first_duplicate(nums):
+    seen = set()
+    for n in nums:
+        if n in seen:
+            return n
+        seen.add(n)
+    return -1
+
+print(first_duplicate([3, 1, 4, 1, 5, 3]))
+print(first_duplicate([1, 2, 3]))`,
+    },
+  },
+
+  ds_strings: {
+    title: 'Strings',
+    learn: [
+      ['Strings as arrays', 'A string is a sequence of characters you can index and slice like an array. In Python it is immutable, so every change creates a new string.'],
+      ['Common patterns', 'Two pointers (one at each end) solve palindromes. A dictionary or Counter counts characters for anagram problems. Joining a list of pieces at the end is faster than adding strings in a loop.'],
+      ['Complexity', 'Indexing is O(1). Slicing, concatenating, comparing, searching and reversing are O(n) because each character is touched.'],
+    ],
+    examples: [
+      ['Palindrome with two pointers', `def is_palindrome(s):
+    left, right = 0, len(s) - 1
+    while left < right:
+        if s[left] != s[right]:
+            return False
+        left += 1
+        right -= 1
+    return True
+
+print(is_palindrome("level"))   # True
+print(is_palindrome("hello"))   # False`],
+      ['Anagram check', `from collections import Counter
+
+def is_anagram(a, b):
+    return Counter(a) == Counter(b)
+
+print(is_anagram("listen", "silent"))   # True
+print(is_anagram("abc", "abd"))         # False`],
+    ],
+    practice: {
+      task: 'Write reverse_words(text) that reverses the order of the words. Print reverse_words("data structures are fun"): fun are structures data',
+      starter: '# write your code here\n',
+      solution: `def reverse_words(text):
+    return " ".join(text.split()[::-1])
+
+print(reverse_words("data structures are fun"))`,
+    },
+    challenge: {
+      task: 'Write first_unique(s) that returns the index of the first character that appears only once, or -1. Print first_unique("leetcode") and first_unique("aabb"): 0 then -1',
+      starter: '# write your code here\n',
+      solution: `from collections import Counter
+
+def first_unique(s):
+    counts = Counter(s)
+    for i, ch in enumerate(s):
+        if counts[ch] == 1:
+            return i
+    return -1
+
+print(first_unique("leetcode"))
+print(first_unique("aabb"))`,
+    },
+  },
+
+  heaps: {
+    title: 'Heaps',
+    learn: [
+      ['What is a heap?', 'A heap is a tree where every parent is smaller than its children (min-heap) or larger (max-heap). The smallest or largest item is always at the top, so you can read it in O(1).'],
+      ['Operations', 'Adding an item and removing the top item both take O(log n), because the item moves up or down at most the height of the tree. Building a heap from n items takes O(n).'],
+      ['heapq in Python', 'The heapq module gives you a min-heap on a plain list. heappush adds, heappop removes the smallest and heapify turns a list into a heap. For a max-heap, push the negative of each value.'],
+    ],
+    examples: [
+      ['heapq basics', `import heapq
+
+heap = []
+for n in [5, 1, 8, 3]:
+    heapq.heappush(heap, n)
+print(heap[0])               # 1 (the smallest)
+print(heapq.heappop(heap))   # 1
+print(heapq.heappop(heap))   # 3`],
+      ['Largest and smallest', `import heapq
+
+nums = [4, 9, 2, 7, 5]
+print(heapq.nlargest(2, nums))    # [9, 7]
+print(heapq.nsmallest(2, nums))   # [2, 4]`],
+    ],
+    practice: {
+      task: 'Use heapq to push 9, 4, 7 and 1 into a heap, then pop everything and print each value on its own line: 1, 4, 7, 9',
+      starter: '# write your code here\n',
+      solution: `import heapq
+
+heap = []
+for n in [9, 4, 7, 1]:
+    heapq.heappush(heap, n)
+while heap:
+    print(heapq.heappop(heap))`,
+    },
+    challenge: {
+      task: 'Write kth_largest(nums, k) that returns the kth largest value using a min-heap of size k. Print kth_largest([3, 2, 1, 5, 6, 4], 2): 5',
+      starter: '# write your code here\n',
+      solution: `import heapq
+
+def kth_largest(nums, k):
+    heap = []
+    for n in nums:
+        heapq.heappush(heap, n)
+        if len(heap) > k:
+            heapq.heappop(heap)
+    return heap[0]
+
+print(kth_largest([3, 2, 1, 5, 6, 4], 2))`,
+    },
+  },
 };
 
 CHAPTERS.oop_classes = CHAPTERS.java_oop;
@@ -1623,14 +2308,13 @@ function showChapterTab(tab) {
     body = ch.examples.map(([h, code]) => `<h4 class="reply-heading">${escHtml(h)}</h4><pre class="code-block">${escHtml(code)}</pre>`).join('');
   } else if (tab === 'test') {
     body = `<p class="reply-p">Five AI questions on this chapter.</p><button class="btn-primary" onclick="startChapterQuiz()">Start quiz</button>`;
-  } else {
+    } else {
     const ex = exercises[chapterId + tab] || ch[tab];
-    body = `<p class="reply-p">${escHtml(ex.task)}</p>
+    body = `<div class="ex-head"><b>${tab === 'practice' ? 'Practice' : 'Challenge'}</b>
+        <button class="btn-secondary" id="chapterNew" onclick="newExercise('${tab}')">New question</button></div>
+      <p class="reply-p">${escHtml(ex.task)}</p>
       <textarea id="chapterCode" class="dsa-code-input" spellcheck="false" oninput="chapterDrafts['${chapterId}${tab}'] = this.value">${escHtml(chapterDrafts[chapterId + tab] ?? ex.starter)}</textarea>
-      <div class="controls">
-        <button class="btn-primary" id="chapterCheck" onclick="checkChapterCode('${tab}')">Check my code</button>
-        <button class="btn-secondary" id="chapterNew" onclick="newExercise('${tab}')">New question</button>
-      </div>
+      <div class="controls"><button class="btn-primary" id="chapterCheck" onclick="checkChapterCode('${tab}')">Check my code</button></div>
       <div id="chapterResult" class="dsa-rating-result" style="display:none"></div>`;
   }
   const keys = Object.keys(CHAPTER_TABS);
@@ -1687,6 +2371,9 @@ async function checkChapterCode(kind) {
     box.innerHTML = `<div class="dsa-rating-header"><span class="dsa-rating-verdict">${escHtml(data.verdict)}</span>
       <span class="dsa-rating-score">${escHtml(data.score)}/100</span></div>
       <div class="dsa-rating-feedback">${escHtml(data.feedback)}</div>`;
+          if (data.correct) {
+      box.innerHTML += `<button class="btn-primary" style="margin-top:12px" onclick="newExercise('${kind}')">Next question</button>`;
+    }
   } catch {
     box.textContent = 'Could not reach the checker. Try again.';
   }
@@ -1999,6 +2686,7 @@ function renderDashboard() {
 function addDashboardButton(parent, before) {
   const btn = document.createElement('button');
   btn.className = 'back-to-landing';
+btn.classList.add('top-link');
   btn.textContent = 'My Progress';
   btn.onclick = openDashboard;
   parent.insertBefore(btn, before || null);
@@ -2040,3 +2728,178 @@ async function newExercise(kind) {
     showToast('Could not get a new question. Try again.');
   }
 }
+// ── Learning roadmap ──
+const ROADMAP = [
+  { id: 'python',     name: 'Python',          blurb: 'Start here: the language everything else builds on.' },
+  { id: 'java',       name: 'Java',            blurb: 'A strongly typed language for large programs.' },
+  { id: 'oop',        name: 'OOP Concepts',    blurb: 'Classes, inheritance, polymorphism and design.' },
+  { id: 'dsa',        name: 'Data Structures', blurb: 'How to store and organise data efficiently.' },
+  { id: 'algorithms', name: 'Algorithms',      blurb: 'Searching, sorting and problem-solving techniques.' },
+];
+
+const roadPage = document.createElement('section');
+roadPage.id = 'roadmapPage';
+roadPage.className = 'page';
+document.body.appendChild(roadPage);
+
+let roadSel = null;
+
+function roadChapters(cat) {
+  return (ALL_MODULES[cat] || []).map(m => m.id).filter(id => CHAPTERS[id]);
+}
+
+function roadPercent(cat) {
+  const ids = roadChapters(cat);
+  return ids.length ? Math.round(ids.reduce((n, id) => n + chapterPercent(id), 0) / ids.length) : 0;
+}
+
+function selectRoad(cat) { roadSel = cat; renderRoadmap(); }
+
+function openRoadmap() {
+  renderRoadmap();
+  showPage('roadmapPage');
+}
+
+function ringSVG(p, color) {
+  const R = 34, C = 2 * Math.PI * R, len = C * p / 100;
+  const arc = p > 0 ? `<circle cx="40" cy="40" r="${R}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"
+      stroke-dasharray="${len} ${C - len}" transform="rotate(-90 40 40)"/>` : '';
+  return `<svg viewBox="0 0 80 80" class="road-ring">
+    <circle cx="40" cy="40" r="${R}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7"/>
+    ${arc}
+    <text x="40" y="45" text-anchor="middle" class="road-pct">${p}%</text>
+  </svg>`;
+}
+
+function renderRoadmap() {
+  const next = ROADMAP.find(r => roadPercent(r.id) < 100)?.id;
+  if (!roadSel) roadSel = next || ROADMAP[0].id;
+
+  const sel = ROADMAP.find(r => r.id === roadSel);
+  const ids = roadChapters(sel.id);
+  const p = roadPercent(sel.id);
+  const done = ids.filter(id => chapterPercent(id) === 100).length;
+  const resume = ids.find(id => chapterPercent(id) < 100);
+
+  const rows = ids.map(id => {
+    const cp = chapterPercent(id);
+    return `<div class="dash-row">
+      <span class="dash-name">${escHtml(CHAPTERS[id].title)}</span>
+      <div class="progress-bar dash-bar"><div class="progress-fill" style="width:${cp}%"></div></div>
+      <span class="dash-pct">${cp}%</span>
+      <button class="btn-secondary dash-open" onclick="dashOpen('${id}')">${cp === 100 ? 'Review' : cp ? 'Continue' : 'Start'}</button>
+    </div>`;
+  }).join('');
+
+  roadPage.innerHTML = `
+    <nav class="topbar">
+      <button class="back-btn" onclick="openExplore()">← Categories</button>
+      <div class="topbar-title"><h2>Learning Roadmap</h2></div>
+      <span class="xp-pill">${xp} XP</span>
+    </nav>
+    <div class="dash-wrap">
+      <div class="road-map">${mapSVG(next)}</div>
+      <div class="card road-panel">
+        <div class="road-panel-head">
+          <div><h3>${sel.name}</h3><p class="dash-empty">${sel.blurb}</p></div>
+          ${resume ? `<button class="btn-primary" onclick="dashOpen('${resume}')">${p ? 'Continue learning' : 'Start learning'}</button>` : ''}
+        </div>
+        <div class="road-summary">${done} of ${ids.length} chapters completed · ${p}% overall</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div>
+        ${rows}
+      </div>
+    </div>`;
+}
+
+function mapSVG(next) {
+  const narrow = window.innerWidth <= 700;
+  const W = narrow ? 360 : 1000, H = narrow ? 670 : 340;
+  const pts = ROADMAP.map((r, i) => narrow
+    ? { x: i % 2 ? 270 : 90, y: 70 + i * 135 }
+    : { x: 100 + i * 200, y: i % 2 ? 110 : 230 });
+
+  const segs = pts.slice(0, -1).map((a, i) => {
+    const b = pts[i + 1], p = roadPercent(ROADMAP[i].id);
+    const d = narrow
+      ? `M${a.x} ${a.y} C${a.x} ${a.y + 70} ${b.x} ${b.y - 70} ${b.x} ${b.y}`
+      : `M${a.x} ${a.y} C${a.x + 110} ${a.y} ${b.x - 110} ${b.y} ${b.x} ${b.y}`;
+    return `<path d="${d}" class="rm-base" pathLength="100"/>` +
+      (p ? `<path d="${d}" class="rm-lit" pathLength="100" stroke-dasharray="${p} 100"/>` : '');
+  }).join('');
+
+  const nodes = ROADMAP.map((r, i) => {
+    const { x, y } = pts[i];
+    const p = roadPercent(r.id);
+    const status = p === 100 ? 'done' : p > 0 ? 'progress' : 'new';
+    const color = STATUS_INFO[status].color;
+    const label = status === 'done' ? 'Completed' : status === 'progress' ? 'In progress'
+      : (r.id === next ? 'Up next' : 'Not started');
+    const lx = narrow ? (i % 2 ? -54 : 54) : 0;
+    const ly = narrow ? -4 : 68;
+    const anchor = narrow ? (i % 2 ? 'end' : 'start') : 'middle';
+    const inner = status === 'done'
+      ? `<path d="M-10 1 L-3 8 L11 -8" class="rm-check"/>`
+      : `<text y="7" text-anchor="middle" class="rm-num">${i + 1}</text>`;
+    const here = r.id === next
+      ? `<g class="rm-here"><rect x="-46" y="-14" width="92" height="24" rx="12"/><text y="3" text-anchor="middle">You are here</text></g>` : '';
+    return `<g class="rm-node ${status} ${roadSel === r.id ? 'selected' : ''}" transform="translate(${x} ${y})" onclick="selectRoad('${r.id}')">
+      <circle r="52" class="rm-hit"/>
+      <circle r="40" class="rm-track"/>
+      ${p ? `<circle r="40" class="rm-ring" pathLength="100" stroke="${color}" stroke-dasharray="${p} ${100 - p}" transform="rotate(-90)"/>` : ''}
+      <circle r="30" class="rm-core"/>
+      ${inner}
+      ${here}
+      <text x="${lx}" y="${ly}" text-anchor="${anchor}" class="rm-name">${r.name}</text>
+      <text x="${lx}" y="${ly + 18}" text-anchor="${anchor}" class="rm-sub">${label} · ${p}%</text>
+    </g>`;
+  }).join('');
+
+  return `<svg viewBox="0 0 ${W} ${H}" class="rm-svg">${segs}${nodes}</svg>`;
+}
+
+// Redraw when the screen changes between phone and wide layouts
+let rmNarrow = window.innerWidth <= 700;
+addEventListener('resize', () => {
+  const n = window.innerWidth <= 700;
+  if (n !== rmNarrow) {
+    rmNarrow = n;
+    if (roadPage.classList.contains('active')) renderRoadmap();
+  }
+});
+
+function addRoadmapButton(parent, before) {
+  const btn = document.createElement('button');
+  btn.className = 'back-to-landing';
+  btn.classList.add('top-link');
+  btn.textContent = 'Roadmap';
+  btn.onclick = openRoadmap;
+  parent.insertBefore(btn, before || null);
+}
+addRoadmapButton(exploreNav, exploreNav.lastElementChild);
+addRoadmapButton(topicsNav, topicsNav.firstElementChild);
+// ── Phone bottom bar ──
+const bottomNav = document.createElement('nav');
+bottomNav.id = 'bottomNav';
+bottomNav.innerHTML = `
+  <button data-page="explorePage" onclick="openExplore()">Learn</button>
+  <button data-page="roadmapPage" onclick="openRoadmap()">Roadmap</button>
+  <button data-page="dashboardPage" onclick="openDashboard()">Progress</button>`;
+document.body.appendChild(bottomNav);
+
+// The top-bar copies of these buttons are hidden on phones (the bottom bar replaces them)
+document.querySelectorAll('.back-to-landing').forEach(b => {
+  if (b.textContent === 'My Progress' || b.textContent === 'Roadmap') b.classList.add('top-link');
+});
+
+const BOTTOM_PAGES = ['explorePage', 'homePage', 'roadmapPage', 'dashboardPage', 'dsaListPage'];
+const baseShowPage = showPage;
+showPage = function (id) {
+  baseShowPage(id);
+  const show = BOTTOM_PAGES.includes(id);
+  bottomNav.classList.toggle('show', show);
+  document.body.classList.toggle('has-bottom-nav', show);
+  bottomNav.querySelectorAll('button').forEach(b => {
+    const learn = b.dataset.page === 'explorePage' && (id === 'homePage' || id === 'dsaListPage');
+    b.classList.toggle('active', b.dataset.page === id || learn);
+  });
+};
