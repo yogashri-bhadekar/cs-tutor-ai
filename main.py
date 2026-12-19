@@ -118,7 +118,7 @@ Tone: professional and precise, like a textbook or a senior engineer mentoring a
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[{"role": "user", "content": prompt}],
-        max_tokens=600,
+        max_tokens=1500,
     )
 
     return {"explanation": response.choices[0].message.content}
@@ -166,29 +166,43 @@ Return ONLY a valid JSON array, no extra text, no markdown fences:
     except (json.JSONDecodeError, Exception):
         return {"questions": []}
 
+LANG_LABELS = {"python": "Python", "java": "Java", "sql": "SQL", "bash": "shell", "text": "written-answer"}
+
+
 @app.post("/exercise")
-async def exercise(req: ExerciseRequest):
-    is_java = req.language.lower().startswith("j")
-    lang = "Java" if is_java else "Python"
+def exercise(req: ExerciseRequest):
+    lang = req.language.lower()
     avoid = "\n".join(f"- {q[:200]}" for q in req.previous) or "None"
     size = "a short exercise (about 5 minutes)" if req.kind == "practice" else "a slightly harder exercise (about 10 minutes)"
     limit = "50" if req.kind == "practice" else "70"
-    java_note = " The solution must be a complete program: a class Main with a public static void main method." if is_java else ""
 
-    prompt = f"""Create one new {lang} coding exercise on the topic "{req.topic}".
+    kinds = {
+        "text": ("a short exam-style question needing a calculation, a trace or a short written answer",
+                 "State exactly what the student must find. Use small numbers. The solution is the model answer with the working and the final result."),
+        "java": ("a Java coding exercise",
+                 "The solution must be a complete program: a class Main with a public static void main method. State the exact expected output in the task."),
+        "sql": ("an SQL exercise",
+                "Describe the tables and columns inside the task. State the expected result. The solution is the SQL query."),
+        "bash": ("a command-line exercise",
+                 "State exactly what the commands must achieve. The solution is the exact command or commands."),
+    }
+    what, rule = kinds.get(lang, ("a Python coding exercise",
+                                  "The program must print its result, and the task must state the exact expected output."))
+    starters = {"text": "", "java": "// write your code here\n", "sql": "-- write your query here\n", "bash": "# write your commands here\n"}
+
+    prompt = f"""Create one new exercise on the topic "{req.topic}": {what}.
 Student level: {req.level}. {LEVEL_GUIDE.get(req.level, "")}
-It should be {size}.{java_note}
+It should be {size}.
 
 Rules:
 - Write the task in plain text, at most 3 short sentences and under {limit} words.
 - No story or scenario, no numbered steps, no hints, no markdown or asterisks.
-- State the exact expected output in the task.
-- Use only what this topic covers. No user input, files or network.
+- {rule}
 - Do NOT repeat or reword any of these earlier exercises:
 {avoid}
 
 Return ONLY valid JSON, no markdown fences, in this shape:
-{{"task": "the exercise text", "solution": "a complete correct solution"}}"""
+{{"task": "the exercise text", "solution": "the complete correct solution"}}"""
 
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
@@ -204,46 +218,70 @@ Return ONLY valid JSON, no markdown fences, in this shape:
         task, solution = str(data.get("task", "")), str(data.get("solution", ""))
         if not task or not solution:
             return {}
-        return {"task": task, "solution": solution,
-                "starter": "// write your code here\n" if is_java else "# write your code here\n"}
+        return {"task": task, "solution": solution, "starter": starters.get(lang, "# write your code here\n")}
     except Exception:
         return {}
-        
-@app.post("/chat")
-async def chat(req: ChatRequest):
-    messages = [
-        {
-            "role": "system",
-            "content": (
-                f"You are a knowledgeable computer science tutor.\n"
-                f"Student level: {req.level}. {LEVEL_GUIDE.get(req.level, '')}\n"
-                "Explain concepts clearly and precisely, using concrete examples where helpful. "
-                "Keep a professional, measured tone — avoid exclamation marks, slang,and do not use any emoji. "
-                "If the conversation history shows you asked the student a question and they just answered it, "
-                "your reply MUST start by explicitly addressing their answer — state plainly whether it was "
-                "correct, partially correct, or incorrect, before adding any further explanation. "
-                "Do not skip straight to new material without acknowledging what they said. "
-                "If you ask the student a new question, phrase it plainly and let them respond in their own words.\n"
-                "Keep each reply under 150 words."
-            ),
-        }
-    ]
-        # Add conversation history (guard against malformed entries)
-    for h in req.history:
-        if isinstance(h, dict) and h.get("role") in ("user", "assistant"):
-            messages.append({"role": h["role"], "content": str(h.get("content", ""))[:3000]})
 
-    # Add the current user message
-    messages.append({"role": "user", "content": req.message})
+
+class CheckRequest(BaseModel):
+    title: str = Field(max_length=200)
+    task: str = Field(max_length=5000)
+    reference: str = Field(max_length=5000)
+    answer: str = Field(max_length=8000)
+    language: str = Field("python", max_length=10)
+
+
+@app.post("/check")
+def check(req: CheckRequest):
+    lang = req.language.lower()
+    label = LANG_LABELS.get(lang, "Python")
+    if lang == "text":
+        role = "a strict but fair teacher grading a student's written answer"
+        rules = ("- For calculations, the final numbers must match the model answer.\n"
+                 "- Accept different wording if the meaning is correct and complete.\n"
+                 "- If it is wrong, give one specific hint without revealing the model answer.")
+    else:
+        role = f"a strict but fair examiner grading a {label} submission"
+        rules = ("- Mentally run it and check that it does what the task asks, including edge cases.\n"
+                 "- Correctness matters most; style is secondary.\n"
+                 "- If it is wrong, give one specific hint without giving away the reference solution.")
+
+    prompt = f"""You are {role}.
+
+TOPIC: {req.title}
+TASK: {req.task}
+
+REFERENCE (for your eyes only, never quote it back):
+{req.reference}
+
+STUDENT'S ANSWER:
+{req.answer}
+
+{rules}
+
+Return ONLY valid JSON, no markdown fences, in this exact shape:
+{{"correct": true or false, "score": <integer 0-100>, "verdict": "<short one-line verdict>", "feedback": "<2-3 sentences of specific, constructive feedback>"}}"""
 
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
-        messages=messages,
-        max_tokens=300,
+        messages=[{"role": "user", "content": prompt}],
+        max_tokens=1500,
+        temperature=0.2,
     )
 
-    return {"response": response.choices[0].message.content}
-
+    try:
+        text = response.choices[0].message.content
+        text = text.replace("```json", "").replace("```", "").strip()
+        r = json.loads(text)
+        return {
+            "correct": bool(r.get("correct", False)),
+            "score": int(r.get("score", 0)),
+            "verdict": str(r.get("verdict", "Could not fully evaluate.")),
+            "feedback": str(r.get("feedback", "")),
+        }
+    except Exception:
+        return {"correct": False, "score": 0, "verdict": "Could not evaluate. Please try again.",
+                "feedback": "The checker had trouble reading a response. Try submitting again."}        
 
 @app.post("/dsa/rate")
 async def dsa_rate(req: DsaRateRequest):
@@ -278,7 +316,7 @@ Return ONLY valid JSON, no markdown fences, no extra text, in this exact shape:
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[{"role": "user", "content": prompt}],
-        max_tokens=500,
+        max_tokens=1500,
         temperature=0.3,
     )
 
