@@ -2296,82 +2296,100 @@ function openChapter(id) {
 
 function showChapterTab(tab) {
   const ch = CHAPTERS[chapterId];
-    if (tab === 'learn' || tab === 'examples') markChapterDone(tab);
-  const tabs = Object.entries(CHAPTER_TABS).map(([key, label]) =>
-    `<button class="viz-variant-btn ${key === tab ? 'active' : ''} ${chapterDone[chapterId]?.[key] ? 'done' : ''}" data-tab="${key}" onclick="showChapterTab('${key}')">${label}</button>`).join('');
+  if (tab === 'learn' || tab === 'examples') markChapterDone(tab);
+  stopViz();
+  cancelViz();
+  parkTutorNodes();
 
+  const hasViz = !!(ch.viz || VIZ_FNS[chapterId]);
+  const parts = Object.entries(CHAPTER_TABS).map(([key, label]) =>
+    `<button class="viz-variant-btn ${key === tab ? 'active' : ''} ${chapterDone[chapterId]?.[key] ? 'done' : ''}" data-tab="${key}" onclick="showChapterTab('${key}')">${label}</button>`);
+  if (hasViz) {
+    parts.splice(1, 0, `<button class="viz-variant-btn ${tab === 'visualize' ? 'active' : ''}" onclick="showChapterTab('visualize')">Visualize</button>`);
+  }
+  parts.push(`<button class="viz-variant-btn ${tab === 'tutor' ? 'active' : ''}" onclick="showChapterTab('tutor')">Ask AI Tutor</button>`);
+
+  const isText = ch.lang === 'text';
   let body = '';
   if (tab === 'learn') {
     body = ch.learn.map(([h, p]) => `<h4 class="reply-heading">${escHtml(h)}</h4><p class="reply-p">${escHtml(p)}</p>`).join('')
-      + `<div class="controls" style="margin-top:16px"><button class="btn-primary" onclick="baseOpenApp('${chapterId}')">Visualize and ask the AI tutor</button></div>`;
+      + `<div class="controls" style="margin-top:16px">
+           ${hasViz ? `<button class="btn-primary" onclick="showChapterTab('visualize')">Visualize</button>` : ''}
+           <button class="${hasViz ? 'btn-secondary' : 'btn-primary'}" onclick="showChapterTab('tutor')">Ask the AI tutor</button>
+         </div>`;
   } else if (tab === 'examples') {
     body = ch.examples.map(([h, code]) => `<h4 class="reply-heading">${escHtml(h)}</h4><pre class="code-block">${escHtml(code)}</pre>`).join('');
   } else if (tab === 'test') {
     body = `<p class="reply-p">Five AI questions on this chapter.</p><button class="btn-primary" onclick="startChapterQuiz()">Start quiz</button>`;
-    } else {
+  } else if (tab === 'visualize') {
+    body = ch.viz ? renderViz(ch.viz) : '<div id="tutorHost"></div>';
+  } else if (tab === 'tutor') {
+    body = '<div id="tutorHost"></div>';
+  } else {
     const ex = exercises[chapterId + tab] || ch[tab];
     body = `<div class="ex-head"><b>${tab === 'practice' ? 'Practice' : 'Challenge'}</b>
         <button class="btn-secondary" id="chapterNew" onclick="newExercise('${tab}')">New question</button></div>
       <p class="reply-p">${escHtml(ex.task)}</p>
-      <textarea id="chapterCode" class="dsa-code-input" spellcheck="false" oninput="chapterDrafts['${chapterId}${tab}'] = this.value">${escHtml(chapterDrafts[chapterId + tab] ?? ex.starter)}</textarea>
-      <div class="controls"><button class="btn-primary" id="chapterCheck" onclick="checkChapterCode('${tab}')">Check my code</button></div>
+      <textarea id="chapterCode" class="dsa-code-input ${isText ? 'answer-box' : ''}" spellcheck="false" ${isText ? 'placeholder="Write your answer and your working here"' : ''} oninput="chapterDrafts['${chapterId}${tab}'] = this.value">${escHtml(chapterDrafts[chapterId + tab] ?? ex.starter)}</textarea>
+      <div class="controls"><button class="btn-primary" id="chapterCheck" onclick="checkChapterCode('${tab}')">${isText ? 'Check my answer' : 'Check my code'}</button></div>
       <div id="chapterResult" class="dsa-rating-result" style="display:none"></div>`;
   }
+
   const keys = Object.keys(CHAPTER_TABS);
-  const next = keys[keys.indexOf(tab) + 1];
+  const next = (tab === 'visualize' || tab === 'tutor') ? null : keys[keys.indexOf(tab) + 1];
   if (next) {
     body += `<div style="text-align:right;margin-top:18px"><button class="btn-secondary" onclick="showChapterTab('${next}'); window.scrollTo(0, 0)">Next: ${CHAPTER_TABS[next]} →</button></div>`;
   }
-  
+
+  const plain = tab === 'tutor' || (tab === 'visualize' && !ch.viz);
   chapterPage.innerHTML = `
     <nav class="topbar">
       <button class="back-btn" onclick="goHome()">← Topics</button>
       <div class="topbar-title"><h2>${escHtml(ch.title)}</h2></div>
-            <button class="level-btn" onclick="cycleLevel(); showChapterTab('${tab}')">${LEVEL_LABELS[currentLevel]}</button>
+      <button class="level-btn" onclick="cycleLevel(); showChapterTab('${tab}')">${LEVEL_LABELS[currentLevel]}</button>
     </nav>
-    <div class="quiz-container">
-      <div class="viz-variant-row">${tabs}</div>
-      <div class="card">${body}</div>
+    <div class="quiz-container ${(tab === 'visualize' || tab === 'tutor') ? 'wide' : ''}">
+      <div class="viz-variant-row">${parts.join('')}</div>
+      <div class="${plain ? '' : 'card'}">${body}</div>
     </div>`;
-}
 
-function startChapterQuiz() {
-  currentModule = chapterId;
-  quizFromChapter = true;
-  openQuiz();
+  if (tab === 'visualize') { if (ch.viz) vizGo(0); else mountViz(chapterId); }
+  if (tab === 'tutor') mountTutor(chapterId);
 }
 
 async function checkChapterCode(kind) {
   const ch = CHAPTERS[chapterId];
   const ex = exercises[chapterId + kind] || ch[kind];
+  const isText = ch.lang === 'text';
   const code = document.getElementById('chapterCode').value.trim();
-  if (!code) { showToast('Write some code first'); return; }
+  if (!code) { showToast(isText ? 'Write your answer first' : 'Write some code first'); return; }
 
   const box = document.getElementById('chapterResult');
   const btn = document.getElementById('chapterCheck');
   btn.disabled = true;
   box.style.display = 'block';
-  box.textContent = 'Checking your code...';
+  box.className = 'dsa-rating-result';
+  box.textContent = 'Checking...';
 
   try {
-    const res = await fetch('/dsa/rate', {
+    const res = await fetch('/check', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        problem_title: ch.title,
-        problem_statement: ex.task,
-        reference_solution: ex.solution,
-        user_code: code,
+        title: ch.title,
+        task: ex.task,
+        reference: ex.solution,
+        answer: code,
         language: ch.lang || 'python',
       }),
     });
     const data = await res.json();
-        if (data.correct) markChapterDone(kind);
+    if (data.correct) markChapterDone(kind);
     box.className = 'dsa-rating-result ' + (data.correct ? 'correct' : 'incorrect');
-    box.innerHTML = `<div class="dsa-rating-header"><span class="dsa-rating-verdict">${escHtml(data.verdict)}</span>
-      <span class="dsa-rating-score">${escHtml(data.score)}/100</span></div>
-      <div class="dsa-rating-feedback">${escHtml(data.feedback)}</div>`;
-          if (data.correct) {
+    box.innerHTML = `<div class="dsa-rating-header"><span class="dsa-rating-verdict">${escHtml(data.verdict || '')}</span>
+      <span class="dsa-rating-score">${escHtml(data.score ?? 0)}/100</span></div>
+      <div class="dsa-rating-feedback">${escHtml(data.feedback || '')}</div>`;
+    if (data.correct) {
       box.innerHTML += `<button class="btn-primary" style="margin-top:12px" onclick="newExercise('${kind}')">Next question</button>`;
     }
   } catch {
@@ -2730,12 +2748,20 @@ async function newExercise(kind) {
 }
 // ── Learning roadmap ──
 const ROADMAP = [
-  { id: 'python',     name: 'Python',          blurb: 'Start here: the language everything else builds on.' },
-  { id: 'java',       name: 'Java',            blurb: 'A strongly typed language for large programs.' },
-  { id: 'oop',        name: 'OOP Concepts',    blurb: 'Classes, inheritance, polymorphism and design.' },
-  { id: 'dsa',        name: 'Data Structures', blurb: 'How to store and organise data efficiently.' },
-  { id: 'algorithms', name: 'Algorithms',      blurb: 'Searching, sorting and problem-solving techniques.' },
+  { id: 'python',     name: 'Python',          cats: ['python'],     blurb: 'Start here: the language everything else builds on.' },
+  { id: 'java',       name: 'Java',            cats: ['java'],       blurb: 'A strongly typed language for large programs.' },
+  { id: 'oop',        name: 'OOP Concepts',    cats: ['oop'],        blurb: 'Classes, inheritance, polymorphism and design.' },
+  { id: 'dsa',        name: 'Data Structures', cats: ['dsa'],        blurb: 'How to store and organise data efficiently.' },
+  { id: 'algorithms', name: 'Algorithms',      cats: ['algorithms'], blurb: 'Searching, sorting and problem-solving techniques.' },
+  { id: 'core',       name: 'Core CS',         cats: ['os', 'dbms', 'networks'], blurb: 'Operating systems, databases and networks.' },
+  { id: 'skills',     name: 'Practical Skills', cats: ['devskills'], blurb: 'Git, APIs, system design and debugging.' },
+  { id: 'emerging',   name: 'Emerging Tech',   cats: ['emerging'],   blurb: 'Machine learning, AI, cloud and security.' },
 ];
+
+function roadChapters(id) {
+  const r = ROADMAP.find(x => x.id === id);
+  return r.cats.flatMap(c => (ALL_MODULES[c] || []).map(m => m.id)).filter(cid => CHAPTERS[cid]);
+}
 
 const roadPage = document.createElement('section');
 roadPage.id = 'roadmapPage';
@@ -2804,25 +2830,36 @@ function renderRoadmap() {
           <div><h3>${sel.name}</h3><p class="dash-empty">${sel.blurb}</p></div>
           ${resume ? `<button class="btn-primary" onclick="dashOpen('${resume}')">${p ? 'Continue learning' : 'Start learning'}</button>` : ''}
         </div>
-        <div class="road-summary">${done} of ${ids.length} chapters completed · ${p}% overall</div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div>
-        ${rows}
+        ${ids.length
+          ? `<div class="road-summary">${done} of ${ids.length} chapters completed · ${p}% overall</div>
+             <div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div>${rows}`
+          : '<p class="dash-empty">Chapters for this stage are coming soon.</p>'}
       </div>
     </div>`;
 }
 
 function mapSVG(next) {
+  const n = ROADMAP.length, perRow = 4;
   const narrow = window.innerWidth <= 700;
-  const W = narrow ? 360 : 1000, H = narrow ? 670 : 340;
-  const pts = ROADMAP.map((r, i) => narrow
-    ? { x: i % 2 ? 270 : 90, y: 70 + i * 135 }
-    : { x: 100 + i * 200, y: i % 2 ? 110 : 230 });
+  let W, H, pts;
+  if (narrow) {
+    W = 360; H = 70 + (n - 1) * 135 + 90;
+    pts = ROADMAP.map((r, i) => ({ x: i % 2 ? 270 : 90, y: 70 + i * 135 }));
+  } else {
+    const rows = Math.ceil(n / perRow), step = 800 / (perRow - 1);
+    W = 1000; H = 100 + (rows - 1) * 210 + 120;
+    pts = ROADMAP.map((r, i) => {
+      const row = Math.floor(i / perRow), col = i % perRow;
+      return { x: 100 + (row % 2 ? perRow - 1 - col : col) * step, y: 100 + row * 210 };
+    });
+  }
 
   const segs = pts.slice(0, -1).map((a, i) => {
     const b = pts[i + 1], p = roadPercent(ROADMAP[i].id);
-    const d = narrow
-      ? `M${a.x} ${a.y} C${a.x} ${a.y + 70} ${b.x} ${b.y - 70} ${b.x} ${b.y}`
-      : `M${a.x} ${a.y} C${a.x + 110} ${a.y} ${b.x - 110} ${b.y} ${b.x} ${b.y}`;
+    let d;
+    if (narrow) d = `M${a.x} ${a.y} C${a.x} ${a.y + 70} ${b.x} ${b.y - 70} ${b.x} ${b.y}`;
+    else if (a.y === b.y) { const m = (a.x + b.x) / 2; d = `M${a.x} ${a.y} C${m} ${a.y - 50} ${m} ${b.y + 50} ${b.x} ${b.y}`; }
+    else { const dir = a.x > 500 ? 120 : -120; d = `M${a.x} ${a.y} C${a.x + dir} ${a.y} ${b.x + dir} ${b.y} ${b.x} ${b.y}`; }
     return `<path d="${d}" class="rm-base" pathLength="100"/>` +
       (p ? `<path d="${d}" class="rm-lit" pathLength="100" stroke-dasharray="${p} 100"/>` : '');
   }).join('');
@@ -2902,4 +2939,8 @@ showPage = function (id) {
     const learn = b.dataset.page === 'explorePage' && (id === 'homePage' || id === 'dsaListPage');
     b.classList.toggle('active', b.dataset.page === id || learn);
   });
-};
+};function startChapterQuiz() {
+  currentModule = chapterId;
+  quizFromChapter = true;
+  openQuiz();
+}

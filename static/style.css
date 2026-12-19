@@ -1177,3 +1177,36 @@ canvas {
   #appPage .topbar > div:nth-child(3) { display: none !important; }
   html, body { overflow-x: hidden; }
 }
+/* Grouped categories */
+#categoryGrid { display: block; }
+.cat-group { color: #fff; font-size: 18px; margin: 34px 0 14px; font-family: 'Sora', sans-serif; }
+.cat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 900px) { .cat-row { grid-template-columns: 1fr; } }
+
+/* Written-answer box and exercise header */
+.dsa-code-input.answer-box { min-height: 150px; font-family: Inter, sans-serif; }
+.ex-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.ex-head .btn-secondary { padding: 6px 14px; font-size: 12px; }
+
+/* Step-through visualizer */
+.viz-svg { width: 100%; height: auto; display: block; }
+.viz-stage { background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 8px; overflow-x: auto; }
+.viz-val { fill: #fff; font: 700 18px Inter, sans-serif; }
+.viz-idx { fill: var(--text3); font: 12px Inter, sans-serif; }
+.viz-ptr { fill: #8fe6ff; font: 700 13px Inter, sans-serif; }
+.viz-note { min-height: 44px; margin: 14px 0; color: var(--accent); font-size: 14px; line-height: 1.6; }
+.viz-controls { align-items: center; }
+.viz-count { margin-left: auto; font-size: 12px; color: var(--text3); }
+.viz-layout.with-code { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+@media (max-width: 800px) { .viz-layout.with-code { grid-template-columns: 1fr; } }
+.viz-code { background: rgba(0,0,0,0.4); border: 1px solid rgba(31,182,224,0.25); border-radius: 8px; padding: 10px 0; font: 12.5px/1.7 'Courier New', monospace; color: #cbd5e1; overflow-x: auto; margin: 0; }
+.viz-code span { display: block; padding: 0 14px; white-space: pre; }
+.viz-code span.on { background: rgba(31,182,224,0.22); color: #fff; box-shadow: inset 3px 0 0 var(--accent); }
+.quiz-container.wide { max-width: 1100px; }
+.viz-code { overflow-x: hidden; }
+.viz-code span { white-space: pre-wrap; overflow-wrap: anywhere; }
+.viz-variants { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.viz-w { fill: #facc15; font: 700 13px Inter, sans-serif; }
+.viz-node-name { fill: #fff; font: 700 17px Inter, sans-serif; }
+.problem-card .difficulty-badge { position: static; display: inline-block; align-self: flex-start; margin-bottom: 10px; }
+.viz-step { fill: #fff; font: 600 13px Inter, sans-serif; }
