@@ -168,7 +168,32 @@ Return ONLY a valid JSON array, no extra text, no markdown fences:
 
 LANG_LABELS = {"python": "Python", "java": "Java", "sql": "SQL", "bash": "shell", "text": "written-answer"}
 
+@app.post("/chat")
+def chat(req: ChatRequest):
+    messages = [{
+        "role": "system",
+        "content": (
+            "You are a knowledgeable computer science tutor.\n"
+            f"Topic: {req.topic}\n"
+            f"Student level: {req.level}. {LEVEL_GUIDE.get(req.level, '')}\n"
+            "Explain clearly and precisely with concrete examples. Keep a professional tone: no exclamation marks, "
+            "slang or emoji. If you asked the student a question and they just answered it, start by saying whether "
+            "the answer was correct, partly correct or incorrect before adding anything new. Keep each reply under 150 words."
+        ),
+    }]
+    for h in req.history:
+        if isinstance(h, dict) and h.get("role") in ("user", "assistant"):
+            messages.append({"role": h["role"], "content": str(h.get("content", ""))[:3000]})
+    messages.append({"role": "user", "content": req.message})
 
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-120b",
+        messages=messages,
+        max_tokens=1500,
+    )
+    reply = (response.choices[0].message.content or "").strip()
+    return {"response": reply or "I could not generate an answer. Please try again."}
+    
 @app.post("/exercise")
 def exercise(req: ExerciseRequest):
     lang = req.language.lower()
