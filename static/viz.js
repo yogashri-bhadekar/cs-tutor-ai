@@ -82,14 +82,15 @@ function vizTogglePlay() {
 // Row of cells with pointers, dimmed cells and an optional window
 VIZ_RENDERERS.array = function (viz, f) {
   const cells = f.cells || viz.cells;
-  const n = cells.length, cw = 62, pad = 20, W = n * cw + pad * 2, H = 150;
+  const n = cells.length, cw = 62, W = Math.max(n * cw + 40, 474), H = 150;
+  const ox = (W - (n * cw - 8)) / 2;
   const hl = f.hl || {}, dim = f.dim || [], ptr = f.ptr || {};
   const [rs, re] = f.range || [-1, -1];
   const ptrAt = {};
   Object.entries(ptr).forEach(([name, idx]) => (ptrAt[idx] = ptrAt[idx] || []).push(name));
 
   const boxes = cells.map((v, i) => {
-    const x = pad + i * cw, mid = x + (cw - 8) / 2;
+    const x = ox + i * cw, mid = x + (cw - 8) / 2;
     const filled = hl[i] || ptrAt[i];
     const color = hl[i] ? (VIZ_COLORS[hl[i]] || hl[i]) : ptrAt[i] ? VIZ_COLORS.blue : '#64748b';
     return `<g opacity="${dim.includes(i) ? 0.3 : 1}">
@@ -101,7 +102,7 @@ VIZ_RENDERERS.array = function (viz, f) {
   }).join('');
 
   const win = rs >= 0
-    ? `<rect x="${pad + rs * cw - 4}" y="32" width="${(re - rs + 1) * cw}" height="66" rx="12" fill="none" stroke="${VIZ_COLORS.gold}" stroke-width="2.5" stroke-dasharray="6 4"/>` : '';
+    ? `<rect x="${ox + rs * cw - 4}" y="32" width="${(re - rs + 1) * cw}" height="66" rx="12" fill="none" stroke="${VIZ_COLORS.gold}" stroke-width="2.5" stroke-dasharray="6 4"/>` : '';
   return `<svg viewBox="0 0 ${W} ${H}" class="viz-svg">${boxes}${win}</svg>`;
 };
 
@@ -248,4 +249,15 @@ VIZ_RENDERERS.lanes = function (viz, f) {
   }).join('');
   const shared = viz.shared ? `<text x="${lx}" y="26" class="viz-ptr">${escHtml(viz.shared)}: ${escHtml(f.shared ?? '')}</text>` : '';
   return `<svg viewBox="0 0 ${W} ${H}" class="viz-svg">${shared}${lanes}${steps}</svg>`;
+};
+// Database tables with highlighted rows and a result table
+VIZ_RENDERERS.tables = function (viz, f) {
+  const tables = f.tables || viz.tables, hl = f.hl || {};
+  const grid = (name, t, on, cls) => `<div class="vt ${cls || ''}"><div class="vt-name">${escHtml(name)}</div><table>
+    <tr>${t.cols.map(c => `<th>${escHtml(c)}</th>`).join('')}</tr>
+    ${t.rows.map((r, i) => `<tr class="${(on || []).includes(i) ? 'on' : ''}">${r.map(v => `<td class="${v === null ? 'nul' : ''}">${escHtml(v === null ? 'NULL' : v)}</td>`).join('')}</tr>`).join('')}
+  </table></div>`;
+  const main = Object.entries(tables).map(([n, t]) => grid(n, t, hl[n])).join('');
+  const out = f.result ? grid(f.result.title || 'Result', f.result, f.result.on, 'res') : '';
+  return `<div class="vt-wrap">${main}${out}</div>`;
 };

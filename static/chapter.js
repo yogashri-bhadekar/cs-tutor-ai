@@ -2807,7 +2807,7 @@ function renderRoadmap() {
   const done = ids.filter(id => chapterPercent(id) === 100).length;
   const resume = ids.find(id => chapterPercent(id) < 100);
 
-  const rows = ids.map(id => {
+    const rowFor = id => {
     const cp = chapterPercent(id);
     return `<div class="dash-row">
       <span class="dash-name">${escHtml(CHAPTERS[id].title)}</span>
@@ -2815,7 +2815,14 @@ function renderRoadmap() {
       <span class="dash-pct">${cp}%</span>
       <button class="btn-secondary dash-open" onclick="dashOpen('${id}')">${cp === 100 ? 'Review' : cp ? 'Continue' : 'Start'}</button>
     </div>`;
-  }).join('');
+  };
+  const rows = sel.cats.length > 1
+    ? sel.cats.map(c => {
+        const list = (ALL_MODULES[c] || []).map(m => m.id).filter(cid => CHAPTERS[cid]);
+        const head = `<h4 class="road-sub">${CATEGORY_DEFS[c] ? CATEGORY_DEFS[c].title : c}</h4>`;
+        return head + (list.length ? list.map(rowFor).join('') : '<p class="dash-empty" style="padding:6px 0">Coming soon</p>');
+      }).join('')
+    : ids.map(rowFor).join('');
 
   roadPage.innerHTML = `
     <nav class="topbar">

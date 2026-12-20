@@ -1210,3 +1210,12 @@ canvas {
 .viz-node-name { fill: #fff; font: 700 17px Inter, sans-serif; }
 .problem-card .difficulty-badge { position: static; display: inline-block; align-self: flex-start; margin-bottom: 10px; }
 .viz-step { fill: #fff; font: 600 13px Inter, sans-serif; }
+.road-sub { color: #8fe6ff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin: 18px 0 2px; }
+.vt-wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding: 6px; }
+.vt-name { color: #8fe6ff; font: 700 12px Inter, sans-serif; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+.vt.res .vt-name { color: #43e97b; }
+.vt table { border-collapse: collapse; font-size: 13px; }
+.vt th, .vt td { border: 1px solid var(--border2); padding: 6px 12px; text-align: left; color: var(--text); }
+.vt th { background: rgba(31,182,224,0.12); color: #fff; }
+.vt tr.on td { background: rgba(67,233,123,0.22); color: #fff; }
+.vt td.nul { color: var(--text3); font-style: italic; }
