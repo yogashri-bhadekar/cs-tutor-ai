@@ -261,3 +261,29 @@ VIZ_RENDERERS.tables = function (viz, f) {
   const out = f.result ? grid(f.result.title || 'Result', f.result, f.result.on, 'res') : '';
   return `<div class="vt-wrap">${main}${out}</div>`;
 };
+// Message arrows between actors (network protocols)
+VIZ_RENDERERS.sequence = function (viz, f) {
+  const n = viz.actors.length, colW = viz.colW || 190, pad = 70;
+  const W = pad * 2 + (n - 1) * colW, H = 70 + (viz.rows || 6) * 44;
+  const xs = viz.actors.map((_, i) => pad + i * colW);
+  const heads = viz.actors.map((a, i) => `<rect x="${xs[i] - 52}" y="8" width="104" height="32" rx="8" fill="rgba(31,182,224,0.15)" stroke="#1fb6e0"/>
+    <text x="${xs[i]}" y="29" text-anchor="middle" class="viz-step">${escHtml(a)}</text>
+    <line x1="${xs[i]}" y1="40" x2="${xs[i]}" y2="${H - 10}" stroke="rgba(255,255,255,0.15)" stroke-dasharray="5 5"/>`).join('');
+  const msgs = (f.msgs || []).map((m, k) => {
+    const y = 74 + k * 44, x1 = xs[m.from], x2 = xs[m.to], dir = x2 > x1 ? 1 : -1;
+    const c = VIZ_COLORS[m.color] || VIZ_COLORS.blue;
+    return `<line x1="${x1}" y1="${y}" x2="${x2 - dir * 8}" y2="${y}" stroke="${c}" stroke-width="2.5"/>
+      <polygon points="${x2},${y} ${x2 - dir * 10},${y - 5} ${x2 - dir * 10},${y + 5}" fill="${c}"/>
+      <text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" class="viz-step" style="fill:${c}">${escHtml(m.text)}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="viz-svg">${heads}${msgs}</svg>`;
+};
+
+// Keep every diagram at (or below) its natural size. Leave this block last in the file.
+Object.keys(VIZ_RENDERERS).forEach(type => {
+  const draw = VIZ_RENDERERS[type];
+  VIZ_RENDERERS[type] = function (viz, f) {
+    return draw(viz, f).replace(/<svg viewBox="0 0 ([\d.]+) ([\d.]+)"/, (m, w, h) =>
+      `<svg viewBox="0 0 ${w} ${h}" style="max-width:${Math.min(+w, 720)}px"`);
+  };
+});

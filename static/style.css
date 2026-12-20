@@ -1219,3 +1219,5 @@ canvas {
 .vt th { background: rgba(31,182,224,0.12); color: #fff; }
 .vt tr.on td { background: rgba(67,233,123,0.22); color: #fff; }
 .vt td.nul { color: var(--text3); font-style: italic; }
+.viz-svg { margin: 0 auto; }
+.viz-stage { padding: 10px 6px; }
