@@ -1,3 +1,12 @@
+// Brighten the dim greys used by the canvas animations
+(function () {
+  const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'fillStyle');
+  const map = { '#475569': '#cbd5e1', '#334155': '#94a3b8', '#64748b': '#cbd5e1', '#94a3b8': '#e2e8f0' };
+  Object.defineProperty(CanvasRenderingContext2D.prototype, 'fillStyle', {
+    get() { return d.get.call(this); },
+    set(v) { d.set.call(this, (typeof v === 'string' && map[v.toLowerCase()]) || v); },
+  });
+})();
 // ── Curriculum helpers: new categories and chapters are registered here ──
 const CATEGORY_DEFS = {
   os: {

@@ -1221,3 +1221,6 @@ canvas {
 .vt td.nul { color: var(--text3); font-style: italic; }
 .viz-svg { margin: 0 auto; }
 .viz-stage { padding: 10px 6px; }
+.viz-idx { fill: #cbd5e1; }
+.rm-sub { fill: #94a3b8; }
+.viz-count, .dash-note, .dash-empty { color: var(--text2); }
