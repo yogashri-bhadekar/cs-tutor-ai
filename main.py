@@ -1,14 +1,22 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Header, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from groq import Groq
 from dotenv import load_dotenv
+
 import json
 import os
 import time
+import re
+import secrets
+import hashlib
+import hmac
 
-load_dotenv()  # reads a local .env file if present (ignored by git)
+from urllib.parse import urlparse, unquote
+import pg8000.native
+
+load_dotenv()
 
 app = FastAPI()
 
@@ -25,31 +33,48 @@ client = Groq(api_key=GROQ_API_KEY)
 # ── Security: rate limiting ─────────────────────────────────────────────────
 
 PER_USER_LIMIT = 20   # AI requests per minute from one visitor
-TOTAL_LIMIT = 100     # AI requests per minute from everyone together
-hits = {}             # visitor -> times of their recent requests
+AUTH_LIMIT = 10       # login or register attempts per minute
+TOTAL_LIMIT = 100     # AI requests per minute from everyone
+DAILY_LIMIT = 300     # AI requests per day from one visitor
+hits = {}
+day_hits = {}
+
+
+def client_ip(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for")
+    return fwd.split(",")[-1].strip() if fwd else request.client.host   # last entry = set by Render's proxy
 
 
 @app.middleware("http")
 async def rate_limit(request: Request, call_next):
     if request.method == "POST":
         now = time.time()
-        ip = request.headers.get("x-forwarded-for", request.client.host).split(",")[0].strip()
+        ip = client_ip(request)
+        is_auth = request.url.path.startswith("/auth/")
+        key = (ip, "auth" if is_auth else "ai")
+        limit = AUTH_LIMIT if is_auth else PER_USER_LIMIT
 
-        # Forget requests older than 60 seconds
-        for key in list(hits):
-            hits[key] = [t for t in hits[key] if now - t < 60]
-            if not hits[key]:
-                del hits[key]
+        for k in list(hits):
+            hits[k] = [t for t in hits[k] if now - t < 60]
+            if not hits[k]:
+                del hits[k]
+        today = time.strftime("%Y-%m-%d")
+        for k in list(day_hits):
+            if k[1] != today:
+                del day_hits[k]
 
-        total = sum(len(times) for times in hits.values())
-        if len(hits.get(ip, [])) >= PER_USER_LIMIT or total >= TOTAL_LIMIT:
+        total = sum(len(v) for k, v in hits.items() if k[1] == "ai")
+        blocked = len(hits.get(key, [])) >= limit or (
+            not is_auth and (total >= TOTAL_LIMIT or day_hits.get((ip, today), 0) >= DAILY_LIMIT))
+        if blocked:
             msg = "Too many requests. Please wait a minute and try again."
             return JSONResponse(status_code=429, content={
-                "response": msg, "explanation": msg, "questions": [],
-                "correct": False, "score": 0, "verdict": msg,
-                "complexity": "-", "feedback": msg,
+                "detail": msg, "response": msg, "explanation": msg, "questions": [],
+                "correct": False, "score": 0, "verdict": msg, "complexity": "-", "feedback": msg,
             })
-        hits.setdefault(ip, []).append(now)
+        hits.setdefault(key, []).append(now)
+        if not is_auth:
+            day_hits[(ip, today)] = day_hits.get((ip, today), 0) + 1
 
     return await call_next(request)
 
@@ -57,7 +82,146 @@ async def rate_limit(request: Request, call_next):
 def root():
     return FileResponse("static/index.html")
 
+# ── Accounts and progress sync ──────────────────────────────────────────────
 
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+
+def db():
+    if not DATABASE_URL:
+        raise HTTPException(status_code=503, detail="Accounts are not set up on this server")
+    u = urlparse(DATABASE_URL)
+    return pg8000.native.Connection(
+        user=unquote(u.username or ""), password=unquote(u.password or ""),
+        host=u.hostname, port=u.port or 5432, database=u.path.lstrip("/"),
+        ssl_context=True,
+    )
+
+
+def init_db():
+    if not DATABASE_URL:
+        return
+    try:
+        con = db()
+        con.run("CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, username TEXT UNIQUE NOT NULL, pw_hash TEXT NOT NULL, created TIMESTAMPTZ DEFAULT now())")
+        con.run("CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id INT NOT NULL REFERENCES users(id), created TIMESTAMPTZ DEFAULT now())")
+        con.run("CREATE TABLE IF NOT EXISTS progress (user_id INT PRIMARY KEY REFERENCES users(id), data TEXT NOT NULL, updated TIMESTAMPTZ DEFAULT now())")
+        con.close()
+    except Exception as e:
+        print("Database setup failed:", e)
+
+
+init_db()
+
+
+def hash_pw(pw: str) -> str:
+    salt = secrets.token_bytes(16)
+    h = hashlib.scrypt(pw.encode(), salt=salt, n=2**14, r=8, p=1)
+    return salt.hex() + ":" + h.hex()
+
+
+def check_pw(pw: str, stored: str) -> bool:
+    salt_hex, h_hex = stored.split(":")
+    h = hashlib.scrypt(pw.encode(), salt=bytes.fromhex(salt_hex), n=2**14, r=8, p=1)
+    return hmac.compare_digest(h.hex(), h_hex)
+
+
+def new_session(con, user_id: int) -> str:
+    token = secrets.token_urlsafe(32)
+    con.run("INSERT INTO sessions (token, user_id) VALUES (:t, :u)", t=token, u=user_id)
+    return token
+
+
+def current_user(authorization):
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Not logged in")
+    con = db()
+    try:
+        rows = con.run("SELECT user_id FROM sessions WHERE token = :t", t=authorization[7:])
+    finally:
+        con.close()
+    if not rows:
+        raise HTTPException(status_code=401, detail="Session expired")
+    return rows[0][0]
+
+
+class AuthRequest(BaseModel):
+    username: str = Field(min_length=3, max_length=30)
+    password: str = Field(min_length=6, max_length=100)
+
+
+class ProgressSave(BaseModel):
+    data: dict
+
+
+@app.post("/auth/register")
+def register(req: AuthRequest):
+    name = req.username.strip().lower()
+    if not re.fullmatch(r"[a-z0-9_.]{3,30}", name):
+        raise HTTPException(status_code=400, detail="Use letters, numbers, dots and underscores only")
+    con = db()
+    try:
+        if con.run("SELECT 1 FROM users WHERE username = :n", n=name):
+            raise HTTPException(status_code=400, detail="That username is taken")
+        con.run("INSERT INTO users (username, pw_hash) VALUES (:n, :h)", n=name, h=hash_pw(req.password))
+        user_id = con.run("SELECT id FROM users WHERE username = :n", n=name)[0][0]
+        return {"token": new_session(con, user_id), "username": name}
+    finally:
+        con.close()
+
+
+@app.post("/auth/login")
+def login(req: AuthRequest):
+    name = req.username.strip().lower()
+    con = db()
+    try:
+        rows = con.run("SELECT id, pw_hash FROM users WHERE username = :n", n=name)
+        if not rows or not check_pw(req.password, rows[0][1]):
+            raise HTTPException(status_code=401, detail="Wrong username or password")
+        return {"token": new_session(con, rows[0][0]), "username": name}
+    finally:
+        con.close()
+
+
+@app.post("/auth/logout")
+def logout(authorization: str | None = Header(default=None)):
+    if authorization and authorization.startswith("Bearer "):
+        con = db()
+        try:
+            con.run("DELETE FROM sessions WHERE token = :t", t=authorization[7:])
+        finally:
+            con.close()
+    return {"ok": True}
+
+
+@app.get("/progress")
+def get_progress(authorization: str | None = Header(default=None)):
+    user_id = current_user(authorization)
+    con = db()
+    try:
+        rows = con.run("SELECT data FROM progress WHERE user_id = :u", u=user_id)
+        return {"data": json.loads(rows[0][0]) if rows else None}
+    finally:
+        con.close()
+
+
+@app.put("/progress")
+def put_progress(req: ProgressSave, authorization: str | None = Header(default=None)):
+    user_id = current_user(authorization)
+    text = json.dumps(req.data)
+    if len(text) > 200_000:
+        raise HTTPException(status_code=413, detail="Progress is too large")
+    con = db()
+    try:
+        con.run(
+            "INSERT INTO progress (user_id, data) VALUES (:u, :d) "
+            "ON CONFLICT (user_id) DO UPDATE SET data = :d, updated = now()",
+            u=user_id, d=text,
+        )
+        return {"ok": True}
+    finally:
+        con.close()
+        
 # ── Request models ──────────────────────────────────────────────────────────
 
 class ExplainRequest(BaseModel):
@@ -92,6 +256,13 @@ class DsaRateRequest(BaseModel):
     user_code: str = Field(max_length=8000)
     language: str = Field("python", max_length=10)  # "python" or "java"
 
+@app.exception_handler(Exception)
+async def friendly_errors(request: Request, exc: Exception):
+    msg = "The AI tutor is having trouble right now. Please try again in a moment."
+    return JSONResponse(status_code=500, content={
+        "response": msg, "explanation": msg, "questions": [], "correct": False,
+        "score": 0, "verdict": msg, "complexity": "-", "feedback": msg,
+    })
 # ── Endpoints ───────────────────────────────────────────────────────────────
 LEVEL_GUIDE = {
     "beginner": "Assume no prior knowledge. Use simple words, everyday analogies and short examples. Avoid jargon, or define it when you use it.",
@@ -100,7 +271,7 @@ LEVEL_GUIDE = {
 }
 
 @app.post("/explain")
-async def explain(req: ExplainRequest):
+def explain(req: ExplainRequest):
     prompt = f"""You are an experienced computer science instructor.
 
 Topic: {req.topic}
@@ -125,7 +296,7 @@ Tone: professional and precise, like a textbook or a senior engineer mentoring a
 
 
 @app.post("/quiz")
-async def quiz(req: QuizRequest):
+def quiz(req: QuizRequest):
     avoid = "\n".join(f"- {q[:200]}" for q in req.previous) or "None"
 
     prompt = f"""Create 5 UNIQUE and DIFFERENT MCQ questions about {req.topic} in Computer Science.
@@ -309,7 +480,7 @@ Return ONLY valid JSON, no markdown fences, in this exact shape:
                 "feedback": "The checker had trouble reading a response. Try submitting again."}        
 
 @app.post("/dsa/rate")
-async def dsa_rate(req: DsaRateRequest):
+def dsa_rate(req: DsaRateRequest):
     lang_label = "Python" if req.language.lower().startswith("py") else "Java"
 
     prompt = f"""You are a strict but fair coding interviewer grading a {lang_label} submission.
