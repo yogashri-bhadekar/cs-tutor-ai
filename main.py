@@ -4,7 +4,8 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from groq import Groq
 from dotenv import load_dotenv
-
+from email.message import EmailMessage
+import smtplib
 import json
 import os
 import time
@@ -106,6 +107,7 @@ def init_db():
         con.run("CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, username TEXT UNIQUE NOT NULL, pw_hash TEXT NOT NULL, created TIMESTAMPTZ DEFAULT now())")
         con.run("CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id INT NOT NULL REFERENCES users(id), created TIMESTAMPTZ DEFAULT now())")
         con.run("CREATE TABLE IF NOT EXISTS progress (user_id INT PRIMARY KEY REFERENCES users(id), data TEXT NOT NULL, updated TIMESTAMPTZ DEFAULT now())")
+        con.run("CREATE TABLE IF NOT EXISTS reset_codes (email TEXT PRIMARY KEY, code_hash TEXT NOT NULL, expires TIMESTAMPTZ NOT NULL, attempts INT NOT NULL DEFAULT 0)")
         con.close()
     except Exception as e:
         print("Database setup failed:", e)
@@ -145,53 +147,110 @@ def current_user(authorization):
     return rows[0][0]
 
 
+EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+SMTP_USER = os.getenv("SMTP_USER")
+SMTP_PASS = os.getenv("SMTP_PASS")
+
+
+def send_email(to: str, subject: str, body: str):
+    if not (SMTP_USER and SMTP_PASS):
+        print(f"[email not configured] To {to}: {body}")   # local testing: read the code in this terminal
+        return
+    msg = EmailMessage()
+    msg["From"] = f"CS Tutor AI <{SMTP_USER}>"
+    msg["To"] = to
+    msg["Subject"] = subject
+    msg.set_content(body)
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as s:
+        s.login(SMTP_USER, SMTP_PASS)
+        s.send_message(msg)
+
+
 class AuthRequest(BaseModel):
-    username: str = Field(min_length=3, max_length=30)
+    email: str = Field(min_length=5, max_length=100)
     password: str = Field(min_length=6, max_length=100)
 
 
-class ProgressSave(BaseModel):
-    data: dict
+class ForgotRequest(BaseModel):
+    email: str = Field(min_length=5, max_length=100)
+
+
+class ResetRequest(BaseModel):
+    email: str = Field(min_length=5, max_length=100)
+    code: str = Field(min_length=6, max_length=6)
+    password: str = Field(min_length=6, max_length=100)
 
 
 @app.post("/auth/register")
 def register(req: AuthRequest):
-    name = req.username.strip().lower()
-    if not re.fullmatch(r"[a-z0-9_.]{3,30}", name):
-        raise HTTPException(status_code=400, detail="Use letters, numbers, dots and underscores only")
+    email = req.email.strip().lower()
+    if not EMAIL_RE.fullmatch(email):
+        raise HTTPException(status_code=400, detail="Please enter a valid email address")
     con = db()
     try:
-        if con.run("SELECT 1 FROM users WHERE username = :n", n=name):
-            raise HTTPException(status_code=400, detail="That username is taken")
-        con.run("INSERT INTO users (username, pw_hash) VALUES (:n, :h)", n=name, h=hash_pw(req.password))
-        user_id = con.run("SELECT id FROM users WHERE username = :n", n=name)[0][0]
-        return {"token": new_session(con, user_id), "username": name}
+        if con.run("SELECT 1 FROM users WHERE username = :e", e=email):
+            raise HTTPException(status_code=400, detail="An account with this email already exists")
+        con.run("INSERT INTO users (username, pw_hash) VALUES (:e, :h)", e=email, h=hash_pw(req.password))
+        user_id = con.run("SELECT id FROM users WHERE username = :e", e=email)[0][0]
+        return {"token": new_session(con, user_id), "username": email}
     finally:
         con.close()
 
 
 @app.post("/auth/login")
 def login(req: AuthRequest):
-    name = req.username.strip().lower()
+    email = req.email.strip().lower()
     con = db()
     try:
-        rows = con.run("SELECT id, pw_hash FROM users WHERE username = :n", n=name)
+        rows = con.run("SELECT id, pw_hash FROM users WHERE username = :e", e=email)
         if not rows or not check_pw(req.password, rows[0][1]):
-            raise HTTPException(status_code=401, detail="Wrong username or password")
-        return {"token": new_session(con, rows[0][0]), "username": name}
+            raise HTTPException(status_code=401, detail="Wrong email or password")
+        return {"token": new_session(con, rows[0][0]), "username": email}
     finally:
         con.close()
 
 
-@app.post("/auth/logout")
-def logout(authorization: str | None = Header(default=None)):
-    if authorization and authorization.startswith("Bearer "):
-        con = db()
-        try:
-            con.run("DELETE FROM sessions WHERE token = :t", t=authorization[7:])
-        finally:
-            con.close()
-    return {"ok": True}
+@app.post("/auth/forgot")
+def forgot(req: ForgotRequest):
+    email = req.email.strip().lower()
+    con = db()
+    try:
+        if con.run("SELECT 1 FROM users WHERE username = :e", e=email):
+            code = f"{secrets.randbelow(1000000):06d}"
+            con.run(
+                "INSERT INTO reset_codes (email, code_hash, expires, attempts) "
+                "VALUES (:e, :h, now() + interval '15 minutes', 0) "
+                "ON CONFLICT (email) DO UPDATE SET code_hash = :h, expires = now() + interval '15 minutes', attempts = 0",
+                e=email, h=hash_pw(code),
+            )
+            try:
+                send_email(email, "Your CS Tutor AI reset code",
+                           f"Your password reset code is {code}. It expires in 15 minutes. If you did not ask for it, ignore this email.")
+            except Exception as e:
+                print("Could not send email:", e)
+        return {"ok": True}   # same answer whether or not the email has an account
+    finally:
+        con.close()
+
+
+@app.post("/auth/reset")
+def reset(req: ResetRequest):
+    email = req.email.strip().lower()
+    con = db()
+    try:
+        rows = con.run("SELECT code_hash, attempts, expires > now() FROM reset_codes WHERE email = :e", e=email)
+        if not rows or not rows[0][2] or rows[0][1] >= 5:
+            raise HTTPException(status_code=400, detail="That code is invalid or has expired. Please request a new one.")
+        if not check_pw(req.code, rows[0][0]):
+            con.run("UPDATE reset_codes SET attempts = attempts + 1 WHERE email = :e", e=email)
+            raise HTTPException(status_code=400, detail="That code is not correct.")
+        con.run("UPDATE users SET pw_hash = :h WHERE username = :e", h=hash_pw(req.password), e=email)
+        con.run("DELETE FROM reset_codes WHERE email = :e", e=email)
+        user_id = con.run("SELECT id FROM users WHERE username = :e", e=email)[0][0]
+        con.run("DELETE FROM sessions WHERE user_id = :u", u=user_id)   # log out every other device
+        return {"token": new_session(con, user_id), "username": email}
+    finally:
+        con.close()
 
 
 @app.get("/progress")
