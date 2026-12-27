@@ -1231,3 +1231,10 @@ canvas {
 .acct-msg { min-height: 20px; font-size: 13px; color: var(--red); margin-bottom: 10px; }
 .acct-msg.ok { color: var(--green); }
 .acct-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 70px; }
+.pw-toggle { position: absolute; right: 8px; top: 7px; background: transparent; color: var(--accent); font-size: 12px; padding: 6px 10px; }
+.pw-toggle:hover { transform: none; }
+.acct-links { display: flex; justify-content: space-between; margin-top: 16px; font-size: 13px; }
+.acct-links a { color: var(--accent); cursor: pointer; }
+.acct-links a:hover { text-decoration: underline; }
