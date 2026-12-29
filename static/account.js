@@ -2,7 +2,7 @@
 const AUTH_KEY = 'cs_tutor_auth';
 const EMAIL_OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 let auth = {};
-try { auth = JSON.parse(localStorage.getItem(AUTH_KEY)) || {}; } catch {}
+try { auth = JSON.parse(localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY)) || {}; } catch {}
 let acctMode = 'login', acctEmail = '';
 
 const acctPage = document.createElement('section');
@@ -11,7 +11,7 @@ acctPage.className = 'page';
 document.body.appendChild(acctPage);
 
 const authHeaders = () => ({ 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth.token });
-function clearAuth() { auth = {}; try { localStorage.removeItem(AUTH_KEY); } catch {} }
+function clearAuth() { auth = {}; try { localStorage.removeItem(AUTH_KEY); sessionStorage.removeItem(AUTH_KEY); } catch {} }
 
 // ── Progress sync ──
 function snapshot() {
@@ -87,19 +87,42 @@ function togglePw(id, btn) {
   btn.textContent = show ? 'Hide' : 'Show';
 }
 
-const pwField = (id, ph, auto, enter) => `<div class="pw-wrap">
+const BOLT = '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg>';
+const ICON_MAIL = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg>';
+const ICON_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const ICON_CODE = '<svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>';
+
+const textField = (id, ph, icon, extra) => `<div class="af"><span class="af-icon">${icon}</span><input id="${id}" placeholder="${ph}" ${extra}></div>`;
+const pwField = (id, ph, auto, enter) => `<div class="af"><span class="af-icon">${ICON_LOCK}</span>
   <input id="${id}" type="password" placeholder="${ph}" autocomplete="${auto}" maxlength="100"${enter ? ` onkeydown="if (event.key === 'Enter') ${enter}"` : ''}>
   <button type="button" class="pw-toggle" onclick="togglePw('${id}', this)">Show</button></div>`;
 
-function setMode(mode) {
-  const el = document.getElementById('acctEmail');
-  if (el && el.value.trim()) acctEmail = el.value.trim();
-  acctMode = mode;
-  renderAccount();
-}
-
-// ── Pages ──
-function openAccount() { acctMode = 'login'; renderAccount(); showPage('accountPage'); }
+const PHONES = `<div class="phones">
+  <div class="phone p1">
+    <div class="ph-h">Your Progress</div>
+    <div class="ph-card ph-row">
+      <svg viewBox="0 0 44 44" class="ph-ring"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-dasharray="88 113" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">78%</text></svg>
+      <div><b>You are growing strong</b><span>Keep the streak alive</span></div>
+    </div>
+    <div class="ph-sub">Your learning streak</div>
+    <div class="ph-card"><b>5-day streak</b><div class="ph-days">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => `<i class="${i < 5 ? 'on' : ''}">${BOLT}<em>${d}</em></i>`).join('')}</div></div>
+    <div class="ph-sub">Achievements</div>
+    <div class="ph-card ph-ach"><div><b>Active Learner</b><span>3 chapters this week</span></div><u>3/5</u></div>
+    <div class="ph-card ph-ach"><div><b>Consistency Champ</b><span>On track this week</span></div><u>100%</u></div>
+  </div>
+  <div class="phone p2">
+    <div class="ph-h">Good morning</div>
+    <div class="ph-sub" style="margin-top:0">What do you want to achieve today?</div>
+    <div class="ph-tiles">
+      <div class="ph-tile"><b>Learn</b><span>Chapters at your level</span></div>
+      <div class="ph-tile"><b>Visualize</b><span>Watch it step by step</span></div>
+      <div class="ph-tile"><b>Practice</b><span>Code and get feedback</span></div>
+      <div class="ph-tile"><b>AI Tutor</b><span>Ask any doubt</span></div>
+    </div>
+    <div class="ph-sub">Recommended for you</div>
+    <div class="ph-reco">Dynamic Programming</div>
+  </div>
+</div>`;
 
 function renderAccount(msg = '', ok = false) {
   const note = `<div class="acct-msg ${ok ? 'ok' : ''}" id="acctMsg">${escHtml(msg)}</div>`;
@@ -124,47 +147,46 @@ function renderAccount(msg = '', ok = false) {
     return;
   }
 
-  const email = `<input id="acctEmail" type="email" placeholder="Email" autocomplete="email" maxlength="100" value="${escHtml(acctEmail)}">`;
-  const forms = {
-    login: `
-      <h3 class="acct-title">Welcome back</h3>
-      <p class="dash-empty" style="margin-bottom:16px">Log in to continue learning.</p>
-      ${email}${pwField('acctPass', 'Password', 'current-password', "submitAuth('login')")}${note}
-      <div class="acct-row"><button class="btn-primary" id="acctGo" onclick="submitAuth('login')">Log in</button></div>
-      <div class="acct-links"><a onclick="setMode('forgot')">Forgot password?</a><a onclick="setMode('register')">Create an account</a></div>`,
-    register: `
-      <h3 class="acct-title">Create your account</h3>
-      <p class="dash-empty" style="margin-bottom:16px">Free. Your progress is saved to your account.</p>
-      ${email}${pwField('acctPass', 'Password (6+ characters)', 'new-password', "submitAuth('register')")}${note}
-      <div class="acct-row"><button class="btn-primary" id="acctGo" onclick="submitAuth('register')">Create account</button></div>
-      <div class="acct-links"><span></span><a onclick="setMode('login')">I already have an account</a></div>`,
-    forgot: `
-      <h3 class="acct-title">Reset your password</h3>
-      <p class="dash-empty" style="margin-bottom:16px">Enter your email and we will send you a 6-digit code.</p>
-      ${email}${note}
-      <div class="acct-row"><button class="btn-primary" id="acctGo" onclick="sendCode()">Send code</button></div>
-      <div class="acct-links"><span></span><a onclick="setMode('login')">Back to log in</a></div>`,
-    reset: `
-      <h3 class="acct-title">Enter the code</h3>
-      <p class="dash-empty" style="margin-bottom:16px">We sent a 6-digit code to ${escHtml(acctEmail)}. It is valid for 15 minutes.</p>
-      <input id="acctCode" inputmode="numeric" placeholder="6-digit code" maxlength="6" autocomplete="one-time-code">
-      ${pwField('acctPass', 'New password (6+ characters)', 'new-password', 'submitReset()')}${note}
-      <div class="acct-row"><button class="btn-primary" id="acctGo" onclick="submitReset()">Reset password</button></div>
-      <div class="acct-links"><a onclick="setMode('forgot')">Send a new code</a><a onclick="setMode('login')">Back to log in</a></div>`,
-  };
+  const email = `<label class="af-label">Email</label>` + textField('acctEmail', 'Enter your email', ICON_MAIL,
+    `type="email" autocomplete="email" maxlength="100" value="${escHtml(acctEmail)}"`);
+  const remember = withForgot => `<div class="af-row"><label class="af-check"><input type="checkbox" id="acctRemember" checked> Remember me on this device</label>${withForgot ? `<a onclick="setMode('forgot')">Forgot password</a>` : '<span></span>'}</div>`;
+  const go = (label, fn) => `<button class="auth-go" id="acctGo" onclick="${fn}">${label}</button>`;
 
-  acctPage.innerHTML = `
-    <nav class="lp-nav">
-      <div class="nav-logo"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg><span class="logo-text">CS Tutor AI</span></div>
-      <button class="back-to-landing" onclick="showPage('landingPage')">← Home</button>
-    </nav>
-    <div class="acct-wrap"><div class="card">${forms[acctMode]}</div></div>`;
+  const modes = {
+    login: [`<h1>Log in to your account</h1><p class="auth-sub">Welcome back. Please enter your details.</p>
+      ${email}<label class="af-label">Password</label>${pwField('acctPass', 'Enter your password', 'current-password', "submitAuth('login')")}
+      ${remember(true)}${note}${go('Sign in', "submitAuth('login')")}`,
+      `Don't have an account? <a onclick="setMode('register')">Sign up</a>`],
+    register: [`<h1>Create your account</h1><p class="auth-sub">Free. Your progress is saved to your account.</p>
+      ${email}<label class="af-label">Password</label>${pwField('acctPass', 'At least 6 characters', 'new-password', "submitAuth('register')")}
+      ${remember(false)}${note}${go('Create account', "submitAuth('register')")}`,
+      `Already have an account? <a onclick="setMode('login')">Log in</a>`],
+    forgot: [`<h1>Reset your password</h1><p class="auth-sub">Enter your email and we will send you a 6-digit code.</p>
+      ${email}${note}${go('Send code', 'sendCode()')}`,
+      `<a onclick="setMode('login')">Back to log in</a>`],
+    reset: [`<h1>Enter the code</h1><p class="auth-sub">We sent a 6-digit code to ${escHtml(acctEmail)}. It is valid for 15 minutes.</p>
+      <label class="af-label">Code</label>${textField('acctCode', '6-digit code', ICON_CODE, 'inputmode="numeric" maxlength="6" autocomplete="one-time-code"')}
+      <label class="af-label">New password</label>${pwField('acctPass', 'At least 6 characters', 'new-password', 'submitReset()')}
+      ${note}${go('Reset password', 'submitReset()')}`,
+      `<a onclick="setMode('forgot')">Send a new code</a> &nbsp;·&nbsp; <a onclick="setMode('login')">Back to log in</a>`],
+  };
+  const [inner, below] = modes[acctMode];
+
+  acctPage.innerHTML = `<div class="auth-split">
+    <div class="auth-left">
+      <div class="auth-brand">${BOLT}<span>CS Tutor AI</span></div>
+      <div class="auth-form">${inner}<div class="auth-switch">${below}</div></div>
+      <div class="auth-foot"><span>© 2026 CS Tutor AI · Yogashri Bhadekar</span><a onclick="showPage('landingPage')">← Home</a></div>
+    </div>
+    <div class="auth-right">${PHONES}</div>
+  </div>`;
 }
 
 // ── Actions ──
 async function finishLogin(data) {
   auth = { token: data.token, username: data.username };
-  localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+    const keep = document.getElementById('acctRemember');
+  (keep && !keep.checked ? sessionStorage : localStorage).setItem(AUTH_KEY, JSON.stringify(auth));
   acctMode = 'login';
   await pullNow();
   showToast('Signed in');

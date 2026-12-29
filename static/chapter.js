@@ -2331,8 +2331,12 @@ function showChapterTab(tab) {
         <button class="btn-secondary" id="chapterNew" onclick="newExercise('${tab}')">New question</button></div>
       <p class="reply-p">${escHtml(ex.task)}</p>
       <textarea id="chapterCode" class="dsa-code-input ${isText ? 'answer-box' : ''}" spellcheck="false" ${isText ? 'placeholder="Write your answer and your working here"' : ''} oninput="chapterDrafts['${chapterId}${tab}'] = this.value">${escHtml(chapterDrafts[chapterId + tab] ?? ex.starter)}</textarea>
-      <div class="controls"><button class="btn-primary" id="chapterCheck" onclick="checkChapterCode('${tab}')">${isText ? 'Check my answer' : 'Check my code'}</button></div>
-      <div id="chapterResult" class="dsa-rating-result" style="display:none"></div>`;
+            <div class="controls">
+        <button class="btn-primary" id="chapterCheck" onclick="checkChapterCode('${tab}')">${isText ? 'Check my answer' : 'Check my code'}</button>
+        <button class="btn-secondary" onclick="tutorHelp('${tab}', 'hint')">Hint</button>
+      </div>
+      <div id="chapterResult" class="dsa-rating-result" style="display:none"></div>
+      <div id="tutorBox"></div>`;
   }
 
   const keys = Object.keys(CHAPTER_TABS);
@@ -2389,9 +2393,10 @@ async function checkChapterCode(kind) {
     box.innerHTML = `<div class="dsa-rating-header"><span class="dsa-rating-verdict">${escHtml(data.verdict || '')}</span>
       <span class="dsa-rating-score">${escHtml(data.score ?? 0)}/100</span></div>
       <div class="dsa-rating-feedback">${escHtml(data.feedback || '')}</div>`;
-    if (data.correct) {
-      box.innerHTML += `<button class="btn-primary" style="margin-top:12px" onclick="newExercise('${kind}')">Next question</button>`;
-    }
+        box.innerHTML += data.correct
+      ? `<button class="btn-primary" style="margin-top:12px" onclick="newExercise('${kind}')">Next question</button>`
+      : `<div class="help-row"><button class="btn-secondary" onclick="tutorHelp('${kind}', 'mistake')">Explain my mistake</button><button class="btn-secondary" onclick="tutorHelp('${kind}', 'socratic')">Guide me with a question</button></div>`;
+    box.innerHTML += `<a class="report-link" onclick="reportAnswer('${kind}')">Report this answer</a>`;
   } catch {
     box.textContent = 'Could not reach the checker. Try again.';
   }
