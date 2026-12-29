@@ -1320,3 +1320,15 @@ canvas {
 .pg-test.pass { border-left-color: var(--green); }
 .pg-test.fail { border-left-color: var(--red); }
 .pg-test span { color: var(--text2); }
+/* ── Visual execution ── */
+.vx-code { white-space: pre; overflow: auto; max-height: 320px; }
+.vx-code div.on { background: rgba(31,182,224,0.22); }
+.vx-code small { display: inline-block; width: 28px; color: var(--text3); }
+.vx-slider { width: 100%; margin: 10px 0; }
+.vx-frame { border: 1px solid var(--border2); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 8px; }
+.vx-var { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 4px 6px; border-radius: 6px; font-size: 13px; overflow-wrap: anywhere; }
+.vx-var > span:first-child { color: var(--accent); min-width: 70px; }
+.vx-var.new { background: rgba(250,204,21,0.14); }
+.vx-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.vx-list i { font-style: normal; border: 1px solid var(--border2); border-radius: 6px; padding: 2px 8px; text-align: center; }
+.vx-list small { display: block; color: var(--text3); font-size: 10px; }

@@ -1,5 +1,5 @@
 // Runs the student's Python away from the page, so an endless loop cannot freeze it
-importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
+import builtins, contextlib, copy, io, json, sys, traceback
 
 const HARNESS = `
 import builtins, contextlib, copy, io, json, traceback
@@ -51,6 +51,71 @@ def run(payload):
                 except BaseException as e:
                     result["tests"].append({"ok": False, "got": _error(e)})
     return json.dumps(result)
+
+    
+class _TooLong(BaseException):
+    pass
+
+def _value(v):
+    if isinstance(v, (list, tuple)):
+        return {"items": [repr(x)[:20] for x in v[:30]]}
+    return {"text": repr(v)[:120]}
+
+def _frames(frame):
+    stack = []
+    while frame:
+        code = frame.f_code
+        if code.co_filename == "<code>":
+            names = {k: _value(v) for k, v in list(frame.f_locals.items())
+                     if not k.startswith((".", "__")) and k != "input" and not callable(v)
+                     and type(v).__name__ != "module"}
+            name = "Global" if code.co_name == "<module>" else code.co_name + "()"
+            stack.append({"name": name, "vars": names})
+        frame = frame.f_back
+    return stack[::-1]
+
+def trace(payload):
+    job = json.loads(payload)
+    feed = iter(job.get("stdin", "").splitlines())
+    out, steps, error = _Out(), [], None
+
+    def fake_input(prompt=""):
+        print(prompt, end="")
+        try:
+            line = next(feed)
+        except StopIteration:
+            raise EOFError("input() needs a value. Type it in the Input box, one per line.")
+        print(line)
+        return line
+
+    def watch(frame, event, arg):
+        code = frame.f_code
+        if code.co_filename != "<code>" or (code.co_name.startswith("<") and code.co_name != "<module>"):
+            return None
+        if event in ("line", "return"):
+            if len(steps) >= 300:
+                raise _TooLong()
+            step = {"line": frame.f_lineno, "frames": _frames(frame), "output": out.getvalue()[:5000]}
+            if event == "return":
+                step["end"] = True
+                if code.co_name != "<module>":
+                    step["returned"] = repr(arg)[:120]
+            steps.append(step)
+        return watch
+
+    env = {"__name__": "__main__", "input": fake_input}
+    with contextlib.redirect_stdout(out):
+        try:
+            program = compile(job["code"], "<code>", "exec")
+            sys.settrace(watch)
+            exec(program, env)
+        except _TooLong:
+            error = "Stopped after 300 steps. Try a smaller input, or check for a loop that never ends."
+        except BaseException as e:
+            error = _error(e)
+        finally:
+            sys.settrace(None)
+    return json.dumps({"steps": steps, "error": error})
 `;
 
 const ready = (async () => {
@@ -63,7 +128,7 @@ ready.catch(() => postMessage({ failed: true }));
 
 onmessage = async e => {
   const py = await ready;
-  const run = py.globals.get('run');
+  const run = py.globals.get(e.data.trace ? 'trace' : 'run');
   postMessage({ result: JSON.parse(run(JSON.stringify(e.data))) });
   run.destroy();
 };

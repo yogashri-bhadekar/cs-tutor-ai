@@ -58,12 +58,12 @@ function pgBusy(on) { pgPage.querySelectorAll('.pg-go').forEach(b => b.disabled 
 function pgStatus(text) { const el = document.getElementById('pgStatus'); if (el) el.textContent = text; }
 function pgFail(text) { pgStopWorker(); pgBusy(false); pgStatus(text); }
 
-function pgRun(withTests) {
+function pgRun(withTests, trace) {
   const p = pgProblem();
   pgJob = {
     id: p.id, code: document.getElementById('pgCode').value,
     stdin: document.getElementById('pgInput')?.value || '',
-    fn: p.fn, tests: withTests ? p.tests : null,
+    fn: p.fn, tests: withTests ? p.tests : null, trace,
   };
   pgBusy(true);
   document.getElementById('pgResult').innerHTML = '';
@@ -80,6 +80,7 @@ function pgShow(r) {
   pgStatus('');
   if (!job || job.id !== pgId) return;
   const p = pgProblem();
+    if (r.steps) return vxShow(r);
   let html = '';
   if (r.output) html += `<h4 class="reply-heading">Output</h4><pre class="code-block">${escHtml(r.output)}</pre>`;
   if (r.error) html += `<div class="pg-test fail">${escHtml(r.error)}</div>`;
