@@ -1,8 +1,8 @@
 // Runs the student's Python away from the page, so an endless loop cannot freeze it
-import builtins, contextlib, copy, io, json, sys, traceback
+importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
 
 const HARNESS = `
-import builtins, contextlib, copy, io, json, traceback
+import builtins, contextlib, copy, io, json, sys, traceback
 
 class _Out(io.StringIO):
     def write(self, s):
