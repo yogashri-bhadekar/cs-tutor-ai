@@ -249,6 +249,8 @@ async function logout() {
   location.reload();
 }
 
+function openAccount() { acctMode = 'login'; renderAccount(); showPage('accountPage'); }
+
 // ── Where the login shows up ──
 function addAccountButton(parent, before) {
   if (!parent) return;
