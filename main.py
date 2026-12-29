@@ -4,8 +4,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from groq import Groq
 from dotenv import load_dotenv
-from email.message import EmailMessage
-import smtplib
+import urllib.request
 import json
 import os
 import time
@@ -108,6 +107,7 @@ def init_db():
         con.run("CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id INT NOT NULL REFERENCES users(id), created TIMESTAMPTZ DEFAULT now())")
         con.run("CREATE TABLE IF NOT EXISTS progress (user_id INT PRIMARY KEY REFERENCES users(id), data TEXT NOT NULL, updated TIMESTAMPTZ DEFAULT now())")
         con.run("CREATE TABLE IF NOT EXISTS reset_codes (email TEXT PRIMARY KEY, code_hash TEXT NOT NULL, expires TIMESTAMPTZ NOT NULL, attempts INT NOT NULL DEFAULT 0)")
+        con.run("CREATE TABLE IF NOT EXISTS reports (id SERIAL PRIMARY KEY, user_id INT, title TEXT, task TEXT, answer TEXT, note TEXT, created TIMESTAMPTZ DEFAULT now())")
         con.close()
     except Exception as e:
         print("Database setup failed:", e)
@@ -148,6 +148,21 @@ def current_user(authorization):
 
 
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+BREVO_KEY = os.getenv("BREVO_API_KEY")
+MAIL_FROM = os.getenv("MAIL_FROM")   # the sender address you verified in Brevo
+
+
+def send_email(to: str, subject: str, body: str):
+    if not (BREVO_KEY and MAIL_FROM):
+        print(f"[email not configured] To {to}: {body}")   # the reset code appears in this terminal
+        return
+    payload = json.dumps({"sender": {"name": "CS Tutor AI", "email": MAIL_FROM}, "to": [{"email": to}],
+                          "subject": subject, "textContent": body}).encode()
+    req = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email", data=payload,
+        headers={"api-key": BREVO_KEY, "Content-Type": "application/json", "accept": "application/json"})
+    urllib.request.urlopen(req, timeout=15).read()
+
 SMTP_USER = os.getenv("SMTP_USER")
 SMTP_PASS = os.getenv("SMTP_PASS")
 
@@ -180,6 +195,8 @@ class ResetRequest(BaseModel):
     code: str = Field(min_length=6, max_length=6)
     password: str = Field(min_length=6, max_length=100)
 
+class ProgressSave(BaseModel):
+    data: dict
 
 @app.post("/auth/register")
 def register(req: AuthRequest):
@@ -538,6 +555,82 @@ Return ONLY valid JSON, no markdown fences, in this exact shape:
         return {"correct": False, "score": 0, "verdict": "Could not evaluate. Please try again.",
                 "feedback": "The checker had trouble reading a response. Try submitting again."}        
 
+class TutorRequest(BaseModel):
+    mode: str = Field(max_length=20)          # hint, mistake or socratic
+    title: str = Field(max_length=200)
+    task: str = Field(max_length=5000)
+    reference: str = Field(max_length=5000)
+    answer: str = Field("", max_length=8000)
+    language: str = Field("python", max_length=10)
+    level: str = Field("beginner", max_length=20)
+    step: int = Field(1, ge=1, le=3)
+
+
+@app.post("/tutor")
+def tutor(req: TutorRequest):
+    if req.mode == "hint":
+        depth = {1: "a gentle nudge about the overall approach. No code.",
+                 2: "name the technique or key idea and the first concrete step. No full code.",
+                 3: "a skeleton or pseudocode with the key lines left for the student to fill in. Never the complete solution."}[req.step]
+        job = f"Give hint {req.step} of 3: {depth} Keep it under 60 words."
+        shape = 'Return ONLY valid JSON: {"text": "<the hint>"}'
+    elif req.mode == "socratic":
+        job = "Ask exactly ONE short guiding question that helps the student discover the bug or the next step themselves. Do not state the answer."
+        shape = 'Return ONLY valid JSON: {"text": "<the question>"}'
+    else:
+        job = ("Explain what is wrong with the student's answer: name the mistake, show one concrete input where it fails or "
+               "goes wrong, and say how to fix it in words (not the full corrected code). Under 110 words. Then write ONE new, "
+               "similar practice question (under 40 words) testing the same idea. Do not answer it.")
+        shape = 'Return ONLY valid JSON: {"text": "<the explanation>", "followup": "<the new question>"}'
+
+    prompt = f"""You are a patient CS tutor. Student level: {req.level}. {LEVEL_GUIDE.get(req.level, "")}
+TOPIC: {req.title}
+TASK: {req.task}
+REFERENCE SOLUTION (private, never reveal it): {req.reference}
+STUDENT'S ANSWER ({LANG_LABELS.get(req.language.lower(), "Python")}):
+{req.answer or "(nothing written yet)"}
+
+{job} Plain text only: no markdown, no asterisks, no emoji.
+{shape}"""
+
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-120b", messages=[{"role": "user", "content": prompt}],
+        max_tokens=1500, temperature=0.4,
+    )
+    try:
+        text = (response.choices[0].message.content or "").replace("```json", "").replace("```", "").strip()
+        data = json.loads(text)
+        return {"text": str(data.get("text", "")), "followup": str(data.get("followup", ""))}
+    except Exception:
+        return {"text": "I could not prepare that just now. Please try again.", "followup": ""}
+
+
+class ReportRequest(BaseModel):
+    title: str = Field(max_length=200)
+    task: str = Field(max_length=5000)
+    answer: str = Field("", max_length=8000)
+    note: str = Field("", max_length=500)
+
+
+@app.post("/report")
+def report(req: ReportRequest, authorization: str | None = Header(default=None)):
+    user_id = None
+    try:
+        if authorization:
+            user_id = current_user(authorization)
+    except HTTPException:
+        pass
+    try:
+        con = db()
+        try:
+            con.run("INSERT INTO reports (user_id, title, task, answer, note) VALUES (:u, :t, :k, :a, :n)",
+                    u=user_id, t=req.title, k=req.task, a=req.answer, n=req.note)
+        finally:
+            con.close()
+    except Exception as e:
+        print("REPORT:", req.title, "|", req.note, "|", e)
+    return {"ok": True}
+    
 @app.post("/dsa/rate")
 def dsa_rate(req: DsaRateRequest):
     lang_label = "Python" if req.language.lower().startswith("py") else "Java"
