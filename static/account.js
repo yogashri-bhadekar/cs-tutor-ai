@@ -251,6 +251,12 @@ async function logout() {
 
 function openAccount() { acctMode = 'login'; renderAccount(); showPage('accountPage'); }
 
+function setMode(mode) {
+  acctEmail = document.getElementById('acctEmail')?.value.trim() || acctEmail;
+  acctMode = mode;
+  renderAccount();
+}
+
 // ── Where the login shows up ──
 function addAccountButton(parent, before) {
   if (!parent) return;
