@@ -4,8 +4,9 @@
     ['Learn', 'explorePage', () => openExplore()],
     ['Roadmap', 'roadmapPage', () => openRoadmap()],
     ['Code Games', 'gamesPage', () => openGames()],
-        ['Playground', 'playgroundPage', () => openPlayground()],
+    ['Playground', 'playgroundPage', () => openPlayground()],
     ['My Progress', 'dashboardPage', () => openDashboard()],
+    ['Certificates', 'certPage', () => openCertificates()],
     ['Account', 'accountPage', () => openAccount()],
     ['Home', 'landingPage', () => showPage('landingPage')],
   ];
