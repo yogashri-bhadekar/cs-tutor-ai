@@ -1,0 +1,23 @@
+.cg-wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px 90px; }
+.cg-hero { padding: 26px; border-radius: 18px; background: radial-gradient(circle at 80% 40%, #12406b, #0d1524 65%); }
+.cg-hero h1 { font-size: 36px; }
+.cg-hero > * { margin-bottom: 10px; }
+.cg-hero b { display: block; color: #22e4f5; }
+.cg-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.cg-btn { font: inherit; color: var(--text); background: var(--bg3); border: 1px solid var(--border2); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.cg-main { background: #22e4f5; color: #04121c; border: 0; font-weight: 700; }
+.cg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.cg-card { background: #0d1a2e; border: 1px solid #1f4a63; border-radius: 16px; overflow: hidden; transition: .2s; }
+.cg-card:hover { transform: translateY(-5px); box-shadow: 0 0 22px #22e4f544; }
+.cg-art { height: 90px; display: grid; place-items: center; font: 700 34px 'JetBrains Mono', monospace; color: #22e4f5; background: linear-gradient(135deg, #10305a, #0b1a33); }
+.cg-body { padding: 14px; }
+.cg-body p { margin: 6px 0 12px; color: var(--text2); }
+.cg-choice { display: block; width: 100%; text-align: left; margin: 8px 0; border-radius: 10px; font-family: 'JetBrains Mono', monospace; white-space: pre-wrap; }
+.cg-code { background: #020712; border: 1px solid #1f4a63; padding: 14px; border-radius: 10px; overflow-x: auto; min-height: 48px; }
+.cg-right { background: #14532d; border-color: #22c55e; }
+.cg-wrong { background: #7f1d1d; border-color: #ef4444; animation: cg-shake .3s; }
+@keyframes cg-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.cg-track { position: relative; height: 46px; border-bottom: 6px solid #22c55e; margin: 12px 0; }
+.cg-runner { position: absolute; bottom: 4px; width: 26px; height: 34px; border-radius: 8px; background: #22e4f5; transition: left .5s; }
+.cg-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.cg-tile { min-height: 88px; border-radius: 12px; }

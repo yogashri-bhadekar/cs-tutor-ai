@@ -2775,10 +2775,6 @@ document.body.appendChild(roadPage);
 
 let roadSel = null;
 
-function roadChapters(cat) {
-  return (ALL_MODULES[cat] || []).map(m => m.id).filter(id => CHAPTERS[id]);
-}
-
 function roadPercent(cat) {
   const ids = roadChapters(cat);
   return ids.length ? Math.round(ids.reduce((n, id) => n + chapterPercent(id), 0) / ids.length) : 0;
