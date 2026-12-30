@@ -12,6 +12,8 @@ import re
 import secrets
 import hashlib
 import hmac
+import smtplib
+from email.message import EmailMessage
 
 from urllib.parse import urlparse, unquote
 import pg8000.native
