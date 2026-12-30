@@ -1,0 +1,10 @@
+#sideBar { display: none; }
+@media (min-width: 900px) {
+  body.has-sidebar { padding-left: 220px; }
+  body.has-sidebar #sideBar { display: flex; flex-direction: column; gap: 6px; position: fixed; top: 0; bottom: 0; left: 0; width: 220px; padding: 22px 12px; background: #0b1426; border-right: 1px solid #1f4a63; z-index: 500; }
+  .sb-logo { font: 700 20px 'Space Grotesk', sans-serif; color: #22e4f5; padding: 0 12px 20px; }
+  #sideBar button { font: inherit; text-align: left; color: #b8c7da; background: none; border: 0; border-radius: 10px; padding: 12px; cursor: pointer; }
+  #sideBar button:hover { background: #111d33; }
+  #sideBar button.active { background: #0e3b4d; color: #22e4f5; box-shadow: inset -3px 0 #22e4f5; }
+  body.has-sidebar .back-to-landing, body.has-sidebar #explorePage .lp-nav { display: none; }
+}
